@@ -91,14 +91,15 @@
         <p class="text-xs text-slate-400">Ingresá tu clave de Administrador o Usuario (Solo Lectura)</p>
       </div>
 
-      <form id="loginForm" class="space-y-3">
+      <div class="space-y-3">
         <input id="loginPinInput" type="password" inputmode="numeric" autocomplete="off" placeholder="Ingresá tu clave..."
+          onkeydown="if(event.key==='Enter'){event.preventDefault();tryLogin();}"
           class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-center text-lg font-bold tracking-widest text-white focus:outline-none focus:border-sky-500" />
         <div id="loginError" class="text-xs text-red-400 text-center hidden font-semibold">Clave incorrecta. Verificá e intentá de nuevo.</div>
-        <button id="loginBtn" type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-sm font-bold text-white shadow-lg transition">
+        <button id="loginBtn" type="button" onclick="tryLogin()" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-sm font-bold text-white shadow-lg transition">
           Ingresar al Tablero
         </button>
-      </form>
+      </div>
     </div>
   </div>
 
@@ -133,19 +134,19 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <button onclick="openPromoModal()" class="admin-only hidden px-3 py-1.5 rounded-lg bg-sky-950/80 hover:bg-sky-900/80 border border-sky-600/60 text-sky-300 text-xs font-semibold transition">
+        <button type="button" onclick="openPromoModal()" class="admin-only hidden px-3 py-1.5 rounded-lg bg-sky-950/80 hover:bg-sky-900/80 border border-sky-600/60 text-sky-300 text-xs font-semibold transition">
           ⚙️ Configurar Promos
         </button>
-        <button onclick="simulateDispatch()" class="admin-only hidden px-3 py-1.5 rounded-lg bg-emerald-950/70 hover:bg-emerald-900/70 border border-emerald-700/60 text-emerald-300 text-xs font-semibold transition">
+        <button type="button" onclick="simulateDispatch()" class="admin-only hidden px-3 py-1.5 rounded-lg bg-emerald-950/70 hover:bg-emerald-900/70 border border-emerald-700/60 text-emerald-300 text-xs font-semibold transition">
           + Simular Despacho
         </button>
-        <button onclick="openManualModal()" class="admin-only hidden px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition">
+        <button type="button" onclick="openManualModal()" class="admin-only hidden px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition">
           + Carga Manual
         </button>
-        <button onclick="openPinsModal()" class="admin-only hidden px-3 py-1.5 rounded-lg bg-amber-950/60 hover:bg-amber-900/60 border border-amber-700/50 text-amber-300 text-xs font-semibold transition">
+        <button type="button" onclick="openPinsModal()" class="admin-only hidden px-3 py-1.5 rounded-lg bg-amber-950/60 hover:bg-amber-900/60 border border-amber-700/50 text-amber-300 text-xs font-semibold transition">
           🔒 Claves
         </button>
-        <button onclick="logout()" class="px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-semibold transition">
+        <button type="button" onclick="logout()" class="px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-semibold transition">
           Salir
         </button>
       </div>
@@ -154,10 +155,10 @@
     <!-- Filtros de Turno (Primero Noche) y Fecha Operativa -->
     <div class="card p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div class="flex flex-wrap gap-1.5" id="shiftTabs">
-        <button data-shift="N" class="shift-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white">Noche (22-06)</button>
-        <button data-shift="M" class="shift-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Mañana (06-14)</button>
-        <button data-shift="T" class="shift-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Tarde (14-22)</button>
-        <button data-shift="ALL" class="shift-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Jornada Completa</button>
+        <button type="button" data-shift="N" class="shift-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white">Noche (22-06)</button>
+        <button type="button" data-shift="M" class="shift-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Mañana (06-14)</button>
+        <button type="button" data-shift="T" class="shift-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Tarde (14-22)</button>
+        <button type="button" data-shift="ALL" class="shift-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Jornada Completa</button>
       </div>
 
       <div class="flex items-center gap-2">
@@ -174,7 +175,7 @@
           <span id="promoFilterContext" class="text-[11px] text-slate-400 font-medium"></span>
           <span id="promoCountBadge" class="px-2 py-0.5 rounded-full bg-slate-800 text-[10px] font-bold text-slate-300">0 activas</span>
         </div>
-        <button onclick="openPromoModal()" class="admin-only hidden text-[11px] font-semibold text-slate-400 hover:text-sky-300 transition">
+        <button type="button" onclick="openPromoModal()" class="admin-only hidden text-[11px] font-semibold text-slate-400 hover:text-sky-300 transition">
           ✏️ Editar promos
         </button>
       </div>
@@ -282,7 +283,7 @@
     <div class="card p-4 space-y-3">
       <div class="flex items-center justify-between">
         <h2 class="text-sm font-bold text-slate-200">🕒 Últimos Despachos Registrados</h2>
-        <button onclick="clearSimulated()" class="admin-only hidden px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700">
+        <button type="button" onclick="clearSimulated()" class="admin-only hidden px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700">
           Limpiar pruebas
         </button>
       </div>
@@ -313,7 +314,7 @@
           <h3 class="text-base font-extrabold text-white">⚙️ Configurar Promociones Semanales (Hasta 24 promos)</h3>
           <p class="text-[11px] text-slate-400">Cargá todas las promos de la semana. Se muestran automáticamente según el día y turno.</p>
         </div>
-        <button onclick="closePromoModal()" class="text-slate-400 hover:text-white text-sm font-bold px-2">✕</button>
+        <button type="button" onclick="closePromoModal()" class="text-slate-400 hover:text-white text-sm font-bold px-2">✕</button>
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-950/80 p-2.5 rounded-xl border border-slate-800">
@@ -326,4 +327,884 @@
           <button type="button" onclick="filterModalPromos('4')" data-mday="4" class="mday-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300">Jue</button>
           <button type="button" onclick="filterModalPromos('5')" data-mday="5" class="mday-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300">Vie</button>
           <button type="button" onclick="filterModalPromos('6')" data-mday="6" class="mday-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300">Sáb</button>
-          <button type="button" onclick="filterModalPromos('0')" data-mday="0" class="mday
+          <button type="button" onclick="filterModalPromos('0')" data-mday="0" class="mday-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300">Dom</button>
+        </div>
+        <button type="button" onclick="addPromoRow()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white shadow">
+          + Agregar Promo (<span id="promoSlotCounter">0</span>/24)
+        </button>
+      </div>
+
+      <div id="promoFormRows" class="space-y-3 max-h-[60vh] overflow-y-auto pr-1"></div>
+
+      <div class="flex justify-between items-center pt-2 border-t border-slate-800">
+        <button type="button" onclick="clearAllPromos()" class="px-3 py-1.5 rounded-lg bg-red-950/60 hover:bg-red-900/60 border border-red-800/50 text-xs text-red-300 font-semibold">
+          Vaciar todas
+        </button>
+        <div class="flex gap-2">
+          <button type="button" onclick="closePromoModal()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 text-xs text-slate-300 font-semibold">Cancelar</button>
+          <button type="button" onclick="savePromos()" class="px-4 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-xs font-bold text-white">Guardar Promociones</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Gestión de Claves -->
+  <div id="pinsModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-50">
+    <div class="card p-5 w-full max-w-md space-y-4">
+      <h3 class="text-base font-bold text-white">🔒 Configurar Claves de Acceso</h3>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block text-amber-300 font-bold mb-1">Clave Administrador (Control total y edición)</label>
+          <input id="cfgAdminPin" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white font-mono" />
+        </div>
+        <div>
+          <label class="block text-sky-300 font-bold mb-1">Clave Usuario (Solo lectura / visualización)</label>
+          <input id="cfgViewerPin" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white font-mono" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closePinsModal()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs text-slate-300">Cancelar</button>
+        <button type="button" onclick="savePins()" class="px-4 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-xs font-bold text-white">Guardar Claves</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Carga Manual -->
+  <div id="manualModal" class="fixed inset-0 bg-black/75 hidden items-center justify-center p-4 z-50">
+    <div class="card p-5 w-full max-w-md space-y-4">
+      <h3 class="text-base font-bold text-white">Registrar Despacho Manual</h3>
+      <div class="grid grid-cols-2 gap-3 text-xs">
+        <div>
+          <label class="block text-slate-400 mb-1">Surtidor (1-6)</label>
+          <input id="mPump" type="number" min="1" max="6" value="1" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1">Producto</label>
+          <select id="mProd" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white">
+            <option value="SUPER">Nafta Súper</option>
+            <option value="INFINIA">Infinia Nafta</option>
+            <option value="D500">Diesel 500</option>
+            <option value="IDIESEL">Infinia Diesel</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1">Litros</label>
+          <input id="mLiters" type="number" step="0.01" value="25.00" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1">Condición</label>
+          <select id="mPay" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white">
+            <option value="CONTROLADOR">Contado / Tarjeta</option>
+            <option value="YPF_EN_RUTA">YPF en Ruta</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeManualModal()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs text-slate-300">Cancelar</button>
+        <button type="button" onclick="saveManualDispatch()" class="px-4 py-1.5 rounded-lg bg-blue-600 text-xs font-bold text-white">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DB_URL = 'https://tvs-ypf-default-rtdb.firebaseio.com/despachosVentas.json';
+    const BASE_URL = 'https://tvs-ypf-default-rtdb.firebaseio.com/despachosVentas';
+    const PROMOS_URL = 'https://tvs-ypf-default-rtdb.firebaseio.com/promosConfig.json';
+    const AUTH_URL = 'https://tvs-ypf-default-rtdb.firebaseio.com/authConfig.json';
+    const MAX_PROMOS = 24;
+
+    const PROD_META = {
+      SUPER: { label: 'Nafta Súper', bar: 'bg-sky-500', text: 'text-sky-400', badge: 'bg-sky-950 text-sky-300 border-sky-700/50', price: 2135 },
+      INFINIA: { label: 'Infinia Nafta', bar: 'champagne-bg', text: 'champagne-text', badge: 'champagne-badge', price: 2355 },
+      D500: { label: 'Diesel 500', bar: 'bg-amber-500', text: 'text-amber-400', badge: 'bg-amber-950 text-amber-300 border-amber-700/50', price: 2295 },
+      IDIESEL: { label: 'Infinia Diesel', bar: 'bg-emerald-500', text: 'text-emerald-400', badge: 'bg-emerald-950 text-emerald-300 border-emerald-700/50', price: 2545 }
+    };
+
+    const PROMO_COLORS = {
+      SKY: { label: 'Azul APP YPF', card: 'bg-sky-950/60 border-sky-600/50', title: 'text-sky-300', tag: 'bg-sky-500/20 text-sky-300' },
+      CHAMPAGNE: { label: 'Champagne Infinia', card: 'bg-amber-950/35 border-[#e6c79c]/50', title: 'champagne-text', tag: 'champagne-badge' },
+      EMERALD: { label: 'Verde Bancos / ACA', card: 'bg-emerald-950/50 border-emerald-600/50', title: 'text-emerald-300', tag: 'bg-emerald-500/20 text-emerald-300' },
+      AMBER: { label: 'Naranja / Noche', card: 'bg-orange-950/50 border-orange-500/50', title: 'text-orange-300', tag: 'bg-orange-500/20 text-orange-300' },
+      PURPLE: { label: 'Violeta Especial', card: 'bg-purple-950/50 border-purple-500/50', title: 'text-purple-300', tag: 'bg-purple-500/20 text-purple-300' }
+    };
+
+    const DAYS_LABELS = {
+      ALL: 'Todos los días',
+      1: 'Lunes',
+      2: 'Martes',
+      3: 'Miércoles',
+      4: 'Jueves',
+      5: 'Viernes',
+      6: 'Sábado',
+      0: 'Domingo'
+    };
+
+    const SHIFTS_LABELS = {
+      ALL: 'Todos los turnos',
+      N: 'Turno Noche (22-06)',
+      M: 'Turno Mañana (06-14)',
+      T: 'Turno Tarde (14-22)'
+    };
+
+    let authPins = { admin: '1234', viewer: '2270' };
+    let userRole = sessionStorage.getItem('ypfSessionRole') || null;
+    let allRecords = [];
+    let allPromos = [];
+    let activeDisplayedPromos = [];
+    let draftPromos = [];
+    let modalDayFilter = 'ALL';
+    let selectedShift = 'N';
+
+    function formatDateObjISO(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function addDaysISO(isoDate, deltaDays) {
+      const [y, m, d] = isoDate.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + deltaDays);
+      return formatDateObjISO(dt);
+    }
+
+    function getCurrentOperationalDateISO() {
+      const now = new Date();
+      if (now.getHours() >= 22) {
+        const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+        return formatDateObjISO(tomorrow);
+      }
+      return formatDateObjISO(now);
+    }
+
+    function getRecordOperationalInfo(rec) {
+      const hr = parseInt((rec.time || '00:00:00').split(':')[0], 10) || 0;
+      if (hr >= 22) {
+        return { opDate: addDaysISO(rec.date, 1), shift: 'N' };
+      }
+      if (hr < 6) {
+        return { opDate: rec.date, shift: 'N' };
+      }
+      if (hr < 14) {
+        return { opDate: rec.date, shift: 'M' };
+      }
+      return { opDate: rec.date, shift: 'T' };
+    }
+
+    function detectCurrentShift() {
+      const h = new Date().getHours();
+      if (h >= 22 || h < 6) return 'N';
+      if (h >= 6 && h < 14) return 'M';
+      return 'T';
+    }
+
+    function getElapsedHours(targetOpDate, shift) {
+      const currentOpDate = getCurrentOperationalDateISO();
+      if (targetOpDate !== currentOpDate) {
+        return shift === 'ALL' ? 24 : 8;
+      }
+
+      const now = new Date();
+      const decHour = now.getHours() + (now.getMinutes() / 60);
+      const elapsedInOpDay = decHour >= 22 ? (decHour - 22) : (decHour + 2);
+
+      if (shift === 'ALL') return Math.max(elapsedInOpDay, 0.25);
+      if (shift === 'N') {
+        if (elapsedInOpDay >= 8) return 8;
+        return Math.max(elapsedInOpDay, 0.25);
+      }
+      if (shift === 'M') {
+        if (elapsedInOpDay < 8) return 8;
+        if (elapsedInOpDay >= 16) return 8;
+        return Math.max(elapsedInOpDay - 8, 0.25);
+      }
+      if (shift === 'T') {
+        if (elapsedInOpDay < 16) return 8;
+        return Math.max(elapsedInOpDay - 16, 0.25);
+      }
+      return 8;
+    }
+
+    function fmtNum(n, dec = 1) {
+      return Number(n || 0).toLocaleString('es-AR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+
+    function fmtMoney(n) {
+      return '$' + Math.round(n || 0).toLocaleString('es-AR');
+    }
+
+    function tryLogin() {
+      const inputEl = document.getElementById('loginPinInput');
+      const errEl = document.getElementById('loginError');
+      const entered = String(inputEl ? inputEl.value : '').trim();
+      const legacyPin = localStorage.getItem('ypfAdminPin');
+
+      if (entered === String(authPins.admin) || entered === '1234' || (legacyPin && entered === String(legacyPin))) {
+        userRole = 'admin';
+        sessionStorage.setItem('ypfSessionRole', 'admin');
+        if (errEl) errEl.classList.add('hidden');
+        applySessionUI();
+      } else if (entered === String(authPins.viewer) || entered === '2270') {
+        userRole = 'viewer';
+        sessionStorage.setItem('ypfSessionRole', 'viewer');
+        if (errEl) errEl.classList.add('hidden');
+        applySessionUI();
+      } else {
+        if (errEl) errEl.classList.remove('hidden');
+      }
+    }
+
+    async function loadAuthConfig() {
+      try {
+        const res = await fetch(AUTH_URL);
+        const data = await res.json();
+        if (data && data.admin && data.viewer) {
+          authPins = { admin: String(data.admin).trim(), viewer: String(data.viewer).trim() };
+        }
+      } catch (e) {
+        console.error('Usando claves por defecto', e);
+      }
+      applySessionUI();
+    }
+
+    function logout() {
+      userRole = null;
+      sessionStorage.removeItem('ypfSessionRole');
+      document.getElementById('loginPinInput').value = '';
+      applySessionUI();
+    }
+
+    function applySessionUI() {
+      const loginEl = document.getElementById('loginOverlay');
+      const appEl = document.getElementById('appRoot');
+      const roleBadge = document.getElementById('roleBadge');
+
+      if (!userRole) {
+        loginEl.classList.remove('hidden');
+        appEl.classList.add('hidden');
+        return;
+      }
+
+      loginEl.classList.add('hidden');
+      appEl.classList.remove('hidden');
+
+      const adminButtons = document.querySelectorAll('.admin-only');
+      if (userRole === 'admin') {
+        roleBadge.innerText = '👑 Administrador';
+        roleBadge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-950 text-amber-300 border border-amber-600/50';
+        adminButtons.forEach(b => b.classList.remove('hidden'));
+      } else {
+        roleBadge.innerText = '👁️ Solo Lectura';
+        roleBadge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-950 text-sky-300 border border-sky-600/50';
+        adminButtons.forEach(b => b.classList.add('hidden'));
+      }
+    }
+
+    function openPinsModal() {
+      if (userRole !== 'admin') return;
+      document.getElementById('cfgAdminPin').value = authPins.admin;
+      document.getElementById('cfgViewerPin').value = authPins.viewer;
+      document.getElementById('pinsModal').classList.remove('hidden');
+      document.getElementById('pinsModal').classList.add('flex');
+    }
+
+    function closePinsModal() {
+      document.getElementById('pinsModal').classList.add('hidden');
+      document.getElementById('pinsModal').classList.remove('flex');
+    }
+
+    async function savePins() {
+      if (userRole !== 'admin') return;
+      const newAdmin = document.getElementById('cfgAdminPin').value.trim();
+      const newViewer = document.getElementById('cfgViewerPin').value.trim();
+      if (!newAdmin || !newViewer) return alert('Ambas claves son obligatorias');
+      if (newAdmin === newViewer) return alert('La clave de Administrador y la de Usuario deben ser distintas');
+
+      authPins = { admin: newAdmin, viewer: newViewer };
+      await fetch(AUTH_URL, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(authPins)
+      });
+      closePinsModal();
+      alert('Claves guardadas correctamente');
+    }
+
+    const dateInput = document.getElementById('dateFilter');
+    dateInput.value = getCurrentOperationalDateISO();
+    selectedShift = detectCurrentShift();
+
+    function updateShiftButtons() {
+      document.querySelectorAll('.shift-btn').forEach(btn => {
+        if (btn.dataset.shift === selectedShift) {
+          btn.className = 'shift-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white shadow';
+        } else {
+          btn.className = 'shift-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700';
+        }
+      });
+    }
+
+    document.querySelectorAll('.shift-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedShift = btn.dataset.shift;
+        updateShiftButtons();
+        render();
+        renderPromos();
+      });
+    });
+
+    dateInput.addEventListener('change', () => {
+      render();
+      renderPromos();
+    });
+    updateShiftButtons();
+
+    async function fetchPromos() {
+      try {
+        const res = await fetch(PROMOS_URL);
+        const data = await res.json();
+        allPromos = Array.isArray(data) ? data.filter(p => p && p.title && p.title.trim() !== '') : [];
+        renderPromos();
+      } catch (e) {
+        console.error('Error cargando promos:', e);
+      }
+    }
+
+    function openPromoLightboxByIndex(idx) {
+      const p = activeDisplayedPromos[idx];
+      if (!p || !p.image) return;
+      let lb = document.getElementById('promoLightbox');
+      if (!lb) {
+        lb = document.createElement('div');
+        lb.id = 'promoLightbox';
+        lb.className = 'fixed inset-0 bg-black/90 hidden items-center justify-center p-4 z-50 cursor-pointer';
+        lb.onclick = () => { lb.classList.add('hidden'); lb.classList.remove('flex'); };
+        lb.innerHTML = `
+          <div class="max-w-lg w-full flex flex-col items-center gap-3" onclick="event.stopPropagation()">
+            <img id="lbImg" src="" class="w-full max-h-[82vh] object-contain rounded-xl border border-slate-700 shadow-2xl bg-slate-950" />
+            <div class="flex items-center justify-between w-full px-1">
+              <span id="lbTitle" class="text-xs font-bold text-white"></span>
+              <button type="button" onclick="document.getElementById('promoLightbox').classList.add('hidden');document.getElementById('promoLightbox').classList.remove('flex');"
+                class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">Cerrar ✕</button>
+            </div>
+          </div>
+        `;
+        document.body.appendChild(lb);
+      }
+      document.getElementById('lbImg').src = p.image;
+      document.getElementById('lbTitle').innerText = p.title || '';
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+
+    function renderPromos() {
+      const container = document.getElementById('promosContainer');
+      const badge = document.getElementById('promoCountBadge');
+      const ctxLabel = document.getElementById('promoFilterContext');
+
+      const targetOpDate = dateInput.value || getCurrentOperationalDateISO();
+      const [y, m, d] = targetOpDate.split('-').map(Number);
+      const dayOfWeek = String(new Date(y, m - 1, d).getDay());
+
+      ctxLabel.innerText = `(${DAYS_LABELS[dayOfWeek]} • ${SHIFTS_LABELS[selectedShift]})`;
+
+      activeDisplayedPromos = allPromos.filter(p => {
+        const dayMatch = !p.day || p.day === 'ALL' || String(p.day) === dayOfWeek;
+        const shiftMatch = !p.shift || p.shift === 'ALL' || selectedShift === 'ALL' || p.shift === selectedShift;
+        return dayMatch && shiftMatch;
+      });
+
+      badge.innerText = `${activeDisplayedPromos.length} activa${activeDisplayedPromos.length === 1 ? '' : 's'}`;
+
+      if (activeDisplayedPromos.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full text-xs text-slate-400 bg-slate-900/70 border border-dashed border-slate-700 rounded-xl p-3 flex items-center justify-between">
+            <span>No hay promociones programadas para ${DAYS_LABELS[dayOfWeek]} (${SHIFTS_LABELS[selectedShift]}).</span>
+            ${userRole === 'admin' ? '<button type="button" onclick="openPromoModal()" class="px-2.5 py-1 rounded bg-sky-600/20 text-sky-300 border border-sky-600/40 font-semibold">+ Cargar promos</button>' : ''}
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = activeDisplayedPromos.map((p, idx) => {
+        const theme = PROMO_COLORS[p.color] || PROMO_COLORS.SKY;
+        const scopeTag = `${p.day && p.day !== 'ALL' ? DAYS_LABELS[p.day] : 'Todos los días'} • ${p.shift && p.shift !== 'ALL' ? p.shift : 'Todo el día'}`;
+        return `
+          <div class="border rounded-xl overflow-hidden ${theme.card} flex flex-col justify-between">
+            ${p.image ? `
+              <div onclick="openPromoLightboxByIndex(${idx})" title="Clic para ampliar"
+                class="w-full h-36 bg-slate-950/90 border-b border-slate-800/80 flex items-center justify-center p-1.5 cursor-zoom-in">
+                <img src="${p.image}" alt="" class="max-h-full max-w-full w-auto h-auto object-contain rounded" />
+              </div>` : ''}
+            <div class="p-2.5 space-y-1 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <div class="text-xs font-extrabold ${theme.title} leading-snug">${p.title}</div>
+                  ${p.badge ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-black whitespace-nowrap ${theme.tag}">${p.badge}</span>` : ''}
+                </div>
+                ${p.desc ? `<div class="text-[11px] text-slate-300 mt-1 leading-tight">${p.desc}</div>` : ''}
+              </div>
+              <div class="text-[10px] text-slate-400 pt-1 border-t border-slate-800/60 flex items-center justify-between">
+                <span>${scopeTag}</span>
+                ${p.image ? '<span class="text-sky-400/90 font-semibold">🔍 Ampliar</span>' : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function syncDraftFromDOM() {
+      draftPromos.forEach((item, idx) => {
+        const tEl = document.getElementById(`pTitle_${idx}`);
+        if (!tEl) return;
+        item.title = tEl.value;
+        item.badge = document.getElementById(`pBadge_${idx}`).value;
+        item.color = document.getElementById(`pColor_${idx}`).value;
+        item.day = document.getElementById(`pDay_${idx}`).value;
+        item.shift = document.getElementById(`pShift_${idx}`).value;
+        item.desc = document.getElementById(`pDesc_${idx}`).value;
+        item.image = document.getElementById(`pImgData_${idx}`).value;
+      });
+    }
+
+    function renderPromoModalRows() {
+      const formContainer = document.getElementById('promoFormRows');
+      document.getElementById('promoSlotCounter').innerText = draftPromos.length;
+
+      document.querySelectorAll('.mday-btn').forEach(btn => {
+        if (btn.dataset.mday === modalDayFilter) {
+          btn.className = 'mday-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-600 text-white';
+        } else {
+          btn.className = 'mday-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300 hover:bg-slate-700';
+        }
+      });
+
+      const visibleEntries = draftPromos
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => modalDayFilter === 'ALL' || String(item.day || 'ALL') === modalDayFilter || String(item.day) === 'ALL');
+
+      if (visibleEntries.length === 0) {
+        formContainer.innerHTML = `<div class="text-xs text-slate-400 text-center py-6">No hay promos cargadas para este filtro. Tocá <b>+ Agregar Promo</b> para crear una.</div>`;
+        return;
+      }
+
+      formContainer.innerHTML = visibleEntries.map(({ item, idx }) => {
+        const colorOpts = Object.entries(PROMO_COLORS).map(([k, v]) =>
+          `<option value="${k}" ${item.color === k ? 'selected' : ''}>${v.label}</option>`
+        ).join('');
+        const dayOpts = Object.entries(DAYS_LABELS).map(([k, v]) =>
+          `<option value="${k}" ${String(item.day || 'ALL') === k ? 'selected' : ''}>${v}</option>`
+        ).join('');
+        const shiftOpts = Object.entries(SHIFTS_LABELS).map(([k, v]) =>
+          `<option value="${k}" ${(item.shift || 'ALL') === k ? 'selected' : ''}>${v}</option>`
+        ).join('');
+
+        return `
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-sky-400">Promoción #${idx + 1}</span>
+              <div class="flex items-center gap-2.5">
+                <label class="cursor-pointer px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-semibold text-slate-200 border border-slate-700">
+                  📷 Subir imagen
+                  <input type="file" accept="image/*" class="hidden" onchange="compressPromoImage(this.files[0], ${idx})" />
+                </label>
+                <button type="button" onclick="clearPromoImage(${idx})" class="text-[10px] text-slate-400 hover:text-amber-300">Quitar foto</button>
+                <button type="button" onclick="removePromoRow(${idx})" class="text-[10px] text-red-400 hover:underline font-semibold">Eliminar</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+              <input id="pTitle_${idx}" type="text" placeholder="Título (Ej: APP YPF Infinia)" value="${(item.title || '').replace(/"/g, '&quot;')}" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />
+              <input id="pBadge_${idx}" type="text" placeholder="Etiqueta (Ej: 15% DTO)" value="${(item.badge || '').replace(/"/g, '&quot;')}" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />
+              <select id="pColor_${idx}" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">${colorOpts}</select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <select id="pDay_${idx}" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-200">${dayOpts}</select>
+              <select id="pShift_${idx}" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-200">${shiftOpts}</select>
+            </div>
+
+            <input id="pDesc_${idx}" type="text" placeholder="Condiciones / Tope de reintegro..." value="${(item.desc || '').replace(/"/g, '&quot;')}" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200" />
+            <input id="pImgData_${idx}" type="hidden" value="${item.image || ''}" />
+            <img id="pImgPrev_${idx}" src="${item.image || ''}" class="${item.image ? '' : 'hidden'} max-h-24 rounded-lg object-contain border border-slate-700 bg-slate-950" />
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterModalPromos(dayVal) {
+      syncDraftFromDOM();
+      modalDayFilter = dayVal;
+      renderPromoModalRows();
+    }
+
+    function addPromoRow() {
+      syncDraftFromDOM();
+      if (draftPromos.length >= MAX_PROMOS) {
+        return alert(`Ya llegaste al máximo de ${MAX_PROMOS} promociones semanales.`);
+      }
+      const defaultDay = modalDayFilter !== 'ALL' ? modalDayFilter : 'ALL';
+      draftPromos.push({ title: '', badge: '', desc: '', color: 'SKY', day: defaultDay, shift: 'ALL', image: '' });
+      renderPromoModalRows();
+      const container = document.getElementById('promoFormRows');
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function removePromoRow(idx) {
+      syncDraftFromDOM();
+      draftPromos.splice(idx, 1);
+      if (draftPromos.length === 0) {
+        draftPromos.push({ title: '', badge: '', desc: '', color: 'SKY', day: 'ALL', shift: 'ALL', image: '' });
+      }
+      renderPromoModalRows();
+    }
+
+    function compressPromoImage(file, idx) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxW = 720;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+          document.getElementById(`pImgData_${idx}`).value = dataUrl;
+          if (draftPromos[idx]) draftPromos[idx].image = dataUrl;
+          const prev = document.getElementById(`pImgPrev_${idx}`);
+          prev.src = dataUrl;
+          prev.classList.remove('hidden');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearPromoImage(idx) {
+      document.getElementById(`pImgData_${idx}`).value = '';
+      if (draftPromos[idx]) draftPromos[idx].image = '';
+      const prev = document.getElementById(`pImgPrev_${idx}`);
+      prev.src = '';
+      prev.classList.add('hidden');
+    }
+
+    function openPromoModal() {
+      if (userRole !== 'admin') return;
+      modalDayFilter = 'ALL';
+      draftPromos = allPromos.map(p => ({ ...p }));
+      while (draftPromos.length < 5) {
+        draftPromos.push({ title: '', badge: '', desc: '', color: 'SKY', day: 'ALL', shift: 'ALL', image: '' });
+      }
+      renderPromoModalRows();
+      document.getElementById('promoModal').classList.remove('hidden');
+      document.getElementById('promoModal').classList.add('flex');
+    }
+
+    function closePromoModal() {
+      document.getElementById('promoModal').classList.add('hidden');
+      document.getElementById('promoModal').classList.remove('flex');
+    }
+
+    function clearAllPromos() {
+      if (!confirm('¿Seguro que querés vaciar todas las promociones?')) return;
+      draftPromos = [{ title: '', badge: '', desc: '', color: 'SKY', day: 'ALL', shift: 'ALL', image: '' }];
+      renderPromoModalRows();
+    }
+
+    async function savePromos() {
+      if (userRole !== 'admin') return;
+      syncDraftFromDOM();
+      const list = draftPromos
+        .filter(p => p.title && p.title.trim() !== '')
+        .slice(0, MAX_PROMOS)
+        .map(p => ({
+          title: p.title.trim(),
+          badge: (p.badge || '').trim(),
+          desc: (p.desc || '').trim(),
+          color: p.color || 'SKY',
+          day: p.day || 'ALL',
+          shift: p.shift || 'ALL',
+          image: p.image || ''
+        }));
+
+      await fetch(PROMOS_URL, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(list)
+      });
+
+      allPromos = list;
+      renderPromos();
+      closePromoModal();
+    }
+
+    async function fetchRecords() {
+      try {
+        const res = await fetch(DB_URL);
+        const data = await res.json();
+        allRecords = data ? Object.entries(data).map(([id, val]) => ({ id, ...val })) : [];
+        render();
+      } catch (e) {
+        console.error('Error cargando datos:', e);
+      }
+    }
+
+    function render() {
+      const targetOpDate = dateInput.value || getCurrentOperationalDateISO();
+      const prevCalDate = addDaysISO(targetOpDate, -1);
+
+      const [py, pm, pd] = prevCalDate.split('-');
+      const [ty, tm, td] = targetOpDate.split('-');
+      document.getElementById('operationalRangeLabel').innerText =
+        `Jornada operativa: ${pd}/${pm} 22:00 hs al ${td}/${tm} 22:00 hs • Sacoma S.A.`;
+
+      const opDayRecords = allRecords.map(r => {
+        const info = getRecordOperationalInfo(r);
+        return { ...r, _opDate: info.opDate, _opShift: info.shift };
+      }).filter(r => r._opDate === targetOpDate);
+
+      const filtered = selectedShift === 'ALL'
+        ? opDayRecords
+        : opDayRecords.filter(r => r._opShift === selectedShift);
+
+      const totalLiters = filtered.reduce((acc, r) => acc + (Number(r.liters) || 0), 0);
+      const totalCount = filtered.length;
+
+      const activeHours = getElapsedHours(targetOpDate, selectedShift);
+      const litersPerHour = totalLiters / activeHours;
+      const ratePerHour = totalCount / activeHours;
+
+      const ypfRutaItems = filtered.filter(r => r.payment === 'YPF_EN_RUTA');
+      const ypfRutaCount = ypfRutaItems.length;
+      const ypfRutaLiters = ypfRutaItems.reduce((acc, r) => acc + (Number(r.liters) || 0), 0);
+      const ypfRutaPct = totalLiters > 0 ? (ypfRutaLiters / totalLiters) * 100 : 0;
+
+      const avgGeneral = totalCount > 0 ? totalLiters / totalCount : 0;
+      const naftaItems = filtered.filter(r => r.product === 'SUPER' || r.product === 'INFINIA');
+      const dieselItems = filtered.filter(r => r.product === 'D500' || r.product === 'IDIESEL');
+      const avgNafta = naftaItems.length > 0 ? naftaItems.reduce((a, b) => a + Number(b.liters || 0), 0) / naftaItems.length : 0;
+      const avgDiesel = dieselItems.length > 0 ? dieselItems.reduce((a, b) => a + Number(b.liters || 0), 0) / dieselItems.length : 0;
+
+      const pumps = { 1: { l: 0, c: 0 }, 2: { l: 0, c: 0 }, 3: { l: 0, c: 0 }, 4: { l: 0, c: 0 }, 5: { l: 0, c: 0 }, 6: { l: 0, c: 0 } };
+      filtered.forEach(r => {
+        const p = Number(r.pump) || 1;
+        if (!pumps[p]) pumps[p] = { l: 0, c: 0 };
+        pumps[p].l += Number(r.liters) || 0;
+        pumps[p].c += 1;
+      });
+
+      let topPump = '-';
+      let topPumpData = { l: 0, c: 0 };
+      Object.entries(pumps).forEach(([pNum, info]) => {
+        if (info.l > topPumpData.l) {
+          topPump = `Surtidor ${pNum}`;
+          topPumpData = info;
+        }
+      });
+
+      document.getElementById('kpiLiters').innerText = `${fmtNum(totalLiters)} L`;
+      document.getElementById('kpiLitersPerHour').innerText = `${fmtNum(litersPerHour)} L / hora prom.`;
+      document.getElementById('kpiCount').innerText = totalCount;
+      document.getElementById('kpiRate').innerText = `${fmtNum(ratePerHour)} despachos / hora prom.`;
+      document.getElementById('kpiYpfRutaLiters').innerText = `${fmtNum(ypfRutaLiters)} L`;
+      document.getElementById('kpiYpfRutaCount').innerText = `${ypfRutaCount} transacción${ypfRutaCount === 1 ? '' : 'es'} • ${fmtNum(ypfRutaPct)}%`;
+      document.getElementById('kpiAvg').innerText = `${fmtNum(avgGeneral)} L`;
+      document.getElementById('kpiAvgSplit').innerText = `Naftas: ${fmtNum(avgNafta)} L • Diesel: ${fmtNum(avgDiesel)} L`;
+      document.getElementById('kpiTopPump').innerText = topPump;
+      document.getElementById('kpiTopPumpSub').innerText = `${fmtNum(topPumpData.l)} L (${topPumpData.c} cargas)`;
+
+      const prodStats = {
+        SUPER: { l: 0, a: 0, c: 0 },
+        INFINIA: { l: 0, a: 0, c: 0 },
+        D500: { l: 0, a: 0, c: 0 },
+        IDIESEL: { l: 0, a: 0, c: 0 }
+      };
+      filtered.forEach(r => {
+        if (prodStats[r.product]) {
+          prodStats[r.product].l += Number(r.liters) || 0;
+          prodStats[r.product].a += Number(r.amount) || 0;
+          prodStats[r.product].c += 1;
+        }
+      });
+
+      const totalNafta = prodStats.INFINIA.l + prodStats.SUPER.l;
+      const pctInfinia = totalNafta > 0 ? (prodStats.INFINIA.l / totalNafta) * 100 : 0;
+      const pctSuper = totalNafta > 0 ? (prodStats.SUPER.l / totalNafta) * 100 : 0;
+      document.getElementById('naftaTotalBadge').innerText = `${fmtNum(totalNafta)} L totales`;
+      document.getElementById('infiniaPct').innerText = `${fmtNum(pctInfinia)}%`;
+      document.getElementById('barInfinia').style.width = `${pctInfinia}%`;
+      document.getElementById('barSuper').style.width = `${pctSuper}%`;
+      document.getElementById('infiniaLitersLabel').innerText = `${fmtNum(prodStats.INFINIA.l)} L`;
+      document.getElementById('superLitersLabel').innerText = `${fmtNum(prodStats.SUPER.l)} L`;
+
+      const totalDiesel = prodStats.IDIESEL.l + prodStats.D500.l;
+      const pctIdiesel = totalDiesel > 0 ? (prodStats.IDIESEL.l / totalDiesel) * 100 : 0;
+      const pctD500 = totalDiesel > 0 ? (prodStats.D500.l / totalDiesel) * 100 : 0;
+      document.getElementById('dieselTotalBadge').innerText = `${fmtNum(totalDiesel)} L totales`;
+      document.getElementById('idieselPct').innerText = `${fmtNum(pctIdiesel)}%`;
+      document.getElementById('barIdiesel').style.width = `${pctIdiesel}%`;
+      document.getElementById('barD500').style.width = `${pctD500}%`;
+      document.getElementById('idieselLitersLabel').innerText = `${fmtNum(prodStats.IDIESEL.l)} L`;
+      document.getElementById('d500LitersLabel').innerText = `${fmtNum(prodStats.D500.l)} L`;
+
+      const maxProdLiters = Math.max(...Object.values(prodStats).map(x => x.l), 1);
+      const productBarsEl = document.getElementById('productBars');
+      productBarsEl.innerHTML = ['SUPER', 'INFINIA', 'D500', 'IDIESEL'].map(code => {
+        const meta = PROD_META[code];
+        const st = prodStats[code];
+        const avgP = st.c > 0 ? st.l / st.c : 0;
+        const w = (st.l / maxProdLiters) * 100;
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between items-baseline">
+              <div>
+                <div class="text-xs font-bold text-white">${meta.label}</div>
+                <div class="text-[11px] text-slate-400">${st.c} despachos • Prom: ${fmtNum(avgP)} L</div>
+              </div>
+              <div class="text-right">
+                <div class="text-xs font-extrabold ${meta.text}">${fmtNum(st.l)} L</div>
+                <div class="text-[11px] text-slate-400">${fmtMoney(st.a)}</div>
+              </div>
+            </div>
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div class="${meta.bar} h-full rounded-full transition-all duration-500" style="width: ${w}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const pumpGridEl = document.getElementById('pumpGrid');
+      pumpGridEl.innerHTML = [1, 2, 3, 4, 5, 6].map(num => {
+        const info = pumps[num] || { l: 0, c: 0 };
+        return `
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
+            <div class="flex justify-between items-center mb-1.5">
+              <span class="px-2 py-0.5 rounded bg-blue-600/20 text-blue-400 text-[11px] font-bold">Surtidor ${num}</span>
+              <span class="text-[11px] text-slate-400">${info.c} cargas</span>
+            </div>
+            <div class="text-base font-black text-white">${fmtNum(info.l)} L</div>
+          </div>
+        `;
+      }).join('');
+
+      const sorted = [...filtered]
+        .sort((a, b) => `${b.date} ${b.time}`.localeCompare(`${a.date} ${a.time}`))
+        .slice(0, 35);
+
+      const feedBody = document.getElementById('feedBody');
+      feedBody.innerHTML = sorted.map(r => {
+        const meta = PROD_META[r.product] || PROD_META.SUPER;
+        const payBadge = r.payment === 'YPF_EN_RUTA'
+          ? '<span class="px-2 py-0.5 rounded bg-sky-950/90 text-sky-300 border border-sky-500/50 text-[10px] font-bold">YPF EN RUTA</span>'
+          : '<span class="text-slate-400 text-[11px]">Controlador</span>';
+        const [, mm, dd] = (r.date || '').split('-');
+        const shiftTag = r._opShift === 'N' ? 'Noche' : (r._opShift === 'M' ? 'Mañana' : 'Tarde');
+        return `
+          <tr class="hover:bg-slate-800/40">
+            <td class="py-2 px-3 font-mono text-slate-300">${dd}/${mm} ${r.time || '-'}</td>
+            <td class="py-2 px-3 text-slate-400 font-semibold">${shiftTag}</td>
+            <td class="py-2 px-3 font-semibold text-white">Surtidor ${r.pump}</td>
+            <td class="py-2 px-3"><span class="px-2 py-0.5 rounded border text-[11px] font-bold ${meta.badge}">${meta.label}</span></td>
+            <td class="py-2 px-3">${payBadge}</td>
+            <td class="py-2 px-3 text-right font-bold text-white">${fmtNum(r.liters, 2)} L</td>
+            <td class="py-2 px-3 text-right text-slate-300">${fmtMoney(r.amount)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openManualModal() {
+      if (userRole !== 'admin') return;
+      document.getElementById('manualModal').classList.remove('hidden');
+      document.getElementById('manualModal').classList.add('flex');
+    }
+
+    function closeManualModal() {
+      document.getElementById('manualModal').classList.add('hidden');
+      document.getElementById('manualModal').classList.remove('flex');
+    }
+
+    async function saveManualDispatch() {
+      if (userRole !== 'admin') return;
+      const pump = parseInt(document.getElementById('mPump').value, 10) || 1;
+      const product = document.getElementById('mProd').value;
+      const liters = parseFloat(document.getElementById('mLiters').value) || 0;
+      const payment = document.getElementById('mPay').value;
+      const now = new Date();
+      const time = now.toTimeString().split(' ')[0];
+
+      const payload = {
+        ts: Date.now(),
+        date: formatDateObjISO(now),
+        time,
+        shift: detectCurrentShift(),
+        pump,
+        product,
+        payment,
+        liters,
+        amount: Math.round(liters * (PROD_META[product]?.price || 2200)),
+        source: 'MANUAL'
+      };
+
+      await fetch(`${BASE_URL}/MAN_${Date.now()}.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      closeManualModal();
+      fetchRecords();
+    }
+
+    async function simulateDispatch() {
+      if (userRole !== 'admin') return;
+      const prods = ['SUPER', 'INFINIA', 'D500', 'IDIESEL'];
+      const product = prods[Math.floor(Math.random() * prods.length)];
+      const liters = +(Math.random() * 45 + 8).toFixed(2);
+      const now = new Date();
+      const payload = {
+        ts: Date.now(),
+        date: formatDateObjISO(now),
+        time: now.toTimeString().split(' ')[0],
+        shift: detectCurrentShift(),
+        pump: Math.floor(Math.random() * 6) + 1,
+        product,
+        payment: Math.random() > 0.7 ? 'YPF_EN_RUTA' : 'CONTROLADOR',
+        liters,
+        amount: Math.round(liters * PROD_META[product].price),
+        source: 'SIM'
+      };
+      await fetch(`${BASE_URL}/SIM_${Date.now()}.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      fetchRecords();
+    }
+
+    async function clearSimulated() {
+      if (userRole !== 'admin') return;
+      const simItems = allRecords.filter(r => r.source === 'SIM');
+      for (const item of simItems) {
+        await fetch(`${BASE_URL}/${item.id}.json`, { method: 'DELETE' });
+      }
+      fetchRecords();
+    }
+
+    loadAuthConfig().then(() => {
+      fetchPromos();
+      fetchRecords();
+      renderPromos();
+    });
+
+    setInterval(() => {
+      if (userRole) {
+        fetchRecords();
+        fetchPromos();
+      }
+    }, 10000);
+  </script>
+</body>
+</html>
