@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Despachos en Vivo - YPF Sacoma S.A.</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     body {
       font-family: 'Inter', sans-serif;
@@ -17,32 +17,49 @@
       border: 1px solid #1e293b;
       border-radius: 14px;
     }
+    /* Estilo idéntico a la tarjeta física YPF Ruta Crédito */
     .ruta-card {
-      background: linear-gradient(135deg, #0b2545 0%, #13315c 48%, #0a192f 100%);
-      border: 1px solid rgba(56, 189, 248, 0.45);
+      background-color: #0066cc;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.11) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.11) 1px, transparent 1px),
+        linear-gradient(135deg, #0072e5 0%, #0055b3 100%);
+      background-size: 36px 36px, 36px 36px, 100% 100%;
+      border: 1px solid #38bdf8;
       border-radius: 14px;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 8px 22px -6px rgba(2, 132, 199, 0.35);
+      box-shadow: 0 10px 24px -6px rgba(0, 102, 204, 0.55);
     }
-    .ruta-card::before {
-      content: '';
+    .ruta-ring-tr {
       position: absolute;
-      top: -35%;
-      right: -18%;
-      width: 130px;
-      height: 130px;
+      top: -10px;
+      right: 12px;
+      width: 46px;
+      height: 46px;
       border-radius: 9999px;
-      background: radial-gradient(circle, rgba(250, 204, 21, 0.22) 0%, transparent 70%);
+      border: 10px solid rgba(56, 189, 248, 0.35);
       pointer-events: none;
     }
-    .ruta-stripe {
+    .ruta-ring-br {
       position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, #0284c7 0%, #38bdf8 55%, #facc15 100%);
+      bottom: -14px;
+      right: 34px;
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      border: 9px solid rgba(56, 189, 248, 0.32);
+      pointer-events: none;
+    }
+    .ruta-arc-r {
+      position: absolute;
+      top: 36%;
+      right: -14px;
+      width: 46px;
+      height: 42px;
+      border-radius: 9999px;
+      border: 10px solid rgba(56, 189, 248, 0.28);
+      pointer-events: none;
     }
     .champagne-text { color: #e6c79c; }
     .champagne-bg { background-color: #e6c79c; }
@@ -163,7 +180,7 @@
           ✏️ Editar promos
         </button>
       </div>
-      <div id="promosContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-start"></div>
+      <div id="promosContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-stretch"></div>
     </div>
 
     <!-- KPI Cards -->
@@ -180,17 +197,20 @@
         <div id="kpiRate" class="text-xs font-semibold text-emerald-400 mt-1">0,0 despachos / hora prom.</div>
       </div>
 
-      <div class="ruta-card p-4">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-1.5">
-            <span class="px-1.5 py-0.5 rounded bg-sky-500 text-white font-black text-[10px] tracking-tight">YPF</span>
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-200">EN RUTA</span>
-          </div>
-          <div class="w-6 h-4 rounded-sm bg-gradient-to-br from-amber-200 via-amber-400 to-amber-600 border border-amber-100/50 opacity-90"></div>
+      <!-- Tarjeta YPF Ruta Crédito -->
+      <div class="ruta-card p-4 flex flex-col justify-between">
+        <div class="ruta-ring-tr"></div>
+        <div class="ruta-arc-r"></div>
+        <div class="ruta-ring-br"></div>
+
+        <div class="relative z-10 flex items-center gap-1.5">
+          <span class="px-1.5 py-0.5 bg-white text-[#0066cc] font-black text-[10px] tracking-tighter leading-none rounded-[2px]">YPF</span>
+          <span class="text-white font-black text-sm tracking-tight leading-none">ruta</span>
+          <span class="text-white/95 font-light text-sm tracking-tight leading-none">Crédito</span>
         </div>
-        <div id="kpiYpfRutaLiters" class="text-2xl md:text-3xl font-black text-white mt-1.5 tracking-tight">0,0 L</div>
-        <div id="kpiYpfRutaCount" class="text-xs font-semibold text-amber-300 mt-1">0 transacciones • 0,0%</div>
-        <div class="ruta-stripe"></div>
+
+        <div id="kpiYpfRutaLiters" class="relative z-10 text-2xl md:text-3xl font-black text-white mt-2 tracking-tight drop-shadow-sm">0,0 L</div>
+        <div id="kpiYpfRutaCount" class="relative z-10 text-xs font-bold text-white/95 mt-1 drop-shadow-sm">0 transacciones • 0,0%</div>
       </div>
 
       <div class="card p-4 border-t-2 border-t-orange-500">
@@ -287,26 +307,44 @@
     </div>
   </div>
 
-  <!-- Modal Configuración de Promociones por Día, Turno e Imagen -->
-  <div id="promoModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-50 overflow-y-auto">
-    <div class="card p-5 w-full max-w-3xl space-y-4 my-auto">
+  <!-- Modal Configuración de Promociones (Hasta 24 semanales con filtro por día) -->
+  <div id="promoModal" class="fixed inset-0 bg-black/85 hidden items-center justify-center p-3 md:p-4 z-50 overflow-y-auto">
+    <div class="card p-4 md:p-5 w-full max-w-4xl space-y-3.5 my-auto">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <div>
-          <h3 class="text-base font-extrabold text-white">⚙️ Configurar Promociones (Día, Turno e Imagen)</h3>
-          <p class="text-[11px] text-slate-400">Podés asignar cada promoción a un día específico o a todos los días, y por turno.</p>
+          <h3 class="text-base font-extrabold text-white">⚙️ Configurar Promociones Semanales (Hasta 24 promos)</h3>
+          <p class="text-[11px] text-slate-400">Cargá todas las promos de la semana. Se muestran automáticamente según el día y turno.</p>
         </div>
         <button onclick="closePromoModal()" class="text-slate-400 hover:text-white text-sm font-bold px-2">✕</button>
       </div>
 
-      <div id="promoFormRows" class="space-y-3.5 max-h-[68vh] overflow-y-auto pr-1"></div>
+      <!-- Barra de filtro rápido dentro del modal + botón agregar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-950/80 p-2.5 rounded-xl border border-slate-800">
+        <div class="flex flex-wrap items-center gap-1.5" id="modalDayFilterBar">
+          <span class="text-[11px] text-slate-400 font-semibold mr-1">Ver:</span>
+          <button type="button" onclick="filterModalPromos('ALL')" data-mday="ALL" class="mday-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-600 text-white">Todas</button>
+          <button type="button" onclick="filterModalPromos('1')" data-mday="1" class="mday-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300">Lun</button>
+          <button type="button" onclick="filterModalPromos('2')" data-mday="2" class="mday-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300">Mar</button>
+          <button type="button" onclick="filterModalPromos('3')" data-mday="3" class="mday-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300">Mié</button>
+          <button type="button" onclick="filterModalPromos('4')" data-mday="4" class="mday-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300">Jue</button>
+          <button type="button" onclick="filterModalPromos('5')" data-mday="5" class="mday-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300">Vie</button>
+          <button type="button" onclick="filterModalPromos('6')" data-mday="6" class="mday-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300">Sáb</button>
+          <button type="button" onclick="filterModalPromos('0')" data-mday="0" class="mday-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300">Dom</button>
+        </div>
+        <button type="button" onclick="addPromoRow()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white shadow">
+          + Agregar Promo (<span id="promoSlotCounter">0</span>/24)
+        </button>
+      </div>
+
+      <div id="promoFormRows" class="space-y-3 max-h-[60vh] overflow-y-auto pr-1"></div>
 
       <div class="flex justify-between items-center pt-2 border-t border-slate-800">
-        <button onclick="clearAllPromos()" class="px-3 py-1.5 rounded-lg bg-red-950/60 hover:bg-red-900/60 border border-red-800/50 text-xs text-red-300 font-semibold">
+        <button type="button" onclick="clearAllPromos()" class="px-3 py-1.5 rounded-lg bg-red-950/60 hover:bg-red-900/60 border border-red-800/50 text-xs text-red-300 font-semibold">
           Vaciar todas
         </button>
         <div class="flex gap-2">
-          <button onclick="closePromoModal()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 text-xs text-slate-300 font-semibold">Cancelar</button>
-          <button onclick="savePromos()" class="px-4 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-xs font-bold text-white">Guardar Promociones</button>
+          <button type="button" onclick="closePromoModal()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 text-xs text-slate-300 font-semibold">Cancelar</button>
+          <button type="button" onclick="savePromos()" class="px-4 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-xs font-bold text-white">Guardar Promociones</button>
         </div>
       </div>
     </div>
@@ -375,6 +413,7 @@
     const BASE_URL = 'https://tvs-ypf-default-rtdb.firebaseio.com/despachosVentas';
     const PROMOS_URL = 'https://tvs-ypf-default-rtdb.firebaseio.com/promosConfig.json';
     const AUTH_URL = 'https://tvs-ypf-default-rtdb.firebaseio.com/authConfig.json';
+    const MAX_PROMOS = 24;
 
     const PROD_META = {
       SUPER: { label: 'Nafta Súper', bar: 'bg-sky-500', text: 'text-sky-400', badge: 'bg-sky-950 text-sky-300 border-sky-700/50', price: 2135 },
@@ -413,6 +452,8 @@
     let userRole = sessionStorage.getItem('ypfSessionRole') || null;
     let allRecords = [];
     let allPromos = [];
+    let draftPromos = [];
+    let modalDayFilter = 'ALL';
     let selectedShift = 'N';
 
     function formatDateObjISO(d) {
@@ -473,628 +514,4 @@
       if (shift === 'M') {
         if (elapsedInOpDay < 8) return 8;
         if (elapsedInOpDay >= 16) return 8;
-        return Math.max(elapsedInOpDay - 8, 0.25);
-      }
-      if (shift === 'T') {
-        if (elapsedInOpDay < 16) return 8;
-        return Math.max(elapsedInOpDay - 16, 0.25);
-      }
-      return 8;
-    }
-
-    function fmtNum(n, dec = 1) {
-      return Number(n || 0).toLocaleString('es-AR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
-    }
-
-    function fmtMoney(n) {
-      return '$' + Math.round(n || 0).toLocaleString('es-AR');
-    }
-
-    async function loadAuthConfig() {
-      try {
-        const res = await fetch(AUTH_URL);
-        const data = await res.json();
-        if (data && data.admin && data.viewer) {
-          authPins = { admin: String(data.admin).trim(), viewer: String(data.viewer).trim() };
-        }
-      } catch (e) {
-        console.error('Usando claves por defecto', e);
-      }
-      applySessionUI();
-    }
-
-    function tryLogin() {
-      const entered = String(document.getElementById('loginPinInput').value || '').trim();
-      const errEl = document.getElementById('loginError');
-      const legacyPin = localStorage.getItem('ypfAdminPin');
-
-      if (entered === String(authPins.admin) || entered === '1234' || (legacyPin && entered === String(legacyPin))) {
-        userRole = 'admin';
-        sessionStorage.setItem('ypfSessionRole', 'admin');
-        errEl.classList.add('hidden');
-        applySessionUI();
-      } else if (entered === String(authPins.viewer) || entered === '2270') {
-        userRole = 'viewer';
-        sessionStorage.setItem('ypfSessionRole', 'viewer');
-        errEl.classList.add('hidden');
-        applySessionUI();
-      } else {
-        errEl.classList.remove('hidden');
-      }
-    }
-
-    function logout() {
-      userRole = null;
-      sessionStorage.removeItem('ypfSessionRole');
-      document.getElementById('loginPinInput').value = '';
-      applySessionUI();
-    }
-
-    function applySessionUI() {
-      const loginEl = document.getElementById('loginOverlay');
-      const appEl = document.getElementById('appRoot');
-      const roleBadge = document.getElementById('roleBadge');
-
-      if (!userRole) {
-        loginEl.classList.remove('hidden');
-        appEl.classList.add('hidden');
-        return;
-      }
-
-      loginEl.classList.add('hidden');
-      appEl.classList.remove('hidden');
-
-      const adminButtons = document.querySelectorAll('.admin-only');
-      if (userRole === 'admin') {
-        roleBadge.innerText = '👑 Administrador';
-        roleBadge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-950 text-amber-300 border border-amber-600/50';
-        adminButtons.forEach(b => b.classList.remove('hidden'));
-      } else {
-        roleBadge.innerText = '👁️ Solo Lectura';
-        roleBadge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-950 text-sky-300 border border-sky-600/50';
-        adminButtons.forEach(b => b.classList.add('hidden'));
-      }
-    }
-
-    function openPinsModal() {
-      if (userRole !== 'admin') return;
-      document.getElementById('cfgAdminPin').value = authPins.admin;
-      document.getElementById('cfgViewerPin').value = authPins.viewer;
-      document.getElementById('pinsModal').classList.remove('hidden');
-      document.getElementById('pinsModal').classList.add('flex');
-    }
-
-    function closePinsModal() {
-      document.getElementById('pinsModal').classList.add('hidden');
-      document.getElementById('pinsModal').classList.remove('flex');
-    }
-
-    async function savePins() {
-      if (userRole !== 'admin') return;
-      const newAdmin = document.getElementById('cfgAdminPin').value.trim();
-      const newViewer = document.getElementById('cfgViewerPin').value.trim();
-      if (!newAdmin || !newViewer) return alert('Ambas claves son obligatorias');
-      if (newAdmin === newViewer) return alert('La clave de Administrador y la de Usuario deben ser distintas');
-
-      authPins = { admin: newAdmin, viewer: newViewer };
-      await fetch(AUTH_URL, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(authPins)
-      });
-      closePinsModal();
-      alert('Claves guardadas correctamente');
-    }
-
-    const dateInput = document.getElementById('dateFilter');
-    dateInput.value = getCurrentOperationalDateISO();
-    selectedShift = detectCurrentShift();
-
-    function updateShiftButtons() {
-      document.querySelectorAll('.shift-btn').forEach(btn => {
-        if (btn.dataset.shift === selectedShift) {
-          btn.className = 'shift-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white shadow';
-        } else {
-          btn.className = 'shift-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700';
-        }
-      });
-    }
-
-    document.querySelectorAll('.shift-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        selectedShift = btn.dataset.shift;
-        updateShiftButtons();
-        render();
-        renderPromos();
-      });
-    });
-
-    dateInput.addEventListener('change', () => {
-      render();
-      renderPromos();
-    });
-    updateShiftButtons();
-
-    async function fetchPromos() {
-      try {
-        const res = await fetch(PROMOS_URL);
-        const data = await res.json();
-        allPromos = Array.isArray(data) ? data.filter(p => p && p.title && p.title.trim() !== '') : [];
-        renderPromos();
-      } catch (e) {
-        console.error('Error cargando promos:', e);
-      }
-    }
-
-    function openImageLightbox(src, title) {
-      let lb = document.getElementById('promoLightbox');
-      if (!lb) {
-        lb = document.createElement('div');
-        lb.id = 'promoLightbox';
-        lb.className = 'fixed inset-0 bg-black/90 hidden items-center justify-center p-4 z-50 cursor-pointer';
-        lb.onclick = () => { lb.classList.add('hidden'); lb.classList.remove('flex'); };
-        lb.innerHTML = `
-          <div class="max-w-lg w-full flex flex-col items-center gap-3" onclick="event.stopPropagation()">
-            <img id="lbImg" src="" class="w-full max-h-[82vh] object-contain rounded-xl border border-slate-700 shadow-2xl bg-slate-950" />
-            <div class="flex items-center justify-between w-full px-1">
-              <span id="lbTitle" class="text-xs font-bold text-white"></span>
-              <button onclick="document.getElementById('promoLightbox').classList.add('hidden');document.getElementById('promoLightbox').classList.remove('flex');"
-                class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">Cerrar ✕</button>
-            </div>
-          </div>
-        `;
-        document.body.appendChild(lb);
-      }
-      document.getElementById('lbImg').src = src;
-      document.getElementById('lbTitle').innerText = title || '';
-      lb.classList.remove('hidden');
-      lb.classList.add('flex');
-    }
-
-    function renderPromos() {
-      const container = document.getElementById('promosContainer');
-      const badge = document.getElementById('promoCountBadge');
-      const ctxLabel = document.getElementById('promoFilterContext');
-
-      const targetOpDate = dateInput.value || getCurrentOperationalDateISO();
-      const [y, m, d] = targetOpDate.split('-').map(Number);
-      const dayOfWeek = String(new Date(y, m - 1, d).getDay());
-
-      ctxLabel.innerText = `(${DAYS_LABELS[dayOfWeek]} • ${SHIFTS_LABELS[selectedShift]})`;
-
-      const matching = allPromos.filter(p => {
-        const dayMatch = !p.day || p.day === 'ALL' || String(p.day) === dayOfWeek;
-        const shiftMatch = !p.shift || p.shift === 'ALL' || selectedShift === 'ALL' || p.shift === selectedShift;
-        return dayMatch && shiftMatch;
-      });
-
-      badge.innerText = `${matching.length} activa${matching.length === 1 ? '' : 's'}`;
-
-      if (matching.length === 0) {
-        container.innerHTML = `
-          <div class="col-span-full text-xs text-slate-400 bg-slate-900/70 border border-dashed border-slate-700 rounded-xl p-3 flex items-center justify-between">
-            <span>No hay promociones programadas para ${DAYS_LABELS[dayOfWeek]} (${SHIFTS_LABELS[selectedShift]}).</span>
-            ${userRole === 'admin' ? '<button onclick="openPromoModal()" class="px-2.5 py-1 rounded bg-sky-600/20 text-sky-300 border border-sky-600/40 font-semibold">+ Cargar promos</button>' : ''}
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = matching.slice(0, 5).map(p => {
-        const theme = PROMO_COLORS[p.color] || PROMO_COLORS.SKY;
-        const scopeTag = `${p.day && p.day !== 'ALL' ? DAYS_LABELS[p.day] : 'Todos los días'} • ${p.shift && p.shift !== 'ALL' ? p.shift : 'Todo el día'}`;
-        return `
-          <div class="border rounded-xl overflow-hidden ${theme.card} flex flex-col justify-between">
-            ${p.image ? `
-              <div onclick="openImageLightbox('${p.image}', '${p.title.replace(/'/g, "\\'")}')" title="Clic para ampliar"
-                class="w-full bg-slate-950/80 border-b border-slate-800/80 flex items-center justify-center p-1.5 cursor-zoom-in">
-                <img src="${p.image}" alt="${p.title}" class="w-full h-auto max-h-60 object-contain rounded-lg" />
-              </div>` : ''}
-            <div class="p-3 space-y-1.5 flex-1 flex flex-col justify-between">
-              <div>
-                <div class="flex items-start justify-between gap-2">
-                  <div class="text-xs font-extrabold ${theme.title} leading-snug">${p.title}</div>
-                  ${p.badge ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-black whitespace-nowrap ${theme.tag}">${p.badge}</span>` : ''}
-                </div>
-                ${p.desc ? `<div class="text-[11px] text-slate-300 mt-1 leading-tight">${p.desc}</div>` : ''}
-              </div>
-              <div class="text-[10px] text-slate-400 pt-1 border-t border-slate-800/60 flex items-center justify-between">
-                <span>${scopeTag}</span>
-                ${p.image ? '<span class="text-sky-400/80">🔍 Ampliar</span>' : ''}
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function compressPromoImage(file, idx) {
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(ev) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement('canvas');
-          const maxW = 720;
-          const scale = Math.min(1, maxW / img.width);
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
-          document.getElementById(`pImgData_${idx}`).value = dataUrl;
-          const prev = document.getElementById(`pImgPrev_${idx}`);
-          prev.src = dataUrl;
-          prev.classList.remove('hidden');
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function clearPromoImage(idx) {
-      document.getElementById(`pImgData_${idx}`).value = '';
-      const prev = document.getElementById(`pImgPrev_${idx}`);
-      prev.src = '';
-      prev.classList.add('hidden');
-    }
-
-    function openPromoModal() {
-      if (userRole !== 'admin') return;
-      const formContainer = document.getElementById('promoFormRows');
-      formContainer.innerHTML = [0, 1, 2, 3, 4].map(idx => {
-        const item = allPromos[idx] || { title: '', badge: '', desc: '', color: 'SKY', day: 'ALL', shift: 'ALL', image: '' };
-        const colorOpts = Object.entries(PROMO_COLORS).map(([k, v]) =>
-          `<option value="${k}" ${item.color === k ? 'selected' : ''}>${v.label}</option>`
-        ).join('');
-        const dayOpts = Object.entries(DAYS_LABELS).map(([k, v]) =>
-          `<option value="${k}" ${String(item.day || 'ALL') === k ? 'selected' : ''}>${v}</option>`
-        ).join('');
-        const shiftOpts = Object.entries(SHIFTS_LABELS).map(([k, v]) =>
-          `<option value="${k}" ${(item.shift || 'ALL') === k ? 'selected' : ''}>${v}</option>`
-        ).join('');
-
-        return `
-          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold text-sky-400">Promoción #${idx + 1}</span>
-              <div class="flex items-center gap-2">
-                <label class="cursor-pointer px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-semibold text-slate-200 border border-slate-700">
-                  📷 Subir imagen
-                  <input type="file" accept="image/*" class="hidden" onchange="compressPromoImage(this.files[0], ${idx})" />
-                </label>
-                <button type="button" onclick="clearPromoImage(${idx})" class="text-[10px] text-red-400 hover:underline">Quitar foto</button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-              <input id="pTitle_${idx}" type="text" placeholder="Título (Ej: APP YPF Infinia)" value="${item.title || ''}" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />
-              <input id="pBadge_${idx}" type="text" placeholder="Etiqueta (Ej: 15% DTO)" value="${item.badge || ''}" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />
-              <select id="pColor_${idx}" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">${colorOpts}</select>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-              <select id="pDay_${idx}" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-200">${dayOpts}</select>
-              <select id="pShift_${idx}" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-200">${shiftOpts}</select>
-            </div>
-
-            <input id="pDesc_${idx}" type="text" placeholder="Condiciones / Tope de reintegro..." value="${item.desc || ''}" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200" />
-            <input id="pImgData_${idx}" type="hidden" value="${item.image || ''}" />
-            <img id="pImgPrev_${idx}" src="${item.image || ''}" class="${item.image ? '' : 'hidden'} max-h-28 rounded-lg object-contain border border-slate-700 bg-slate-950" />
-          </div>
-        `;
-      }).join('');
-
-      document.getElementById('promoModal').classList.remove('hidden');
-      document.getElementById('promoModal').classList.add('flex');
-    }
-
-    function closePromoModal() {
-      document.getElementById('promoModal').classList.add('hidden');
-      document.getElementById('promoModal').classList.remove('flex');
-    }
-
-    function clearAllPromos() {
-      [0, 1, 2, 3, 4].forEach(idx => {
-        document.getElementById(`pTitle_${idx}`).value = '';
-        document.getElementById(`pBadge_${idx}`).value = '';
-        document.getElementById(`pDesc_${idx}`).value = '';
-        clearPromoImage(idx);
-      });
-    }
-
-    async function savePromos() {
-      if (userRole !== 'admin') return;
-      const list = [];
-      for (let i = 0; i < 5; i++) {
-        const title = document.getElementById(`pTitle_${i}`).value.trim();
-        const badge = document.getElementById(`pBadge_${i}`).value.trim();
-        const desc = document.getElementById(`pDesc_${i}`).value.trim();
-        const color = document.getElementById(`pColor_${i}`).value;
-        const day = document.getElementById(`pDay_${i}`).value;
-        const shift = document.getElementById(`pShift_${i}`).value;
-        const image = document.getElementById(`pImgData_${i}`).value;
-        if (title) {
-          list.push({ title, badge, desc, color, day, shift, image });
-        }
-      }
-
-      await fetch(PROMOS_URL, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(list)
-      });
-
-      allPromos = list;
-      renderPromos();
-      closePromoModal();
-    }
-
-    async function fetchRecords() {
-      try {
-        const res = await fetch(DB_URL);
-        const data = await res.json();
-        allRecords = data ? Object.entries(data).map(([id, val]) => ({ id, ...val })) : [];
-        render();
-      } catch (e) {
-        console.error('Error cargando datos:', e);
-      }
-    }
-
-    function render() {
-      const targetOpDate = dateInput.value || getCurrentOperationalDateISO();
-      const prevCalDate = addDaysISO(targetOpDate, -1);
-
-      const [py, pm, pd] = prevCalDate.split('-');
-      const [ty, tm, td] = targetOpDate.split('-');
-      document.getElementById('operationalRangeLabel').innerText =
-        `Jornada operativa: ${pd}/${pm} 22:00 hs al ${td}/${tm} 22:00 hs • Sacoma S.A.`;
-
-      const opDayRecords = allRecords.map(r => {
-        const info = getRecordOperationalInfo(r);
-        return { ...r, _opDate: info.opDate, _opShift: info.shift };
-      }).filter(r => r._opDate === targetOpDate);
-
-      const filtered = selectedShift === 'ALL'
-        ? opDayRecords
-        : opDayRecords.filter(r => r._opShift === selectedShift);
-
-      const totalLiters = filtered.reduce((acc, r) => acc + (Number(r.liters) || 0), 0);
-      const totalCount = filtered.length;
-
-      const activeHours = getElapsedHours(targetOpDate, selectedShift);
-      const litersPerHour = totalLiters / activeHours;
-      const ratePerHour = totalCount / activeHours;
-
-      const ypfRutaItems = filtered.filter(r => r.payment === 'YPF_EN_RUTA');
-      const ypfRutaCount = ypfRutaItems.length;
-      const ypfRutaLiters = ypfRutaItems.reduce((acc, r) => acc + (Number(r.liters) || 0), 0);
-      const ypfRutaPct = totalLiters > 0 ? (ypfRutaLiters / totalLiters) * 100 : 0;
-
-      const avgGeneral = totalCount > 0 ? totalLiters / totalCount : 0;
-      const naftaItems = filtered.filter(r => r.product === 'SUPER' || r.product === 'INFINIA');
-      const dieselItems = filtered.filter(r => r.product === 'D500' || r.product === 'IDIESEL');
-      const avgNafta = naftaItems.length > 0 ? naftaItems.reduce((a, b) => a + Number(b.liters || 0), 0) / naftaItems.length : 0;
-      const avgDiesel = dieselItems.length > 0 ? dieselItems.reduce((a, b) => a + Number(b.liters || 0), 0) / dieselItems.length : 0;
-
-      const pumps = { 1: { l: 0, c: 0 }, 2: { l: 0, c: 0 }, 3: { l: 0, c: 0 }, 4: { l: 0, c: 0 }, 5: { l: 0, c: 0 }, 6: { l: 0, c: 0 } };
-      filtered.forEach(r => {
-        const p = Number(r.pump) || 1;
-        if (!pumps[p]) pumps[p] = { l: 0, c: 0 };
-        pumps[p].l += Number(r.liters) || 0;
-        pumps[p].c += 1;
-      });
-
-      let topPump = '-';
-      let topPumpData = { l: 0, c: 0 };
-      Object.entries(pumps).forEach(([pNum, info]) => {
-        if (info.l > topPumpData.l) {
-          topPump = `Surtidor ${pNum}`;
-          topPumpData = info;
-        }
-      });
-
-      document.getElementById('kpiLiters').innerText = `${fmtNum(totalLiters)} L`;
-      document.getElementById('kpiLitersPerHour').innerText = `${fmtNum(litersPerHour)} L / hora prom.`;
-      document.getElementById('kpiCount').innerText = totalCount;
-      document.getElementById('kpiRate').innerText = `${fmtNum(ratePerHour)} despachos / hora prom.`;
-      document.getElementById('kpiYpfRutaLiters').innerText = `${fmtNum(ypfRutaLiters)} L`;
-      document.getElementById('kpiYpfRutaCount').innerText = `${ypfRutaCount} transacción${ypfRutaCount === 1 ? '' : 'es'} • ${fmtNum(ypfRutaPct)}%`;
-      document.getElementById('kpiAvg').innerText = `${fmtNum(avgGeneral)} L`;
-      document.getElementById('kpiAvgSplit').innerText = `Naftas: ${fmtNum(avgNafta)} L • Diesel: ${fmtNum(avgDiesel)} L`;
-      document.getElementById('kpiTopPump').innerText = topPump;
-      document.getElementById('kpiTopPumpSub').innerText = `${fmtNum(topPumpData.l)} L (${topPumpData.c} cargas)`;
-
-      const prodStats = {
-        SUPER: { l: 0, a: 0, c: 0 },
-        INFINIA: { l: 0, a: 0, c: 0 },
-        D500: { l: 0, a: 0, c: 0 },
-        IDIESEL: { l: 0, a: 0, c: 0 }
-      };
-      filtered.forEach(r => {
-        if (prodStats[r.product]) {
-          prodStats[r.product].l += Number(r.liters) || 0;
-          prodStats[r.product].a += Number(r.amount) || 0;
-          prodStats[r.product].c += 1;
-        }
-      });
-
-      const totalNafta = prodStats.INFINIA.l + prodStats.SUPER.l;
-      const pctInfinia = totalNafta > 0 ? (prodStats.INFINIA.l / totalNafta) * 100 : 0;
-      const pctSuper = totalNafta > 0 ? (prodStats.SUPER.l / totalNafta) * 100 : 0;
-      document.getElementById('naftaTotalBadge').innerText = `${fmtNum(totalNafta)} L totales`;
-      document.getElementById('infiniaPct').innerText = `${fmtNum(pctInfinia)}%`;
-      document.getElementById('barInfinia').style.width = `${pctInfinia}%`;
-      document.getElementById('barSuper').style.width = `${pctSuper}%`;
-      document.getElementById('infiniaLitersLabel').innerText = `${fmtNum(prodStats.INFINIA.l)} L`;
-      document.getElementById('superLitersLabel').innerText = `${fmtNum(prodStats.SUPER.l)} L`;
-
-      const totalDiesel = prodStats.IDIESEL.l + prodStats.D500.l;
-      const pctIdiesel = totalDiesel > 0 ? (prodStats.IDIESEL.l / totalDiesel) * 100 : 0;
-      const pctD500 = totalDiesel > 0 ? (prodStats.D500.l / totalDiesel) * 100 : 0;
-      document.getElementById('dieselTotalBadge').innerText = `${fmtNum(totalDiesel)} L totales`;
-      document.getElementById('idieselPct').innerText = `${fmtNum(pctIdiesel)}%`;
-      document.getElementById('barIdiesel').style.width = `${pctIdiesel}%`;
-      document.getElementById('barD500').style.width = `${pctD500}%`;
-      document.getElementById('idieselLitersLabel').innerText = `${fmtNum(prodStats.IDIESEL.l)} L`;
-      document.getElementById('d500LitersLabel').innerText = `${fmtNum(prodStats.D500.l)} L`;
-
-      const maxProdLiters = Math.max(...Object.values(prodStats).map(x => x.l), 1);
-      const productBarsEl = document.getElementById('productBars');
-      productBarsEl.innerHTML = ['SUPER', 'INFINIA', 'D500', 'IDIESEL'].map(code => {
-        const meta = PROD_META[code];
-        const st = prodStats[code];
-        const avgP = st.c > 0 ? st.l / st.c : 0;
-        const w = (st.l / maxProdLiters) * 100;
-        return `
-          <div class="space-y-1">
-            <div class="flex justify-between items-baseline">
-              <div>
-                <div class="text-xs font-bold text-white">${meta.label}</div>
-                <div class="text-[11px] text-slate-400">${st.c} despachos • Prom: ${fmtNum(avgP)} L</div>
-              </div>
-              <div class="text-right">
-                <div class="text-xs font-extrabold ${meta.text}">${fmtNum(st.l)} L</div>
-                <div class="text-[11px] text-slate-400">${fmtMoney(st.a)}</div>
-              </div>
-            </div>
-            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-              <div class="${meta.bar} h-full rounded-full transition-all duration-500" style="width: ${w}%"></div>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      const pumpGridEl = document.getElementById('pumpGrid');
-      pumpGridEl.innerHTML = [1, 2, 3, 4, 5, 6].map(num => {
-        const info = pumps[num] || { l: 0, c: 0 };
-        return `
-          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
-            <div class="flex justify-between items-center mb-1.5">
-              <span class="px-2 py-0.5 rounded bg-blue-600/20 text-blue-400 text-[11px] font-bold">Surtidor ${num}</span>
-              <span class="text-[11px] text-slate-400">${info.c} cargas</span>
-            </div>
-            <div class="text-base font-black text-white">${fmtNum(info.l)} L</div>
-          </div>
-        `;
-      }).join('');
-
-      const sorted = [...filtered]
-        .sort((a, b) => `${b.date} ${b.time}`.localeCompare(`${a.date} ${a.time}`))
-        .slice(0, 35);
-
-      const feedBody = document.getElementById('feedBody');
-      feedBody.innerHTML = sorted.map(r => {
-        const meta = PROD_META[r.product] || PROD_META.SUPER;
-        const payBadge = r.payment === 'YPF_EN_RUTA'
-          ? '<span class="px-2 py-0.5 rounded bg-sky-950/90 text-sky-300 border border-sky-500/50 text-[10px] font-bold">YPF EN RUTA</span>'
-          : '<span class="text-slate-400 text-[11px]">Controlador</span>';
-        const [, mm, dd] = (r.date || '').split('-');
-        const shiftTag = r._opShift === 'N' ? 'Noche' : (r._opShift === 'M' ? 'Mañana' : 'Tarde');
-        return `
-          <tr class="hover:bg-slate-800/40">
-            <td class="py-2 px-3 font-mono text-slate-300">${dd}/${mm} ${r.time || '-'}</td>
-            <td class="py-2 px-3 text-slate-400 font-semibold">${shiftTag}</td>
-            <td class="py-2 px-3 font-semibold text-white">Surtidor ${r.pump}</td>
-            <td class="py-2 px-3"><span class="px-2 py-0.5 rounded border text-[11px] font-bold ${meta.badge}">${meta.label}</span></td>
-            <td class="py-2 px-3">${payBadge}</td>
-            <td class="py-2 px-3 text-right font-bold text-white">${fmtNum(r.liters, 2)} L</td>
-            <td class="py-2 px-3 text-right text-slate-300">${fmtMoney(r.amount)}</td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function openManualModal() {
-      if (userRole !== 'admin') return;
-      document.getElementById('manualModal').classList.remove('hidden');
-      document.getElementById('manualModal').classList.add('flex');
-    }
-
-    function closeManualModal() {
-      document.getElementById('manualModal').classList.add('hidden');
-      document.getElementById('manualModal').classList.remove('flex');
-    }
-
-    async function saveManualDispatch() {
-      if (userRole !== 'admin') return;
-      const pump = parseInt(document.getElementById('mPump').value, 10) || 1;
-      const product = document.getElementById('mProd').value;
-      const liters = parseFloat(document.getElementById('mLiters').value) || 0;
-      const payment = document.getElementById('mPay').value;
-      const now = new Date();
-      const time = now.toTimeString().split(' ')[0];
-
-      const payload = {
-        ts: Date.now(),
-        date: formatDateObjISO(now),
-        time,
-        shift: detectCurrentShift(),
-        pump,
-        product,
-        payment,
-        liters,
-        amount: Math.round(liters * (PROD_META[product]?.price || 2200)),
-        source: 'MANUAL'
-      };
-
-      await fetch(`${BASE_URL}/MAN_${Date.now()}.json`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-
-      closeManualModal();
-      fetchRecords();
-    }
-
-    async function simulateDispatch() {
-      if (userRole !== 'admin') return;
-      const prods = ['SUPER', 'INFINIA', 'D500', 'IDIESEL'];
-      const product = prods[Math.floor(Math.random() * prods.length)];
-      const liters = +(Math.random() * 45 + 8).toFixed(2);
-      const now = new Date();
-      const payload = {
-        ts: Date.now(),
-        date: formatDateObjISO(now),
-        time: now.toTimeString().split(' ')[0],
-        shift: detectCurrentShift(),
-        pump: Math.floor(Math.random() * 6) + 1,
-        product,
-        payment: Math.random() > 0.7 ? 'YPF_EN_RUTA' : 'CONTROLADOR',
-        liters,
-        amount: Math.round(liters * PROD_META[product].price),
-        source: 'SIM'
-      };
-      await fetch(`${BASE_URL}/SIM_${Date.now()}.json`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      fetchRecords();
-    }
-
-    async function clearSimulated() {
-      if (userRole !== 'admin') return;
-      const simItems = allRecords.filter(r => r.source === 'SIM');
-      for (const item of simItems) {
-        await fetch(`${BASE_URL}/${item.id}.json`, { method: 'DELETE' });
-      }
-      fetchRecords();
-    }
-
-    loadAuthConfig().then(() => {
-      fetchPromos();
-      fetchRecords();
-      renderPromos();
-    });
-
-    setInterval(() => {
-      if (userRole) {
-        fetchRecords();
-        fetchPromos();
-      }
-    }, 10000);
-  </script>
-</body>
-</html>
+        return Math.max(elapsedInOpDay - 8, 0.25
