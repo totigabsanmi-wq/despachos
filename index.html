@@ -17,6 +17,34 @@
       border: 1px solid #1e293b;
       border-radius: 14px;
     }
+    /* Estilo Tarjeta Corporativa YPF en Ruta */
+    .ruta-card {
+      background: linear-gradient(135deg, #0b2545 0%, #13315c 48%, #0a192f 100%);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 14px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 22px -6px rgba(2, 132, 199, 0.35);
+    }
+    .ruta-card::before {
+      content: '';
+      position: absolute;
+      top: -35%;
+      right: -18%;
+      width: 130px;
+      height: 130px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(250, 204, 21, 0.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .ruta-stripe {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #0284c7 0%, #38bdf8 55%, #facc15 100%);
+    }
     .champagne-text { color: #e6c79c; }
     .champagne-bg { background-color: #e6c79c; }
     .champagne-badge {
@@ -29,11 +57,23 @@
 <body class="min-h-screen p-3 md:p-6">
   <div class="max-w-7xl mx-auto space-y-5">
 
-    <!-- Header -->
+    <!-- Header con Logo YPF Sacoma S.A. -->
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-full bg-blue-600 flex items-center justify-center font-black text-white text-sm tracking-tight shadow-lg shadow-blue-900/40">
-          YPF
+      <div class="flex items-center gap-3.5">
+        <!-- Logo Circular YPF Sacoma S.A. -->
+        <div class="relative w-13 h-13 flex-shrink-0">
+          <svg viewBox="0 0 64 64" class="w-13 h-13 drop-shadow-lg">
+            <defs>
+              <linearGradient id="ypfGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0284c7" />
+                <stop offset="100%" stop-color="#1d4ed8" />
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="30" fill="url(#ypfGrad)" stroke="#38bdf8" stroke-width="2" />
+            <path d="M10 41 Q32 35 54 41" fill="none" stroke="#ffffff" stroke-width="2.2" opacity="0.9" />
+            <text x="32" y="31" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="900" font-size="16" letter-spacing="0.5">YPF</text>
+            <text x="32" y="49" text-anchor="middle" fill="#bae6fd" font-family="Inter, sans-serif" font-weight="800" font-size="6.3" letter-spacing="0.4">SACOMA S.A.</text>
+          </svg>
         </div>
         <div>
           <div class="flex items-center gap-2">
@@ -45,6 +85,9 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
+        <button onclick="openPromoModal()" class="px-3 py-1.5 rounded-lg bg-sky-950/80 hover:bg-sky-900/80 border border-sky-600/60 text-sky-300 text-xs font-semibold transition">
+          ⚙️ Configurar Promos
+        </button>
         <button onclick="simulateDispatch()" class="px-3 py-1.5 rounded-lg bg-emerald-950/70 hover:bg-emerald-900/70 border border-emerald-700/60 text-emerald-300 text-xs font-semibold transition">
           + Simular Despacho
         </button>
@@ -72,6 +115,20 @@
       </div>
     </div>
 
+    <!-- Franja de Promociones Vigentes del Día -->
+    <div class="card p-3.5 space-y-2.5">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-sky-400">🏷️ Promociones Vigentes del Día</span>
+          <span id="promoCountBadge" class="px-2 py-0.5 rounded-full bg-slate-800 text-[10px] font-bold text-slate-300">0 activas</span>
+        </div>
+        <button onclick="openPromoModal()" class="text-[11px] font-semibold text-slate-400 hover:text-sky-300 transition">
+          ✏️ Editar promos
+        </button>
+      </div>
+      <div id="promosContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5"></div>
+    </div>
+
     <!-- KPI Cards -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
       <!-- Litros Vendidos (Turno) + Litros por hora -->
@@ -88,11 +145,19 @@
         <div id="kpiRate" class="text-xs font-semibold text-emerald-400 mt-1">0,0 despachos / hora prom.</div>
       </div>
 
-      <!-- Ventas YPF en Ruta -->
-      <div class="card p-4 border-t-2 border-t-amber-400">
-        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">YPF en Ruta (Cantidad)</div>
-        <div id="kpiYpfRutaCount" class="text-2xl md:text-3xl font-black text-amber-300 mt-1">0</div>
-        <div id="kpiYpfRutaLiters" class="text-xs font-semibold text-slate-400 mt-1">0,0 L despachados • 0%</div>
+      <!-- Tarjeta YPF en Ruta (Litros arriba + Transacciones abajo + Diseño Tarjeta) -->
+      <div class="ruta-card p-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-1.5">
+            <span class="px-1.5 py-0.5 rounded bg-sky-500 text-white font-black text-[10px] tracking-tight">YPF</span>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-200">EN RUTA</span>
+          </div>
+          <!-- Chip metálico estilo tarjeta -->
+          <div class="w-6 h-4 rounded-sm bg-gradient-to-br from-amber-200 via-amber-400 to-amber-600 border border-amber-100/50 opacity-90"></div>
+        </div>
+        <div id="kpiYpfRutaLiters" class="text-2xl md:text-3xl font-black text-white mt-1.5 tracking-tight">0,0 L</div>
+        <div id="kpiYpfRutaCount" class="text-xs font-semibold text-amber-300 mt-1">0 transacciones • 0,0%</div>
+        <div class="ruta-stripe"></div>
       </div>
 
       <!-- Carga Media General -->
@@ -194,6 +259,31 @@
     </div>
   </div>
 
+  <!-- Modal Configuración de Promociones (hasta 5) -->
+  <div id="promoModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-50 overflow-y-auto">
+    <div class="card p-5 w-full max-w-2xl space-y-4 my-auto">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div>
+          <h3 class="text-base font-extrabold text-white">⚙️ Configurar Promociones del Día (Máx. 5)</h3>
+          <p class="text-[11px] text-slate-400">Dejá el título vacío en las filas que no quieras mostrar hoy.</p>
+        </div>
+        <button onclick="closePromoModal()" class="text-slate-400 hover:text-white text-sm font-bold px-2">✕</button>
+      </div>
+
+      <div id="promoFormRows" class="space-y-3 max-h-[65vh] overflow-y-auto pr-1"></div>
+
+      <div class="flex justify-between items-center pt-2 border-t border-slate-800">
+        <button onclick="clearAllPromos()" class="px-3 py-1.5 rounded-lg bg-red-950/60 hover:bg-red-900/60 border border-red-800/50 text-xs text-red-300 font-semibold">
+          Vaciar todas
+        </button>
+        <div class="flex gap-2">
+          <button onclick="closePromoModal()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 text-xs text-slate-300 font-semibold">Cancelar</button>
+          <button onclick="savePromos()" class="px-4 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-xs font-bold text-white">Guardar Promociones</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal Carga Manual -->
   <div id="manualModal" class="fixed inset-0 bg-black/75 hidden items-center justify-center p-4 z-50">
     <div class="card p-5 w-full max-w-md space-y-4">
@@ -234,6 +324,7 @@
   <script>
     const DB_URL = 'https://tvs-ypf-default-rtdb.firebaseio.com/despachosVentas.json';
     const BASE_URL = 'https://tvs-ypf-default-rtdb.firebaseio.com/despachosVentas';
+    const PROMOS_URL = 'https://tvs-ypf-default-rtdb.firebaseio.com/promosDia.json';
 
     const PROD_META = {
       SUPER: { label: 'Nafta Súper', bar: 'bg-sky-500', text: 'text-sky-400', badge: 'bg-sky-950 text-sky-300 border-sky-700/50', price: 2135 },
@@ -242,7 +333,16 @@
       IDIESEL: { label: 'Infinia Diesel', bar: 'bg-emerald-500', text: 'text-emerald-400', badge: 'bg-emerald-950 text-emerald-300 border-emerald-700/50', price: 2545 }
     };
 
+    const PROMO_COLORS = {
+      SKY: { label: 'Azul APP YPF', card: 'bg-sky-950/60 border-sky-600/50', title: 'text-sky-300', tag: 'bg-sky-500/20 text-sky-300' },
+      CHAMPAGNE: { label: 'Champagne Infinia', card: 'bg-amber-950/35 border-[#e6c79c]/50', title: 'champagne-text', tag: 'champagne-badge' },
+      EMERALD: { label: 'Verde Bancos / ACA', card: 'bg-emerald-950/50 border-emerald-600/50', title: 'text-emerald-300', tag: 'bg-emerald-500/20 text-emerald-300' },
+      AMBER: { label: 'Naranja / Noche', card: 'bg-orange-950/50 border-orange-500/50', title: 'text-orange-300', tag: 'bg-orange-500/20 text-orange-300' },
+      PURPLE: { label: 'Violeta Especial', card: 'bg-purple-950/50 border-purple-500/50', title: 'text-purple-300', tag: 'bg-purple-500/20 text-purple-300' }
+    };
+
     let allRecords = [];
+    let activePromos = [];
     let selectedShift = 'M';
 
     function getTodayISO() {
@@ -257,7 +357,6 @@
       return 'N';
     }
 
-    // Calcula las horas transcurridas reales si estamos viendo el día de hoy, o las horas totales del turno
     function getElapsedHours(targetDate, shift) {
       const today = getTodayISO();
       const now = new Date();
@@ -267,17 +366,13 @@
         return shift === 'ALL' ? 24 : 8;
       }
 
-      if (shift === 'ALL') {
-        return Math.max(currentHourDecimal, 0.25);
-      }
+      if (shift === 'ALL') return Math.max(currentHourDecimal, 0.25);
       if (shift === 'M') {
-        if (currentHourDecimal < 6) return 8;
-        if (currentHourDecimal >= 14) return 8;
+        if (currentHourDecimal < 6 || currentHourDecimal >= 14) return 8;
         return Math.max(currentHourDecimal - 6, 0.25);
       }
       if (shift === 'T') {
-        if (currentHourDecimal < 14) return 8;
-        if (currentHourDecimal >= 22) return 8;
+        if (currentHourDecimal < 14 || currentHourDecimal >= 22) return 8;
         return Math.max(currentHourDecimal - 14, 0.25);
       }
       if (shift === 'N') {
@@ -321,6 +416,110 @@
     dateInput.addEventListener('change', render);
     updateShiftButtons();
 
+    async function fetchPromos() {
+      try {
+        const res = await fetch(PROMOS_URL);
+        const data = await res.json();
+        activePromos = Array.isArray(data) ? data.filter(p => p && p.title && p.title.trim() !== '') : [];
+        renderPromos();
+      } catch (e) {
+        console.error('Error cargando promos:', e);
+      }
+    }
+
+    function renderPromos() {
+      const container = document.getElementById('promosContainer');
+      const badge = document.getElementById('promoCountBadge');
+      badge.innerText = `${activePromos.length} activa${activePromos.length === 1 ? '' : 's'}`;
+
+      if (activePromos.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full text-xs text-slate-400 bg-slate-900/70 border border-dashed border-slate-700 rounded-xl p-3 flex items-center justify-between">
+            <span>No hay promociones cargadas para hoy.</span>
+            <button onclick="openPromoModal()" class="px-2.5 py-1 rounded bg-sky-600/20 text-sky-300 border border-sky-600/40 font-semibold">+ Cargar promos</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = activePromos.slice(0, 5).map(p => {
+        const theme = PROMO_COLORS[p.color] || PROMO_COLORS.SKY;
+        return `
+          <div class="border rounded-xl p-3 ${theme.card} flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-2">
+              <div class="text-xs font-extrabold ${theme.title} leading-snug">${p.title}</div>
+              ${p.badge ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-black whitespace-nowrap ${theme.tag}">${p.badge}</span>` : ''}
+            </div>
+            ${p.desc ? `<div class="text-[11px] text-slate-300 mt-1.5 leading-tight">${p.desc}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openPromoModal() {
+      const pin = prompt('Ingresá la clave de administrador para editar promociones:');
+      const savedPin = localStorage.getItem('ypfAdminPin') || '1234';
+      if (pin !== savedPin) return alert('Clave incorrecta');
+
+      const formContainer = document.getElementById('promoFormRows');
+      formContainer.innerHTML = [0, 1, 2, 3, 4].map(idx => {
+        const item = activePromos[idx] || { title: '', badge: '', desc: '', color: 'SKY' };
+        const options = Object.entries(PROMO_COLORS).map(([k, v]) =>
+          `<option value="${k}" ${item.color === k ? 'selected' : ''}>${v.label}</option>`
+        ).join('');
+        return `
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 space-y-2">
+            <div class="text-[11px] font-bold text-slate-400">Promoción #${idx + 1}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+              <input id="pTitle_${idx}" type="text" placeholder="Ej: APP YPF Infinia" value="${item.title || ''}" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />
+              <input id="pBadge_${idx}" type="text" placeholder="Ej: 15% DTO" value="${item.badge || ''}" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />
+              <select id="pColor_${idx}" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">${options}</select>
+            </div>
+            <input id="pDesc_${idx}" type="text" placeholder="Detalle (Ej: Tope $4.000 pagando con dinero en cuenta)" value="${item.desc || ''}" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200" />
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('promoModal').classList.remove('hidden');
+      document.getElementById('promoModal').classList.add('flex');
+    }
+
+    function closePromoModal() {
+      document.getElementById('promoModal').classList.add('hidden');
+      document.getElementById('promoModal').classList.remove('flex');
+    }
+
+    function clearAllPromos() {
+      [0, 1, 2, 3, 4].forEach(idx => {
+        document.getElementById(`pTitle_${idx}`).value = '';
+        document.getElementById(`pBadge_${idx}`).value = '';
+        document.getElementById(`pDesc_${idx}`).value = '';
+      });
+    }
+
+    async function savePromos() {
+      const list = [];
+      for (let i = 0; i < 5; i++) {
+        const title = document.getElementById(`pTitle_${i}`).value.trim();
+        const badge = document.getElementById(`pBadge_${i}`).value.trim();
+        const desc = document.getElementById(`pDesc_${i}`).value.trim();
+        const color = document.getElementById(`pColor_${i}`).value;
+        if (title) {
+          list.push({ title, badge, desc, color });
+        }
+      }
+
+      await fetch(PROMOS_URL, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(list)
+      });
+
+      activePromos = list;
+      renderPromos();
+      closePromoModal();
+    }
+
     async function fetchRecords() {
       try {
         const res = await fetch(DB_URL);
@@ -343,16 +542,15 @@
       const totalLiters = filtered.reduce((acc, r) => acc + (Number(r.liters) || 0), 0);
       const totalCount = filtered.length;
 
-      // Horas reales para promedio por hora
       const activeHours = getElapsedHours(targetDate, selectedShift);
       const litersPerHour = totalLiters / activeHours;
       const ratePerHour = totalCount / activeHours;
 
-      // YPF en Ruta (cantidad y litros)
+      // YPF en Ruta: Litros arriba, transacciones abajo
       const ypfRutaItems = filtered.filter(r => r.payment === 'YPF_EN_RUTA');
       const ypfRutaCount = ypfRutaItems.length;
       const ypfRutaLiters = ypfRutaItems.reduce((acc, r) => acc + (Number(r.liters) || 0), 0);
-      const ypfRutaPct = totalCount > 0 ? (ypfRutaCount / totalCount) * 100 : 0;
+      const ypfRutaPct = totalLiters > 0 ? (ypfRutaLiters / totalLiters) * 100 : 0;
 
       // Carga media
       const avgGeneral = totalCount > 0 ? totalLiters / totalCount : 0;
@@ -384,8 +582,8 @@
       document.getElementById('kpiLitersPerHour').innerText = `${fmtNum(litersPerHour)} L / hora prom.`;
       document.getElementById('kpiCount').innerText = totalCount;
       document.getElementById('kpiRate').innerText = `${fmtNum(ratePerHour)} despachos / hora prom.`;
-      document.getElementById('kpiYpfRutaCount').innerText = ypfRutaCount;
-      document.getElementById('kpiYpfRutaLiters').innerText = `${fmtNum(ypfRutaLiters)} L • ${fmtNum(ypfRutaPct)}% del turno`;
+      document.getElementById('kpiYpfRutaLiters').innerText = `${fmtNum(ypfRutaLiters)} L`;
+      document.getElementById('kpiYpfRutaCount').innerText = `${ypfRutaCount} transacción${ypfRutaCount === 1 ? '' : 'es'} • ${fmtNum(ypfRutaPct)}%`;
       document.getElementById('kpiAvg').innerText = `${fmtNum(avgGeneral)} L`;
       document.getElementById('kpiAvgSplit').innerText = `Naftas: ${fmtNum(avgNafta)} L • Diesel: ${fmtNum(avgDiesel)} L`;
       document.getElementById('kpiTopPump').innerText = topPump;
@@ -476,7 +674,7 @@
       feedBody.innerHTML = sorted.map(r => {
         const meta = PROD_META[r.product] || PROD_META.SUPER;
         const payBadge = r.payment === 'YPF_EN_RUTA'
-          ? '<span class="px-2 py-0.5 rounded bg-amber-950/90 text-amber-300 border border-amber-600/50 text-[10px] font-bold">YPF EN RUTA</span>'
+          ? '<span class="px-2 py-0.5 rounded bg-sky-950/90 text-sky-300 border border-sky-500/50 text-[10px] font-bold">YPF EN RUTA</span>'
           : '<span class="text-slate-400 text-[11px]">Controlador</span>';
         return `
           <tr class="hover:bg-slate-800/40">
@@ -580,8 +778,12 @@
       }
     }
 
+    fetchPromos();
     fetchRecords();
-    setInterval(fetchRecords, 10000);
+    setInterval(() => {
+      fetchRecords();
+      fetchPromos();
+    }, 10000);
   </script>
 </body>
 </html>
