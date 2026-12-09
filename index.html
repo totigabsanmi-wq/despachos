@@ -17,7 +17,6 @@
       border: 1px solid #1e293b;
       border-radius: 14px;
     }
-    /* Estilo idéntico a la tarjeta física YPF Ruta Crédito */
     .ruta-card {
       background-color: #0066cc;
       background-image:
@@ -92,15 +91,14 @@
         <p class="text-xs text-slate-400">Ingresá tu clave de Administrador o Usuario (Solo Lectura)</p>
       </div>
 
-      <div class="space-y-3">
+      <form id="loginForm" class="space-y-3">
         <input id="loginPinInput" type="password" inputmode="numeric" autocomplete="off" placeholder="Ingresá tu clave..."
-          onkeydown="if(event.key==='Enter'){event.preventDefault();tryLogin();}"
           class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-center text-lg font-bold tracking-widest text-white focus:outline-none focus:border-sky-500" />
         <div id="loginError" class="text-xs text-red-400 text-center hidden font-semibold">Clave incorrecta. Verificá e intentá de nuevo.</div>
-        <button type="button" onclick="tryLogin()" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-sm font-bold text-white shadow-lg transition">
+        <button id="loginBtn" type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-sm font-bold text-white shadow-lg transition">
           Ingresar al Tablero
         </button>
-      </div>
+      </form>
     </div>
   </div>
 
@@ -168,7 +166,7 @@
       </div>
     </div>
 
-    <!-- Franja de Promociones Vigentes (filtradas por Día y Turno) -->
+    <!-- Franja de Promociones Vigentes -->
     <div class="card p-3.5 space-y-2.5">
       <div class="flex items-center justify-between">
         <div class="flex flex-wrap items-center gap-2">
@@ -226,7 +224,7 @@
       </div>
     </div>
 
-    <!-- Mix de Naftas (Champagne vs Azul Súper) y Mix de Diesel -->
+    <!-- Mix de Naftas y Mix de Diesel -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
       <div class="card p-4 space-y-3">
         <div class="flex items-center justify-between">
@@ -307,7 +305,7 @@
     </div>
   </div>
 
-  <!-- Modal Configuración de Promociones (Hasta 24 semanales con filtro por día) -->
+  <!-- Modal Configuración de Promociones -->
   <div id="promoModal" class="fixed inset-0 bg-black/85 hidden items-center justify-center p-3 md:p-4 z-50 overflow-y-auto">
     <div class="card p-4 md:p-5 w-full max-w-4xl space-y-3.5 my-auto">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
@@ -318,7 +316,6 @@
         <button onclick="closePromoModal()" class="text-slate-400 hover:text-white text-sm font-bold px-2">✕</button>
       </div>
 
-      <!-- Barra de filtro rápido dentro del modal + botón agregar -->
       <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-950/80 p-2.5 rounded-xl border border-slate-800">
         <div class="flex flex-wrap items-center gap-1.5" id="modalDayFilterBar">
           <span class="text-[11px] text-slate-400 font-semibold mr-1">Ver:</span>
@@ -329,189 +326,4 @@
           <button type="button" onclick="filterModalPromos('4')" data-mday="4" class="mday-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300">Jue</button>
           <button type="button" onclick="filterModalPromos('5')" data-mday="5" class="mday-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300">Vie</button>
           <button type="button" onclick="filterModalPromos('6')" data-mday="6" class="mday-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300">Sáb</button>
-          <button type="button" onclick="filterModalPromos('0')" data-mday="0" class="mday-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300">Dom</button>
-        </div>
-        <button type="button" onclick="addPromoRow()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white shadow">
-          + Agregar Promo (<span id="promoSlotCounter">0</span>/24)
-        </button>
-      </div>
-
-      <div id="promoFormRows" class="space-y-3 max-h-[60vh] overflow-y-auto pr-1"></div>
-
-      <div class="flex justify-between items-center pt-2 border-t border-slate-800">
-        <button type="button" onclick="clearAllPromos()" class="px-3 py-1.5 rounded-lg bg-red-950/60 hover:bg-red-900/60 border border-red-800/50 text-xs text-red-300 font-semibold">
-          Vaciar todas
-        </button>
-        <div class="flex gap-2">
-          <button type="button" onclick="closePromoModal()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 text-xs text-slate-300 font-semibold">Cancelar</button>
-          <button type="button" onclick="savePromos()" class="px-4 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-xs font-bold text-white">Guardar Promociones</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal Gestión de Claves (Admin y Usuario Solo Lectura) -->
-  <div id="pinsModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-50">
-    <div class="card p-5 w-full max-w-md space-y-4">
-      <h3 class="text-base font-bold text-white">🔒 Configurar Claves de Acceso</h3>
-      <div class="space-y-3 text-xs">
-        <div>
-          <label class="block text-amber-300 font-bold mb-1">Clave Administrador (Control total y edición)</label>
-          <input id="cfgAdminPin" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white font-mono" />
-        </div>
-        <div>
-          <label class="block text-sky-300 font-bold mb-1">Clave Usuario (Solo lectura / visualización)</label>
-          <input id="cfgViewerPin" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white font-mono" />
-        </div>
-      </div>
-      <div class="flex justify-end gap-2 pt-2">
-        <button onclick="closePinsModal()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs text-slate-300">Cancelar</button>
-        <button onclick="savePins()" class="px-4 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-xs font-bold text-white">Guardar Claves</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal Carga Manual -->
-  <div id="manualModal" class="fixed inset-0 bg-black/75 hidden items-center justify-center p-4 z-50">
-    <div class="card p-5 w-full max-w-md space-y-4">
-      <h3 class="text-base font-bold text-white">Registrar Despacho Manual</h3>
-      <div class="grid grid-cols-2 gap-3 text-xs">
-        <div>
-          <label class="block text-slate-400 mb-1">Surtidor (1-6)</label>
-          <input id="mPump" type="number" min="1" max="6" value="1" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white" />
-        </div>
-        <div>
-          <label class="block text-slate-400 mb-1">Producto</label>
-          <select id="mProd" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white">
-            <option value="SUPER">Nafta Súper</option>
-            <option value="INFINIA">Infinia Nafta</option>
-            <option value="D500">Diesel 500</option>
-            <option value="IDIESEL">Infinia Diesel</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-slate-400 mb-1">Litros</label>
-          <input id="mLiters" type="number" step="0.01" value="25.00" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white" />
-        </div>
-        <div>
-          <label class="block text-slate-400 mb-1">Condición</label>
-          <select id="mPay" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white">
-            <option value="CONTROLADOR">Contado / Tarjeta</option>
-            <option value="YPF_EN_RUTA">YPF en Ruta</option>
-          </select>
-        </div>
-      </div>
-      <div class="flex justify-end gap-2 pt-2">
-        <button onclick="closeManualModal()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs text-slate-300">Cancelar</button>
-        <button onclick="saveManualDispatch()" class="px-4 py-1.5 rounded-lg bg-blue-600 text-xs font-bold text-white">Guardar</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const DB_URL = 'https://tvs-ypf-default-rtdb.firebaseio.com/despachosVentas.json';
-    const BASE_URL = 'https://tvs-ypf-default-rtdb.firebaseio.com/despachosVentas';
-    const PROMOS_URL = 'https://tvs-ypf-default-rtdb.firebaseio.com/promosConfig.json';
-    const AUTH_URL = 'https://tvs-ypf-default-rtdb.firebaseio.com/authConfig.json';
-    const MAX_PROMOS = 24;
-
-    const PROD_META = {
-      SUPER: { label: 'Nafta Súper', bar: 'bg-sky-500', text: 'text-sky-400', badge: 'bg-sky-950 text-sky-300 border-sky-700/50', price: 2135 },
-      INFINIA: { label: 'Infinia Nafta', bar: 'champagne-bg', text: 'champagne-text', badge: 'champagne-badge', price: 2355 },
-      D500: { label: 'Diesel 500', bar: 'bg-amber-500', text: 'text-amber-400', badge: 'bg-amber-950 text-amber-300 border-amber-700/50', price: 2295 },
-      IDIESEL: { label: 'Infinia Diesel', bar: 'bg-emerald-500', text: 'text-emerald-400', badge: 'bg-emerald-950 text-emerald-300 border-emerald-700/50', price: 2545 }
-    };
-
-    const PROMO_COLORS = {
-      SKY: { label: 'Azul APP YPF', card: 'bg-sky-950/60 border-sky-600/50', title: 'text-sky-300', tag: 'bg-sky-500/20 text-sky-300' },
-      CHAMPAGNE: { label: 'Champagne Infinia', card: 'bg-amber-950/35 border-[#e6c79c]/50', title: 'champagne-text', tag: 'champagne-badge' },
-      EMERALD: { label: 'Verde Bancos / ACA', card: 'bg-emerald-950/50 border-emerald-600/50', title: 'text-emerald-300', tag: 'bg-emerald-500/20 text-emerald-300' },
-      AMBER: { label: 'Naranja / Noche', card: 'bg-orange-950/50 border-orange-500/50', title: 'text-orange-300', tag: 'bg-orange-500/20 text-orange-300' },
-      PURPLE: { label: 'Violeta Especial', card: 'bg-purple-950/50 border-purple-500/50', title: 'text-purple-300', tag: 'bg-purple-500/20 text-purple-300' }
-    };
-
-    const DAYS_LABELS = {
-      ALL: 'Todos los días',
-      1: 'Lunes',
-      2: 'Martes',
-      3: 'Miércoles',
-      4: 'Jueves',
-      5: 'Viernes',
-      6: 'Sábado',
-      0: 'Domingo'
-    };
-
-    const SHIFTS_LABELS = {
-      ALL: 'Todos los turnos',
-      N: 'Turno Noche (22-06)',
-      M: 'Turno Mañana (06-14)',
-      T: 'Turno Tarde (14-22)'
-    };
-
-    let authPins = { admin: '1234', viewer: '2270' };
-    let userRole = sessionStorage.getItem('ypfSessionRole') || null;
-    let allRecords = [];
-    let allPromos = [];
-    let draftPromos = [];
-    let modalDayFilter = 'ALL';
-    let selectedShift = 'N';
-
-    function formatDateObjISO(d) {
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    }
-
-    function addDaysISO(isoDate, deltaDays) {
-      const [y, m, d] = isoDate.split('-').map(Number);
-      const dt = new Date(y, m - 1, d + deltaDays);
-      return formatDateObjISO(dt);
-    }
-
-    function getCurrentOperationalDateISO() {
-      const now = new Date();
-      if (now.getHours() >= 22) {
-        const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-        return formatDateObjISO(tomorrow);
-      }
-      return formatDateObjISO(now);
-    }
-
-    function getRecordOperationalInfo(rec) {
-      const hr = parseInt((rec.time || '00:00:00').split(':')[0], 10) || 0;
-      if (hr >= 22) {
-        return { opDate: addDaysISO(rec.date, 1), shift: 'N' };
-      }
-      if (hr < 6) {
-        return { opDate: rec.date, shift: 'N' };
-      }
-      if (hr < 14) {
-        return { opDate: rec.date, shift: 'M' };
-      }
-      return { opDate: rec.date, shift: 'T' };
-    }
-
-    function detectCurrentShift() {
-      const h = new Date().getHours();
-      if (h >= 22 || h < 6) return 'N';
-      if (h >= 6 && h < 14) return 'M';
-      return 'T';
-    }
-
-    function getElapsedHours(targetOpDate, shift) {
-      const currentOpDate = getCurrentOperationalDateISO();
-      if (targetOpDate !== currentOpDate) {
-        return shift === 'ALL' ? 24 : 8;
-      }
-
-      const now = new Date();
-      const decHour = now.getHours() + (now.getMinutes() / 60);
-      const elapsedInOpDay = decHour >= 22 ? (decHour - 22) : (decHour + 2);
-
-      if (shift === 'ALL') return Math.max(elapsedInOpDay, 0.25);
-      if (shift === 'N') {
-        if (elapsedInOpDay >= 8) return 8;
-        return Math.max(elapsedInOpDay, 0.25);
-      }
-      if (shift === 'M') {
-        if (elapsedInOpDay < 8) return 8;
-        if (elapsedInOpDay >= 16) return 8;
-        return Math.max(elapsedInOpDay - 8, 0.25
+          <button type="button" onclick="filterModalPromos('0')" data-mday="0" class="mday
