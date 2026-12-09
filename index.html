@@ -163,7 +163,7 @@
           ✏️ Editar promos
         </button>
       </div>
-      <div id="promosContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+      <div id="promosContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-start"></div>
     </div>
 
     <!-- KPI Cards -->
@@ -626,6 +626,31 @@
       }
     }
 
+    function openImageLightbox(src, title) {
+      let lb = document.getElementById('promoLightbox');
+      if (!lb) {
+        lb = document.createElement('div');
+        lb.id = 'promoLightbox';
+        lb.className = 'fixed inset-0 bg-black/90 hidden items-center justify-center p-4 z-50 cursor-pointer';
+        lb.onclick = () => { lb.classList.add('hidden'); lb.classList.remove('flex'); };
+        lb.innerHTML = `
+          <div class="max-w-lg w-full flex flex-col items-center gap-3" onclick="event.stopPropagation()">
+            <img id="lbImg" src="" class="w-full max-h-[82vh] object-contain rounded-xl border border-slate-700 shadow-2xl bg-slate-950" />
+            <div class="flex items-center justify-between w-full px-1">
+              <span id="lbTitle" class="text-xs font-bold text-white"></span>
+              <button onclick="document.getElementById('promoLightbox').classList.add('hidden');document.getElementById('promoLightbox').classList.remove('flex');"
+                class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">Cerrar ✕</button>
+            </div>
+          </div>
+        `;
+        document.body.appendChild(lb);
+      }
+      document.getElementById('lbImg').src = src;
+      document.getElementById('lbTitle').innerText = title || '';
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+
     function renderPromos() {
       const container = document.getElementById('promosContainer');
       const badge = document.getElementById('promoCountBadge');
@@ -660,7 +685,11 @@
         const scopeTag = `${p.day && p.day !== 'ALL' ? DAYS_LABELS[p.day] : 'Todos los días'} • ${p.shift && p.shift !== 'ALL' ? p.shift : 'Todo el día'}`;
         return `
           <div class="border rounded-xl overflow-hidden ${theme.card} flex flex-col justify-between">
-            ${p.image ? `<img src="${p.image}" alt="${p.title}" class="w-full h-28 object-cover border-b border-slate-800/80" />` : ''}
+            ${p.image ? `
+              <div onclick="openImageLightbox('${p.image}', '${p.title.replace(/'/g, "\\'")}')" title="Clic para ampliar"
+                class="w-full bg-slate-950/80 border-b border-slate-800/80 flex items-center justify-center p-1.5 cursor-zoom-in">
+                <img src="${p.image}" alt="${p.title}" class="w-full h-auto max-h-60 object-contain rounded-lg" />
+              </div>` : ''}
             <div class="p-3 space-y-1.5 flex-1 flex flex-col justify-between">
               <div>
                 <div class="flex items-start justify-between gap-2">
@@ -669,7 +698,10 @@
                 </div>
                 ${p.desc ? `<div class="text-[11px] text-slate-300 mt-1 leading-tight">${p.desc}</div>` : ''}
               </div>
-              <div class="text-[10px] text-slate-400 pt-1 border-t border-slate-800/60">${scopeTag}</div>
+              <div class="text-[10px] text-slate-400 pt-1 border-t border-slate-800/60 flex items-center justify-between">
+                <span>${scopeTag}</span>
+                ${p.image ? '<span class="text-sky-400/80">🔍 Ampliar</span>' : ''}
+              </div>
             </div>
           </div>
         `;
@@ -683,13 +715,13 @@
         const img = new Image();
         img.onload = function() {
           const canvas = document.createElement('canvas');
-          const maxW = 480;
+          const maxW = 720;
           const scale = Math.min(1, maxW / img.width);
           canvas.width = img.width * scale;
           canvas.height = img.height * scale;
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
           document.getElementById(`pImgData_${idx}`).value = dataUrl;
           const prev = document.getElementById(`pImgPrev_${idx}`);
           prev.src = dataUrl;
@@ -748,7 +780,7 @@
 
             <input id="pDesc_${idx}" type="text" placeholder="Condiciones / Tope de reintegro..." value="${item.desc || ''}" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200" />
             <input id="pImgData_${idx}" type="hidden" value="${item.image || ''}" />
-            <img id="pImgPrev_${idx}" src="${item.image || ''}" class="${item.image ? '' : 'hidden'} h-20 rounded-lg object-cover border border-slate-700" />
+            <img id="pImgPrev_${idx}" src="${item.image || ''}" class="${item.image ? '' : 'hidden'} max-h-28 rounded-lg object-contain border border-slate-700 bg-slate-950" />
           </div>
         `;
       }).join('');
@@ -863,4 +895,206 @@
       });
 
       document.getElementById('kpiLiters').innerText = `${fmtNum(totalLiters)} L`;
-      document.getElement
+      document.getElementById('kpiLitersPerHour').innerText = `${fmtNum(litersPerHour)} L / hora prom.`;
+      document.getElementById('kpiCount').innerText = totalCount;
+      document.getElementById('kpiRate').innerText = `${fmtNum(ratePerHour)} despachos / hora prom.`;
+      document.getElementById('kpiYpfRutaLiters').innerText = `${fmtNum(ypfRutaLiters)} L`;
+      document.getElementById('kpiYpfRutaCount').innerText = `${ypfRutaCount} transacción${ypfRutaCount === 1 ? '' : 'es'} • ${fmtNum(ypfRutaPct)}%`;
+      document.getElementById('kpiAvg').innerText = `${fmtNum(avgGeneral)} L`;
+      document.getElementById('kpiAvgSplit').innerText = `Naftas: ${fmtNum(avgNafta)} L • Diesel: ${fmtNum(avgDiesel)} L`;
+      document.getElementById('kpiTopPump').innerText = topPump;
+      document.getElementById('kpiTopPumpSub').innerText = `${fmtNum(topPumpData.l)} L (${topPumpData.c} cargas)`;
+
+      const prodStats = {
+        SUPER: { l: 0, a: 0, c: 0 },
+        INFINIA: { l: 0, a: 0, c: 0 },
+        D500: { l: 0, a: 0, c: 0 },
+        IDIESEL: { l: 0, a: 0, c: 0 }
+      };
+      filtered.forEach(r => {
+        if (prodStats[r.product]) {
+          prodStats[r.product].l += Number(r.liters) || 0;
+          prodStats[r.product].a += Number(r.amount) || 0;
+          prodStats[r.product].c += 1;
+        }
+      });
+
+      const totalNafta = prodStats.INFINIA.l + prodStats.SUPER.l;
+      const pctInfinia = totalNafta > 0 ? (prodStats.INFINIA.l / totalNafta) * 100 : 0;
+      const pctSuper = totalNafta > 0 ? (prodStats.SUPER.l / totalNafta) * 100 : 0;
+      document.getElementById('naftaTotalBadge').innerText = `${fmtNum(totalNafta)} L totales`;
+      document.getElementById('infiniaPct').innerText = `${fmtNum(pctInfinia)}%`;
+      document.getElementById('barInfinia').style.width = `${pctInfinia}%`;
+      document.getElementById('barSuper').style.width = `${pctSuper}%`;
+      document.getElementById('infiniaLitersLabel').innerText = `${fmtNum(prodStats.INFINIA.l)} L`;
+      document.getElementById('superLitersLabel').innerText = `${fmtNum(prodStats.SUPER.l)} L`;
+
+      const totalDiesel = prodStats.IDIESEL.l + prodStats.D500.l;
+      const pctIdiesel = totalDiesel > 0 ? (prodStats.IDIESEL.l / totalDiesel) * 100 : 0;
+      const pctD500 = totalDiesel > 0 ? (prodStats.D500.l / totalDiesel) * 100 : 0;
+      document.getElementById('dieselTotalBadge').innerText = `${fmtNum(totalDiesel)} L totales`;
+      document.getElementById('idieselPct').innerText = `${fmtNum(pctIdiesel)}%`;
+      document.getElementById('barIdiesel').style.width = `${pctIdiesel}%`;
+      document.getElementById('barD500').style.width = `${pctD500}%`;
+      document.getElementById('idieselLitersLabel').innerText = `${fmtNum(prodStats.IDIESEL.l)} L`;
+      document.getElementById('d500LitersLabel').innerText = `${fmtNum(prodStats.D500.l)} L`;
+
+      const maxProdLiters = Math.max(...Object.values(prodStats).map(x => x.l), 1);
+      const productBarsEl = document.getElementById('productBars');
+      productBarsEl.innerHTML = ['SUPER', 'INFINIA', 'D500', 'IDIESEL'].map(code => {
+        const meta = PROD_META[code];
+        const st = prodStats[code];
+        const avgP = st.c > 0 ? st.l / st.c : 0;
+        const w = (st.l / maxProdLiters) * 100;
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between items-baseline">
+              <div>
+                <div class="text-xs font-bold text-white">${meta.label}</div>
+                <div class="text-[11px] text-slate-400">${st.c} despachos • Prom: ${fmtNum(avgP)} L</div>
+              </div>
+              <div class="text-right">
+                <div class="text-xs font-extrabold ${meta.text}">${fmtNum(st.l)} L</div>
+                <div class="text-[11px] text-slate-400">${fmtMoney(st.a)}</div>
+              </div>
+            </div>
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div class="${meta.bar} h-full rounded-full transition-all duration-500" style="width: ${w}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const pumpGridEl = document.getElementById('pumpGrid');
+      pumpGridEl.innerHTML = [1, 2, 3, 4, 5, 6].map(num => {
+        const info = pumps[num] || { l: 0, c: 0 };
+        return `
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
+            <div class="flex justify-between items-center mb-1.5">
+              <span class="px-2 py-0.5 rounded bg-blue-600/20 text-blue-400 text-[11px] font-bold">Surtidor ${num}</span>
+              <span class="text-[11px] text-slate-400">${info.c} cargas</span>
+            </div>
+            <div class="text-base font-black text-white">${fmtNum(info.l)} L</div>
+          </div>
+        `;
+      }).join('');
+
+      const sorted = [...filtered]
+        .sort((a, b) => `${b.date} ${b.time}`.localeCompare(`${a.date} ${a.time}`))
+        .slice(0, 35);
+
+      const feedBody = document.getElementById('feedBody');
+      feedBody.innerHTML = sorted.map(r => {
+        const meta = PROD_META[r.product] || PROD_META.SUPER;
+        const payBadge = r.payment === 'YPF_EN_RUTA'
+          ? '<span class="px-2 py-0.5 rounded bg-sky-950/90 text-sky-300 border border-sky-500/50 text-[10px] font-bold">YPF EN RUTA</span>'
+          : '<span class="text-slate-400 text-[11px]">Controlador</span>';
+        const [, mm, dd] = (r.date || '').split('-');
+        const shiftTag = r._opShift === 'N' ? 'Noche' : (r._opShift === 'M' ? 'Mañana' : 'Tarde');
+        return `
+          <tr class="hover:bg-slate-800/40">
+            <td class="py-2 px-3 font-mono text-slate-300">${dd}/${mm} ${r.time || '-'}</td>
+            <td class="py-2 px-3 text-slate-400 font-semibold">${shiftTag}</td>
+            <td class="py-2 px-3 font-semibold text-white">Surtidor ${r.pump}</td>
+            <td class="py-2 px-3"><span class="px-2 py-0.5 rounded border text-[11px] font-bold ${meta.badge}">${meta.label}</span></td>
+            <td class="py-2 px-3">${payBadge}</td>
+            <td class="py-2 px-3 text-right font-bold text-white">${fmtNum(r.liters, 2)} L</td>
+            <td class="py-2 px-3 text-right text-slate-300">${fmtMoney(r.amount)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openManualModal() {
+      if (userRole !== 'admin') return;
+      document.getElementById('manualModal').classList.remove('hidden');
+      document.getElementById('manualModal').classList.add('flex');
+    }
+
+    function closeManualModal() {
+      document.getElementById('manualModal').classList.add('hidden');
+      document.getElementById('manualModal').classList.remove('flex');
+    }
+
+    async function saveManualDispatch() {
+      if (userRole !== 'admin') return;
+      const pump = parseInt(document.getElementById('mPump').value, 10) || 1;
+      const product = document.getElementById('mProd').value;
+      const liters = parseFloat(document.getElementById('mLiters').value) || 0;
+      const payment = document.getElementById('mPay').value;
+      const now = new Date();
+      const time = now.toTimeString().split(' ')[0];
+
+      const payload = {
+        ts: Date.now(),
+        date: formatDateObjISO(now),
+        time,
+        shift: detectCurrentShift(),
+        pump,
+        product,
+        payment,
+        liters,
+        amount: Math.round(liters * (PROD_META[product]?.price || 2200)),
+        source: 'MANUAL'
+      };
+
+      await fetch(`${BASE_URL}/MAN_${Date.now()}.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      closeManualModal();
+      fetchRecords();
+    }
+
+    async function simulateDispatch() {
+      if (userRole !== 'admin') return;
+      const prods = ['SUPER', 'INFINIA', 'D500', 'IDIESEL'];
+      const product = prods[Math.floor(Math.random() * prods.length)];
+      const liters = +(Math.random() * 45 + 8).toFixed(2);
+      const now = new Date();
+      const payload = {
+        ts: Date.now(),
+        date: formatDateObjISO(now),
+        time: now.toTimeString().split(' ')[0],
+        shift: detectCurrentShift(),
+        pump: Math.floor(Math.random() * 6) + 1,
+        product,
+        payment: Math.random() > 0.7 ? 'YPF_EN_RUTA' : 'CONTROLADOR',
+        liters,
+        amount: Math.round(liters * PROD_META[product].price),
+        source: 'SIM'
+      };
+      await fetch(`${BASE_URL}/SIM_${Date.now()}.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      fetchRecords();
+    }
+
+    async function clearSimulated() {
+      if (userRole !== 'admin') return;
+      const simItems = allRecords.filter(r => r.source === 'SIM');
+      for (const item of simItems) {
+        await fetch(`${BASE_URL}/${item.id}.json`, { method: 'DELETE' });
+      }
+      fetchRecords();
+    }
+
+    loadAuthConfig().then(() => {
+      fetchPromos();
+      fetchRecords();
+      renderPromos();
+    });
+
+    setInterval(() => {
+      if (userRole) {
+        fetchRecords();
+        fetchPromos();
+      }
+    }, 10000);
+  </script>
+</body>
+</html>
