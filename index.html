@@ -60,6 +60,34 @@
       border: 10px solid rgba(56, 189, 248, 0.28);
       pointer-events: none;
     }
+    /* Tema Etiqueta ELAION AURO (Negro carbón + Oro metálico) */
+    .auro-card {
+      background-color: #09090b;
+      background-image:
+        radial-gradient(circle at 90% 12%, rgba(212, 175, 55, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 10% 90%, rgba(180, 138, 40, 0.14) 0%, transparent 45%),
+        linear-gradient(155deg, #161412 0%, #09090b 60%, #12100c 100%);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-radius: 14px;
+      box-shadow: 0 10px 26px -8px rgba(212, 175, 55, 0.28), inset 0 1px 0 rgba(245, 215, 110, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+    .auro-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #8a641b 0%, #f5d76e 50%, #9c7221 100%);
+    }
+    .auro-gold {
+      color: #f3cf65;
+    }
+    .auro-row-1 {
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.22) 0%, rgba(212, 175, 55, 0.05) 100%);
+    }
     .champagne-text { color: #e6c79c; }
     .champagne-bg { background-color: #e6c79c; }
     .champagne-badge {
@@ -69,7 +97,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen p-3 md:p-6">
+<body class="min-h-screen p-3 md:p-5">
 
   <!-- Pantalla de Acceso -->
   <div id="loginOverlay" class="fixed inset-0 bg-[#060911]/95 backdrop-blur-md flex items-center justify-center p-4 z-50">
@@ -107,10 +135,10 @@
   <div id="appRoot" class="max-w-7xl mx-auto space-y-4 hidden">
 
     <!-- Header con Logo YPF Sacoma S.A. -->
-    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
       <div class="flex items-center gap-3.5">
-        <div class="relative w-13 h-13 flex-shrink-0">
-          <svg viewBox="0 0 64 64" class="w-13 h-13 drop-shadow-lg">
+        <div class="relative w-12 h-12 flex-shrink-0">
+          <svg viewBox="0 0 64 64" class="w-12 h-12 drop-shadow-lg">
             <defs>
               <linearGradient id="ypfGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#0284c7" />
@@ -133,90 +161,100 @@
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
-        <button type="button" onclick="openStaffModal()" class="admin-only hidden px-3 py-1.5 rounded-lg bg-indigo-950/80 hover:bg-indigo-900/80 border border-indigo-600/60 text-indigo-300 text-xs font-semibold transition">
-          👥 Editar Turnos
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button type="button" onclick="openStaffModal()" class="admin-only hidden px-2.5 py-1.5 rounded-lg bg-indigo-950/80 hover:bg-indigo-900/80 border border-indigo-600/60 text-indigo-300 text-xs font-semibold transition">
+          👥 Turnos
         </button>
-        <button type="button" onclick="openRankingModal()" class="admin-only hidden px-3 py-1.5 rounded-lg bg-yellow-950/70 hover:bg-yellow-900/70 border border-yellow-600/60 text-yellow-300 text-xs font-semibold transition">
-          🏆 Editar Top 3
+        <button type="button" onclick="openRankingModal()" class="admin-only hidden px-2.5 py-1.5 rounded-lg bg-amber-950/80 hover:bg-amber-900/80 border border-amber-500/60 text-amber-300 text-xs font-semibold transition">
+          🏆 Top 3
         </button>
-        <button type="button" onclick="openPromoModal()" class="admin-only hidden px-3 py-1.5 rounded-lg bg-sky-950/80 hover:bg-sky-900/80 border border-sky-600/60 text-sky-300 text-xs font-semibold transition">
+        <button type="button" onclick="openPromoModal()" class="admin-only hidden px-2.5 py-1.5 rounded-lg bg-sky-950/80 hover:bg-sky-900/80 border border-sky-600/60 text-sky-300 text-xs font-semibold transition">
           ⚙️ Promos
         </button>
-        <button type="button" onclick="simulateDispatch()" class="admin-only hidden px-3 py-1.5 rounded-lg bg-emerald-950/70 hover:bg-emerald-900/70 border border-emerald-700/60 text-emerald-300 text-xs font-semibold transition">
+        <button type="button" onclick="simulateDispatch()" class="admin-only hidden px-2.5 py-1.5 rounded-lg bg-emerald-950/70 hover:bg-emerald-900/70 border border-emerald-700/60 text-emerald-300 text-xs font-semibold transition">
           + Simular
         </button>
-        <button type="button" onclick="openManualModal()" class="admin-only hidden px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition">
+        <button type="button" onclick="openManualModal()" class="admin-only hidden px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition">
           + Manual
         </button>
-        <button type="button" onclick="openPinsModal()" class="admin-only hidden px-3 py-1.5 rounded-lg bg-amber-950/60 hover:bg-amber-900/60 border border-amber-700/50 text-amber-300 text-xs font-semibold transition">
+        <button type="button" onclick="openPinsModal()" class="admin-only hidden px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-amber-300 text-xs font-semibold transition">
           🔒 Claves
         </button>
-        <button type="button" onclick="logout()" class="px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-semibold transition">
+        <button type="button" onclick="logout()" class="px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-semibold transition">
           Salir
         </button>
       </div>
     </div>
 
-    <!-- Filtros de Turno (Primero Noche) y Fecha Operativa -->
-    <div class="card p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <div class="flex flex-wrap gap-1.5" id="shiftTabs">
-        <button type="button" data-shift="N" class="shift-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white">Noche (22-06)</button>
-        <button type="button" data-shift="M" class="shift-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Mañana (06-14)</button>
-        <button type="button" data-shift="T" class="shift-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Tarde (14-22)</button>
-        <button type="button" data-shift="ALL" class="shift-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Jornada Completa</button>
+    <!-- Filtros de Turno + Colaboradores Compactos + Fecha Operativa -->
+    <div class="card p-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+      <div class="flex flex-wrap items-center gap-1.5" id="shiftTabs">
+        <button type="button" data-shift="N" class="shift-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white">Noche (22-06)</button>
+        <button type="button" data-shift="M" class="shift-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Mañana (06-14)</button>
+        <button type="button" data-shift="T" class="shift-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Tarde (14-22)</button>
+        <button type="button" data-shift="ALL" class="shift-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Jornada Completa</button>
       </div>
 
-      <div class="flex items-center gap-2">
+      <!-- Colaboradores compactos en línea -->
+      <div class="flex flex-wrap items-center gap-1.5 bg-slate-950/75 border border-slate-800/90 rounded-lg px-2.5 py-1">
+        <span class="text-[11px] font-bold text-indigo-300 whitespace-nowrap">👥 Playa:</span>
+        <div id="staffCompactList" class="flex flex-wrap items-center gap-1"></div>
+        <button type="button" onclick="openStaffModal()" title="Editar turno de hoy" class="admin-only hidden text-[10px] text-slate-400 hover:text-indigo-300 ml-1">✏️</button>
+      </div>
+
+      <div class="flex items-center gap-2 self-end lg:self-auto">
         <label for="dateFilter" class="text-xs text-slate-400 font-medium">Jornada:</label>
-        <input type="date" id="dateFilter" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs font-semibold text-white focus:outline-none focus:border-blue-500" />
+        <input type="date" id="dateFilter" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs font-semibold text-white focus:outline-none focus:border-blue-500" />
       </div>
     </div>
 
-    <!-- Franja de Equipo en Turno + Podio Top 3 Ventas -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
-      <!-- Equipo en Turno -->
-      <div class="card p-3.5 lg:col-span-5 flex flex-col justify-between space-y-2.5 border-l-4 border-l-indigo-500">
+    <!-- Franja Paralela: Promociones Vigentes (Izquierda) + Ranking Elaion Auro (Derecha) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
+
+      <!-- Promociones Vigentes (8 columnas) -->
+      <div class="card p-3.5 lg:col-span-8 space-y-2.5 flex flex-col justify-between">
         <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-300">👥 Equipo en Turno</span>
-            <span id="staffShiftLabel" class="text-[11px] text-slate-400 font-medium"></span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-400">🏷️ Promociones Vigentes</span>
+            <span id="promoFilterContext" class="text-[11px] text-slate-400 font-medium"></span>
+            <span id="promoCountBadge" class="px-2 py-0.5 rounded-full bg-slate-800 text-[10px] font-bold text-slate-300">0 activas</span>
           </div>
-          <button type="button" onclick="openStaffModal()" class="admin-only hidden text-[11px] font-semibold text-slate-400 hover:text-indigo-300 transition">
+          <button type="button" onclick="openPromoModal()" class="admin-only hidden text-[11px] font-semibold text-slate-400 hover:text-sky-300 transition">
+            ✏️ Editar promos
+          </button>
+        </div>
+        <div id="promosContainer" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5 items-stretch flex-1"></div>
+      </div>
+
+      <!-- Tabla Ranking Top 3 — Tema Etiqueta ELAION AURO (4 columnas pegado a la derecha) -->
+      <div class="auro-card p-3.5 lg:col-span-4 flex flex-col justify-between space-y-2.5">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="px-1.5 py-0.5 rounded bg-amber-400/15 border border-amber-400/40 text-[9px] font-black tracking-widest uppercase auro-gold">ELAION AURO</span>
+              <span class="text-xs font-black uppercase tracking-wider text-white">Ranking Ventas</span>
+            </div>
+            <div id="rankingSubtitleLabel" class="text-[10px] text-amber-200/70 font-medium mt-0.5"></div>
+          </div>
+          <button type="button" onclick="openRankingModal()" class="admin-only hidden px-2 py-0.5 rounded bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-[10px] font-bold auro-gold transition">
             ✏️ Editar
           </button>
         </div>
-        <div id="staffDisplayContainer" class="flex flex-wrap gap-1.5 items-center min-h-[38px]"></div>
+
+        <div class="overflow-hidden rounded-xl border border-amber-500/30 bg-black/50">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-amber-500/30 bg-amber-500/10 text-[10px] font-extrabold uppercase tracking-wider auro-gold">
+                <th class="py-1.5 px-2.5 w-12 text-center">Pos.</th>
+                <th class="py-1.5 px-2.5">Colaborador</th>
+                <th class="py-1.5 px-2.5 text-right">Litros</th>
+              </tr>
+            </thead>
+            <tbody id="rankingTableBody" class="divide-y divide-amber-500/15 text-xs"></tbody>
+          </table>
+        </div>
       </div>
 
-      <!-- Podio Ranking de Ventas Top 3 -->
-      <div class="card p-3.5 lg:col-span-7 flex flex-col justify-between space-y-2.5 border-l-4 border-l-yellow-500">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-yellow-400">🏆 Ranking de Ventas — Top 3</span>
-            <span id="rankingSubtitleLabel" class="text-[11px] text-slate-400 font-medium"></span>
-          </div>
-          <button type="button" onclick="openRankingModal()" class="admin-only hidden text-[11px] font-semibold text-slate-400 hover:text-yellow-300 transition">
-            ✏️ Actualizar podio
-          </button>
-        </div>
-        <div id="rankingDisplayContainer" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
-      </div>
-    </div>
-
-    <!-- Franja de Promociones Vigentes -->
-    <div class="card p-3.5 space-y-2.5">
-      <div class="flex items-center justify-between">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-sky-400">🏷️ Promociones Vigentes</span>
-          <span id="promoFilterContext" class="text-[11px] text-slate-400 font-medium"></span>
-          <span id="promoCountBadge" class="px-2 py-0.5 rounded-full bg-slate-800 text-[10px] font-bold text-slate-300">0 activas</span>
-        </div>
-        <button type="button" onclick="openPromoModal()" class="admin-only hidden text-[11px] font-semibold text-slate-400 hover:text-sky-300 transition">
-          ✏️ Editar promos
-        </button>
-      </div>
-      <div id="promosContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-stretch"></div>
     </div>
 
     <!-- KPI Cards -->
@@ -343,68 +381,75 @@
     </div>
   </div>
 
-  <!-- Modal Configuración de Colaboradores por Día y Turno -->
-  <div id="staffModal" class="fixed inset-0 bg-black/85 hidden items-center justify-center p-3 md:p-4 z-50 overflow-y-auto">
-    <div class="card p-4 md:p-5 w-full max-w-3xl space-y-3.5 my-auto">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+  <!-- Modal Edición Rápida de Colaboradores (Por fecha seleccionada) -->
+  <div id="staffModal" class="fixed inset-0 bg-black/85 hidden items-center justify-center p-4 z-50">
+    <div class="card p-5 w-full max-w-md space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
         <div>
-          <h3 class="text-base font-extrabold text-white">👥 Configurar Colaboradores por Turno</h3>
-          <p class="text-[11px] text-slate-400">Escribí los nombres separados por coma (ej: Guillermo, Dylan, Beto). Se muestra según el día y turno activo.</p>
+          <h3 class="text-base font-extrabold text-white">👥 Ajustar Colaboradores del Día</h3>
+          <p id="staffModalDateLabel" class="text-[11px] text-indigo-300 font-semibold"></p>
         </div>
         <button type="button" onclick="closeStaffModal()" class="text-slate-400 hover:text-white text-sm font-bold px-2">✕</button>
       </div>
 
-      <div id="staffFormRows" class="space-y-2.5 max-h-[62vh] overflow-y-auto pr-1"></div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block text-slate-300 font-bold mb-1">🌙 Noche (22:00 a 06:00)</label>
+          <input id="editStaffN" type="text" placeholder="Nombres separados por coma" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+        </div>
+        <div>
+          <label class="block text-slate-300 font-bold mb-1">☀️ Mañana (06:00 a 14:00)</label>
+          <input id="editStaffM" type="text" placeholder="Nombres separados por coma" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+        </div>
+        <div>
+          <label class="block text-slate-300 font-bold mb-1">🌤️ Tarde (14:00 a 22:00)</label>
+          <input id="editStaffT" type="text" placeholder="Nombres separados por coma" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+        </div>
+      </div>
 
       <div class="flex justify-end gap-2 pt-2 border-t border-slate-800">
         <button type="button" onclick="closeStaffModal()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 text-xs text-slate-300 font-semibold">Cancelar</button>
-        <button type="button" onclick="saveStaffSchedule()" class="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white">Guardar Horarios</button>
+        <button type="button" onclick="saveStaffForSelectedDate()" class="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white">Guardar Cambio</button>
       </div>
     </div>
   </div>
 
-  <!-- Modal Configuración de Ranking Top 3 -->
+  <!-- Modal Configuración de Ranking Top 3 (Tema Elaion Auro) -->
   <div id="rankingModal" class="fixed inset-0 bg-black/85 hidden items-center justify-center p-4 z-50">
-    <div class="card p-5 w-full max-w-lg space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-        <h3 class="text-base font-extrabold text-white">🏆 Actualizar Podio Top 3 de Ventas</h3>
+    <div class="auro-card p-5 w-full max-w-md space-y-4">
+      <div class="flex items-center justify-between border-b border-amber-500/30 pb-2.5">
+        <h3 class="text-base font-extrabold auro-gold">🏆 Actualizar Ranking Top 3</h3>
         <button type="button" onclick="closeRankingModal()" class="text-slate-400 hover:text-white text-sm font-bold px-2">✕</button>
       </div>
 
       <div class="space-y-3 text-xs">
         <div>
-          <label class="block text-slate-400 font-semibold mb-1">Subtítulo / Período (Ej: Acumulado Diciembre • Mix Infinia / App YPF)</label>
-          <input id="rkSubtitle" type="text" placeholder="Ej: Acumulado del mes • Al 10/12" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+          <label class="block text-amber-200/80 font-semibold mb-1">Subtítulo / Período (Ej: Acumulado Diciembre)</label>
+          <input id="rkSubtitle" type="text" placeholder="Ej: Acumulado Diciembre • Al 10/12" class="w-full bg-black/80 border border-amber-500/40 rounded-lg px-3 py-2 text-white" />
         </div>
 
-        <div class="p-3 rounded-xl bg-yellow-950/30 border border-yellow-600/40 space-y-2">
-          <div class="font-extrabold text-yellow-400">🥇 1º Puesto</div>
-          <div class="grid grid-cols-2 gap-2">
-            <input id="rkName1" type="text" placeholder="Nombre colaborador" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />
-            <input id="rkMetric1" type="text" placeholder="Dato (Ej: 4.850 L / 38% Inf)" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />
-          </div>
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <span class="col-span-2 text-center font-black auro-gold text-sm">1º</span>
+          <input id="rkName1" type="text" placeholder="Colaborador" class="col-span-6 bg-black/80 border border-amber-500/40 rounded-lg px-2.5 py-2 text-white" />
+          <input id="rkLiters1" type="text" placeholder="Litros (ej: 4.850 L)" class="col-span-4 bg-black/80 border border-amber-500/40 rounded-lg px-2.5 py-2 text-right text-white font-bold" />
         </div>
 
-        <div class="p-3 rounded-xl bg-slate-800/50 border border-slate-600/40 space-y-2">
-          <div class="font-extrabold text-slate-200">🥈 2º Puesto</div>
-          <div class="grid grid-cols-2 gap-2">
-            <input id="rkName2" type="text" placeholder="Nombre colaborador" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />
-            <input id="rkMetric2" type="text" placeholder="Dato (Ej: 4.320 L / 35% Inf)" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />
-          </div>
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <span class="col-span-2 text-center font-black text-slate-300 text-sm">2º</span>
+          <input id="rkName2" type="text" placeholder="Colaborador" class="col-span-6 bg-black/80 border border-slate-700 rounded-lg px-2.5 py-2 text-white" />
+          <input id="rkLiters2" type="text" placeholder="Litros (ej: 4.320 L)" class="col-span-4 bg-black/80 border border-slate-700 rounded-lg px-2.5 py-2 text-right text-white font-bold" />
         </div>
 
-        <div class="p-3 rounded-xl bg-amber-950/30 border border-amber-700/40 space-y-2">
-          <div class="font-extrabold text-amber-400">🥉 3º Puesto</div>
-          <div class="grid grid-cols-2 gap-2">
-            <input id="rkName3" type="text" placeholder="Nombre colaborador" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />
-            <input id="rkMetric3" type="text" placeholder="Dato (Ej: 3.910 L / 33% Inf)" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />
-          </div>
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <span class="col-span-2 text-center font-black text-amber-500 text-sm">3º</span>
+          <input id="rkName3" type="text" placeholder="Colaborador" class="col-span-6 bg-black/80 border border-slate-700 rounded-lg px-2.5 py-2 text-white" />
+          <input id="rkLiters3" type="text" placeholder="Litros (ej: 3.910 L)" class="col-span-4 bg-black/80 border border-slate-700 rounded-lg px-2.5 py-2 text-right text-white font-bold" />
         </div>
       </div>
 
-      <div class="flex justify-end gap-2 pt-2 border-t border-slate-800">
+      <div class="flex justify-end gap-2 pt-2 border-t border-amber-500/30">
         <button type="button" onclick="closeRankingModal()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 text-xs text-slate-300 font-semibold">Cancelar</button>
-        <button type="button" onclick="saveRanking()" class="px-4 py-1.5 rounded-lg bg-yellow-600 hover:bg-yellow-500 text-xs font-bold text-white">Guardar Ranking</button>
+        <button type="button" onclick="saveRanking()" class="px-4 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-xs font-black text-black">Guardar Ranking</button>
       </div>
     </div>
   </div>
@@ -513,10 +558,42 @@
     const DB_URL = 'https://tvs-ypf-default-rtdb.firebaseio.com/despachosVentas.json';
     const BASE_URL = 'https://tvs-ypf-default-rtdb.firebaseio.com/despachosVentas';
     const PROMOS_URL = 'https://tvs-ypf-default-rtdb.firebaseio.com/promosConfig.json';
-    const STAFF_URL = 'https://tvs-ypf-default-rtdb.firebaseio.com/staffSchedule.json';
+    const STAFF_OVERRIDES_URL = 'https://tvs-ypf-default-rtdb.firebaseio.com/staffOverrides.json';
     const RANKING_URL = 'https://tvs-ypf-default-rtdb.firebaseio.com/salesRanking.json';
     const AUTH_URL = 'https://tvs-ypf-default-rtdb.firebaseio.com/authConfig.json';
     const MAX_PROMOS = 24;
+
+    // Cronograma exacto de Playa (Diciembre 7 a Enero 3 — Sin Emiliano de Boxes)
+    const ROSTER_CALENDAR = {
+      '2026-12-07': { N: ['Norberto'], M: ['Gabriela', 'Gonzalo', 'Ignacio'], T: ['Nayla', 'Guillermo', 'Rubén'] },
+      '2026-12-08': { N: ['Norberto'], M: ['Gabriela (10-18)', 'Lucas', 'Ignacio'], T: ['Gabriela (10-18)', 'Guillermo', 'Rubén'] },
+      '2026-12-09': { N: ['Norberto'], M: ['Gabriela', 'Gonzalo', 'Ignacio'], T: ['Nayla', 'Guillermo', 'Lucas'] },
+      '2026-12-10': { N: ['Norberto'], M: ['Gabriela', 'Rubén', 'Gonzalo', 'Ignacio (12-20)'], T: ['Nayla', 'Guillermo', 'Lucas', 'Ignacio (12-20)'] },
+      '2026-12-11': { N: ['Norberto'], M: ['Gabriela', 'Rubén', 'Gonzalo', 'Ignacio (10-18)'], T: ['Nayla', 'Guillermo', 'Lucas', 'Ignacio (10-18)'] },
+      '2026-12-12': { N: ['Lucas'], M: ['Gabriela (10-18)', 'Rubén', 'Gonzalo'], T: ['Gabriela (10-18)', 'Guillermo', 'Ignacio'] },
+      '2026-12-13': { N: ['Lucas'], M: ['Rubén', 'Gonzalo'], T: ['Nayla', 'Norberto'] },
+      '2026-12-14': { N: ['Lucas'], M: ['Nayla', 'Rubén', 'Ignacio'], T: ['Gabriela', 'Guillermo', 'Norberto', 'Gonzalo'] },
+      '2026-12-15': { N: ['Gonzalo'], M: ['Nayla', 'Rubén', 'Ignacio'], T: ['Gabriela', 'Guillermo', 'Norberto'] },
+      '2026-12-16': { N: ['Lucas'], M: ['Gabriela', 'Rubén', 'Ignacio'], T: ['Nayla', 'Guillermo', 'Norberto'] },
+      '2026-12-17': { N: ['Lucas'], M: ['Nayla', 'Gonzalo', 'Ignacio'], T: ['Gabriela', 'Guillermo', 'Norberto'] },
+      '2026-12-18': { N: ['Lucas'], M: ['Nayla', 'Rubén', 'Gonzalo', 'Ignacio (10-18)'], T: ['Gabriela', 'Guillermo', 'Norberto', 'Ignacio (10-18)'] },
+      '2026-12-19': { N: ['Lucas'], M: ['Nayla (10-18)', 'Rubén', 'Gonzalo'], T: ['Nayla (10-18)', 'Guillermo', 'Norberto', 'Ignacio'] },
+      '2026-12-20': { N: ['Lucas'], M: ['Rubén', 'Gonzalo'], T: ['Gabriela', 'Guillermo'] },
+      '2026-12-21': { N: ['Lucas'], M: ['Gabriela', 'Rubén', 'Gonzalo', 'Ignacio (12-20)'], T: ['Nayla', 'Norberto', 'Ignacio (12-20)'] },
+      '2026-12-22': { N: ['Lucas'], M: ['Gabriela', 'Guillermo', 'Rubén'], T: ['Nayla', 'Norberto', 'Ignacio'] },
+      '2026-12-23': { N: ['Gonzalo'], M: ['Gabriela', 'Guillermo', 'Rubén'], T: ['Nayla', 'Norberto', 'Ignacio'] },
+      '2026-12-24': { N: ['Lucas (20-06)'], M: ['Gabriela', 'Guillermo', 'Rubén'], T: ['Nayla', 'Norberto', 'Ignacio', 'Lucas (20-06)'] },
+      '2026-12-25': { N: ['Lucas'], M: ['Gabriela (9-17)', 'Guillermo'], T: ['Gabriela (9-17)', 'Norberto', 'Gonzalo'] },
+      '2026-12-26': { N: ['Lucas'], M: ['Gabriela (10-18)', 'Guillermo', 'Rubén'], T: ['Gabriela (10-18)', 'Norberto', 'Gonzalo', 'Ignacio'] },
+      '2026-12-27': { N: ['Lucas'], M: ['Nayla (10-18)', 'Guillermo', 'Rubén'], T: ['Nayla (10-18)', 'Norberto', 'Gonzalo'] },
+      '2026-12-28': { N: ['Lucas'], M: ['Nayla', 'Guillermo', 'Rubén'], T: ['Gabriela', 'Gonzalo', 'Ignacio'] },
+      '2026-12-29': { N: ['Lucas'], M: ['Nayla', 'Norberto', 'Rubén'], T: ['Gabriela', 'Gonzalo', 'Ignacio'] },
+      '2026-12-30': { N: ['Lucas'], M: ['Nayla', 'Norberto', 'Rubén'], T: ['Gabriela', 'Guillermo', 'Gonzalo', 'Ignacio'] },
+      '2026-12-31': { N: ['Gonzalo (20-06)'], M: ['Nayla', 'Norberto', 'Rubén'], T: ['Gabriela', 'Guillermo', 'Ignacio', 'Gonzalo (20-06)'] },
+      '2027-01-01': { N: ['Guillermo'], M: ['Nayla (9-17)', 'Rubén'], T: ['Nayla (9-17)', 'Lucas', 'Ignacio'] },
+      '2027-01-02': { N: ['Guillermo'], M: ['Nayla (10-18)', 'Norberto', 'Gonzalo'], T: ['Nayla (10-18)', 'Lucas', 'Ignacio'] },
+      '2027-01-03': { N: ['Guillermo'], M: ['Gabriela (10-18)', 'Norberto', 'Gonzalo'], T: ['Gabriela (10-18)', 'Lucas', 'Ignacio'] }
+    };
 
     const PROD_META = {
       SUPER: { label: 'Nafta Súper', bar: 'bg-sky-500', text: 'text-sky-400', badge: 'bg-sky-950 text-sky-300 border-sky-700/50', price: 2135 },
@@ -544,8 +621,6 @@
       0: 'Domingo'
     };
 
-    const ORDERED_DAYS = ['1', '2', '3', '4', '5', '6', '0'];
-
     const SHIFTS_LABELS = {
       ALL: 'Todos los turnos',
       N: 'Turno Noche (22-06)',
@@ -559,13 +634,13 @@
     let allPromos = [];
     let activeDisplayedPromos = [];
     let draftPromos = [];
-    let staffSchedule = {};
+    let staffOverrides = {};
     let salesRanking = {
-      subtitle: 'Acumulado semanal • YPF Sacoma S.A.',
+      subtitle: 'Acumulado Diciembre • Sacoma S.A.',
       top: [
-        { name: 'Sin asignar', metric: '-' },
-        { name: 'Sin asignar', metric: '-' },
-        { name: 'Sin asignar', metric: '-' }
+        { name: 'Sin asignar', liters: '-' },
+        { name: 'Sin asignar', liters: '-' },
+        { name: 'Sin asignar', liters: '-' }
       ]
     };
     let modalDayFilter = 'ALL';
@@ -575,7 +650,6 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    // Normaliza cualquier formato de fecha (YYYY-MM-DD, DD/MM/YYYY o timestamp) a YYYY-MM-DD
     function normalizeDateISO(rawDate, fallbackTs) {
       const s = String(rawDate || '').trim();
       if (/^\d{4}-\d{2}-\d{2}/.test(s)) {
@@ -732,830 +806,4 @@
       if (userRole === 'admin') {
         roleBadge.innerText = '👑 Administrador';
         roleBadge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-950 text-amber-300 border border-amber-600/50';
-        adminButtons.forEach(b => b.classList.remove('hidden'));
-      } else {
-        roleBadge.innerText = '👁️ Solo Lectura';
-        roleBadge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-950 text-sky-300 border border-sky-600/50';
-        adminButtons.forEach(b => b.classList.add('hidden'));
-      }
-    }
-
-    function openPinsModal() {
-      if (userRole !== 'admin') return;
-      document.getElementById('cfgAdminPin').value = authPins.admin;
-      document.getElementById('cfgViewerPin').value = authPins.viewer;
-      document.getElementById('pinsModal').classList.remove('hidden');
-      document.getElementById('pinsModal').classList.add('flex');
-    }
-
-    function closePinsModal() {
-      document.getElementById('pinsModal').classList.add('hidden');
-      document.getElementById('pinsModal').classList.remove('flex');
-    }
-
-    async function savePins() {
-      if (userRole !== 'admin') return;
-      const newAdmin = document.getElementById('cfgAdminPin').value.trim();
-      const newViewer = document.getElementById('cfgViewerPin').value.trim();
-      if (!newAdmin || !newViewer) return alert('Ambas claves son obligatorias');
-      if (newAdmin === newViewer) return alert('La clave de Administrador y la de Usuario deben ser distintas');
-
-      authPins = { admin: newAdmin, viewer: newViewer };
-      await fetch(AUTH_URL, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(authPins)
-      });
-      closePinsModal();
-      alert('Claves guardadas correctamente');
-    }
-
-    const dateInput = document.getElementById('dateFilter');
-    dateInput.value = getCurrentOperationalDateISO();
-    selectedShift = detectCurrentShift();
-
-    function updateShiftButtons() {
-      document.querySelectorAll('.shift-btn').forEach(btn => {
-        if (btn.dataset.shift === selectedShift) {
-          btn.className = 'shift-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white shadow';
-        } else {
-          btn.className = 'shift-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700';
-        }
-      });
-    }
-
-    document.querySelectorAll('.shift-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        selectedShift = btn.dataset.shift;
-        updateShiftButtons();
-        render();
-        renderPromos();
-        renderStaff();
-      });
-    });
-
-    dateInput.addEventListener('change', () => {
-      render();
-      renderPromos();
-      renderStaff();
-    });
-    updateShiftButtons();
-
-    // ================= EQUIPO EN TURNO =================
-    async function fetchStaffSchedule() {
-      try {
-        const res = await fetch(STAFF_URL);
-        const data = await res.json();
-        staffSchedule = data && typeof data === 'object' ? data : {};
-        renderStaff();
-      } catch (e) {
-        console.error('Error cargando horarios:', e);
-      }
-    }
-
-    function renderStaff() {
-      const container = document.getElementById('staffDisplayContainer');
-      const label = document.getElementById('staffShiftLabel');
-      const targetOpDate = dateInput.value || getCurrentOperationalDateISO();
-      const [y, m, d] = targetOpDate.split('-').map(Number);
-      const dayOfWeek = String(new Date(y, m - 1, d).getDay());
-
-      label.innerText = `(${DAYS_LABELS[dayOfWeek]} • ${SHIFTS_LABELS[selectedShift]})`;
-      const dayData = staffSchedule[dayOfWeek] || {};
-
-      let namesList = [];
-      if (selectedShift === 'ALL') {
-        ['N', 'M', 'T'].forEach(sh => {
-          const raw = dayData[sh] || '';
-          raw.split(',').map(x => x.trim()).filter(Boolean).forEach(n => {
-            namesList.push({ name: n, shift: sh });
-          });
-        });
-      } else {
-        const raw = dayData[selectedShift] || '';
-        raw.split(',').map(x => x.trim()).filter(Boolean).forEach(n => {
-          namesList.push({ name: n, shift: selectedShift });
-        });
-      }
-
-      if (namesList.length === 0) {
-        container.innerHTML = `<span class="text-xs text-slate-400">Sin colaboradores cargados para este turno.</span>`;
-        return;
-      }
-
-      container.innerHTML = namesList.map(item => {
-        const shiftPill = selectedShift === 'ALL'
-          ? `<span class="ml-1 text-[9px] px-1 rounded bg-indigo-950 text-indigo-300">${item.shift}</span>`
-          : '';
-        return `
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-950/70 border border-indigo-500/40 text-xs font-bold text-indigo-100">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-            ${item.name}${shiftPill}
-          </span>
-        `;
-      }).join('');
-    }
-
-    function openStaffModal() {
-      if (userRole !== 'admin') return;
-      const container = document.getElementById('staffFormRows');
-      container.innerHTML = ORDERED_DAYS.map(dayKey => {
-        const dObj = staffSchedule[dayKey] || {};
-        return `
-          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 space-y-2">
-            <div class="text-xs font-extrabold text-indigo-300">${DAYS_LABELS[dayKey]}</div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-              <div>
-                <label class="block text-[10px] text-slate-400 mb-0.5">🌙 Noche (22-06)</label>
-                <input id="st_${dayKey}_N" type="text" placeholder="Ej: Juan, Pedro" value="${(dObj.N || '').replace(/"/g, '&quot;')}" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />
-              </div>
-              <div>
-                <label class="block text-[10px] text-slate-400 mb-0.5">☀️ Mañana (06-14)</label>
-                <input id="st_${dayKey}_M" type="text" placeholder="Ej: Guillermo, Dylan" value="${(dObj.M || '').replace(/"/g, '&quot;')}" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />
-              </div>
-              <div>
-                <label class="block text-[10px] text-slate-400 mb-0.5">🌤️ Tarde (14-22)</label>
-                <input id="st_${dayKey}_T" type="text" placeholder="Ej: Beto, Lucas" value="${(dObj.T || '').replace(/"/g, '&quot;')}" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      document.getElementById('staffModal').classList.remove('hidden');
-      document.getElementById('staffModal').classList.add('flex');
-    }
-
-    function closeStaffModal() {
-      document.getElementById('staffModal').classList.add('hidden');
-      document.getElementById('staffModal').classList.remove('flex');
-    }
-
-    async function saveStaffSchedule() {
-      if (userRole !== 'admin') return;
-      const updated = {};
-      ORDERED_DAYS.forEach(dayKey => {
-        updated[dayKey] = {
-          N: (document.getElementById(`st_${dayKey}_N`).value || '').trim(),
-          M: (document.getElementById(`st_${dayKey}_M`).value || '').trim(),
-          T: (document.getElementById(`st_${dayKey}_T`).value || '').trim()
-        };
-      });
-
-      await fetch(STAFF_URL, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(updated)
-      });
-
-      staffSchedule = updated;
-      renderStaff();
-      closeStaffModal();
-    }
-
-    // ================= RANKING TOP 3 =================
-    async function fetchRanking() {
-      try {
-        const res = await fetch(RANKING_URL);
-        const data = await res.json();
-        if (data && Array.isArray(data.top)) {
-          salesRanking = data;
-        }
-        renderRanking();
-      } catch (e) {
-        console.error('Error cargando ranking:', e);
-      }
-    }
-
-    function renderRanking() {
-      const container = document.getElementById('rankingDisplayContainer');
-      const subEl = document.getElementById('rankingSubtitleLabel');
-      subEl.innerText = salesRanking.subtitle ? `(${salesRanking.subtitle})` : '';
-
-      const podiumStyles = [
-        { medal: '🥇 1º', wrap: 'bg-yellow-950/35 border-yellow-500/50', title: 'text-yellow-300', badge: 'bg-yellow-500/20 text-yellow-300' },
-        { medal: '🥈 2º', wrap: 'bg-slate-800/60 border-slate-500/40', title: 'text-slate-100', badge: 'bg-slate-500/20 text-slate-300' },
-        { medal: '🥉 3º', wrap: 'bg-amber-950/30 border-amber-700/45', title: 'text-amber-300', badge: 'bg-amber-500/20 text-amber-300' }
-      ];
-
-      container.innerHTML = [0, 1, 2].map(i => {
-        const item = (salesRanking.top && salesRanking.top[i]) || { name: 'Sin asignar', metric: '-' };
-        const st = podiumStyles[i];
-        return `
-          <div class="border rounded-xl px-3 py-2 ${st.wrap} flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <span class="text-[11px] font-black ${st.title}">${st.medal}</span>
-                <span class="text-xs font-extrabold text-white truncate">${item.name || 'Sin asignar'}</span>
-              </div>
-              <div class="text-[11px] text-slate-300 font-semibold truncate mt-0.5">${item.metric || '-'}</div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function openRankingModal() {
-      if (userRole !== 'admin') return;
-      document.getElementById('rkSubtitle').value = salesRanking.subtitle || '';
-      [0, 1, 2].forEach(i => {
-        const item = (salesRanking.top && salesRanking.top[i]) || { name: '', metric: '' };
-        document.getElementById(`rkName${i + 1}`).value = item.name === 'Sin asignar' ? '' : (item.name || '');
-        document.getElementById(`rkMetric${i + 1}`).value = item.metric === '-' ? '' : (item.metric || '');
-      });
-      document.getElementById('rankingModal').classList.remove('hidden');
-      document.getElementById('rankingModal').classList.add('flex');
-    }
-
-    function closeRankingModal() {
-      document.getElementById('rankingModal').classList.add('hidden');
-      document.getElementById('rankingModal').classList.remove('flex');
-    }
-
-    async function saveRanking() {
-      if (userRole !== 'admin') return;
-      const updated = {
-        subtitle: (document.getElementById('rkSubtitle').value || '').trim(),
-        top: [1, 2, 3].map(num => ({
-          name: (document.getElementById(`rkName${num}`).value || '').trim() || 'Sin asignar',
-          metric: (document.getElementById(`rkMetric${num}`).value || '').trim() || '-'
-        }))
-      };
-
-      await fetch(RANKING_URL, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(updated)
-      });
-
-      salesRanking = updated;
-      renderRanking();
-      closeRankingModal();
-    }
-
-    // ================= PROMOCIONES =================
-    async function fetchPromos() {
-      try {
-        const res = await fetch(PROMOS_URL);
-        const data = await res.json();
-        allPromos = Array.isArray(data) ? data.filter(p => p && p.title && p.title.trim() !== '') : [];
-        renderPromos();
-      } catch (e) {
-        console.error('Error cargando promos:', e);
-      }
-    }
-
-    function openPromoLightboxByIndex(idx) {
-      const p = activeDisplayedPromos[idx];
-      if (!p || !p.image) return;
-      let lb = document.getElementById('promoLightbox');
-      if (!lb) {
-        lb = document.createElement('div');
-        lb.id = 'promoLightbox';
-        lb.className = 'fixed inset-0 bg-black/90 hidden items-center justify-center p-4 z-50 cursor-pointer';
-        lb.onclick = () => { lb.classList.add('hidden'); lb.classList.remove('flex'); };
-        lb.innerHTML = `
-          <div class="max-w-lg w-full flex flex-col items-center gap-3" onclick="event.stopPropagation()">
-            <img id="lbImg" src="" class="w-full max-h-[82vh] object-contain rounded-xl border border-slate-700 shadow-2xl bg-slate-950" />
-            <div class="flex items-center justify-between w-full px-1">
-              <span id="lbTitle" class="text-xs font-bold text-white"></span>
-              <button type="button" onclick="document.getElementById('promoLightbox').classList.add('hidden');document.getElementById('promoLightbox').classList.remove('flex');"
-                class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">Cerrar ✕</button>
-            </div>
-          </div>
-        `;
-        document.body.appendChild(lb);
-      }
-      document.getElementById('lbImg').src = p.image;
-      document.getElementById('lbTitle').innerText = p.title || '';
-      lb.classList.remove('hidden');
-      lb.classList.add('flex');
-    }
-
-    function renderPromos() {
-      const container = document.getElementById('promosContainer');
-      const badge = document.getElementById('promoCountBadge');
-      const ctxLabel = document.getElementById('promoFilterContext');
-
-      const targetOpDate = dateInput.value || getCurrentOperationalDateISO();
-      const [y, m, d] = targetOpDate.split('-').map(Number);
-      const dayOfWeek = String(new Date(y, m - 1, d).getDay());
-
-      ctxLabel.innerText = `(${DAYS_LABELS[dayOfWeek]} • ${SHIFTS_LABELS[selectedShift]})`;
-
-      activeDisplayedPromos = allPromos.filter(p => {
-        const dayMatch = !p.day || p.day === 'ALL' || String(p.day) === dayOfWeek;
-        const shiftMatch = !p.shift || p.shift === 'ALL' || selectedShift === 'ALL' || p.shift === selectedShift;
-        return dayMatch && shiftMatch;
-      });
-
-      badge.innerText = `${activeDisplayedPromos.length} activa${activeDisplayedPromos.length === 1 ? '' : 's'}`;
-
-      if (activeDisplayedPromos.length === 0) {
-        container.innerHTML = `
-          <div class="col-span-full text-xs text-slate-400 bg-slate-900/70 border border-dashed border-slate-700 rounded-xl p-3 flex items-center justify-between">
-            <span>No hay promociones programadas para ${DAYS_LABELS[dayOfWeek]} (${SHIFTS_LABELS[selectedShift]}).</span>
-            ${userRole === 'admin' ? '<button type="button" onclick="openPromoModal()" class="px-2.5 py-1 rounded bg-sky-600/20 text-sky-300 border border-sky-600/40 font-semibold">+ Cargar promos</button>' : ''}
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = activeDisplayedPromos.map((p, idx) => {
-        const theme = PROMO_COLORS[p.color] || PROMO_COLORS.SKY;
-        const scopeTag = `${p.day && p.day !== 'ALL' ? DAYS_LABELS[p.day] : 'Todos los días'} • ${p.shift && p.shift !== 'ALL' ? p.shift : 'Todo el día'}`;
-        return `
-          <div class="border rounded-xl overflow-hidden ${theme.card} flex flex-col justify-between">
-            ${p.image ? `
-              <div onclick="openPromoLightboxByIndex(${idx})" title="Clic para ampliar"
-                class="w-full h-36 bg-slate-950/90 border-b border-slate-800/80 flex items-center justify-center p-1.5 cursor-zoom-in">
-                <img src="${p.image}" alt="" class="max-h-full max-w-full w-auto h-auto object-contain rounded" />
-              </div>` : ''}
-            <div class="p-2.5 space-y-1 flex-1 flex flex-col justify-between">
-              <div>
-                <div class="flex items-start justify-between gap-2">
-                  <div class="text-xs font-extrabold ${theme.title} leading-snug">${p.title}</div>
-                  ${p.badge ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-black whitespace-nowrap ${theme.tag}">${p.badge}</span>` : ''}
-                </div>
-                ${p.desc ? `<div class="text-[11px] text-slate-300 mt-1 leading-tight">${p.desc}</div>` : ''}
-              </div>
-              <div class="text-[10px] text-slate-400 pt-1 border-t border-slate-800/60 flex items-center justify-between">
-                <span>${scopeTag}</span>
-                ${p.image ? '<span class="text-sky-400/90 font-semibold">🔍 Ampliar</span>' : ''}
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function syncDraftFromDOM() {
-      draftPromos.forEach((item, idx) => {
-        const tEl = document.getElementById(`pTitle_${idx}`);
-        if (!tEl) return;
-        item.title = tEl.value;
-        item.badge = document.getElementById(`pBadge_${idx}`).value;
-        item.color = document.getElementById(`pColor_${idx}`).value;
-        item.day = document.getElementById(`pDay_${idx}`).value;
-        item.shift = document.getElementById(`pShift_${idx}`).value;
-        item.desc = document.getElementById(`pDesc_${idx}`).value;
-        item.image = document.getElementById(`pImgData_${idx}`).value;
-      });
-    }
-
-    function renderPromoModalRows() {
-      const formContainer = document.getElementById('promoFormRows');
-      document.getElementById('promoSlotCounter').innerText = draftPromos.length;
-
-      document.querySelectorAll('.mday-btn').forEach(btn => {
-        if (btn.dataset.mday === modalDayFilter) {
-          btn.className = 'mday-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-600 text-white';
-        } else {
-          btn.className = 'mday-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300 hover:bg-slate-700';
-        }
-      });
-
-      const visibleEntries = draftPromos
-        .map((item, idx) => ({ item, idx }))
-        .filter(({ item }) => modalDayFilter === 'ALL' || String(item.day || 'ALL') === modalDayFilter || String(item.day) === 'ALL');
-
-      if (visibleEntries.length === 0) {
-        formContainer.innerHTML = `<div class="text-xs text-slate-400 text-center py-6">No hay promos cargadas para este filtro. Tocá <b>+ Agregar Promo</b> para crear una.</div>`;
-        return;
-      }
-
-      formContainer.innerHTML = visibleEntries.map(({ item, idx }) => {
-        const colorOpts = Object.entries(PROMO_COLORS).map(([k, v]) =>
-          `<option value="${k}" ${item.color === k ? 'selected' : ''}>${v.label}</option>`
-        ).join('');
-        const dayOpts = Object.entries(DAYS_LABELS).map(([k, v]) =>
-          `<option value="${k}" ${String(item.day || 'ALL') === k ? 'selected' : ''}>${v}</option>`
-        ).join('');
-        const shiftOpts = Object.entries(SHIFTS_LABELS).map(([k, v]) =>
-          `<option value="${k}" ${(item.shift || 'ALL') === k ? 'selected' : ''}>${v}</option>`
-        ).join('');
-
-        return `
-          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold text-sky-400">Promoción #${idx + 1}</span>
-              <div class="flex items-center gap-2.5">
-                <label class="cursor-pointer px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-semibold text-slate-200 border border-slate-700">
-                  📷 Subir imagen
-                  <input type="file" accept="image/*" class="hidden" onchange="compressPromoImage(this.files[0], ${idx})" />
-                </label>
-                <button type="button" onclick="clearPromoImage(${idx})" class="text-[10px] text-slate-400 hover:text-amber-300">Quitar foto</button>
-                <button type="button" onclick="removePromoRow(${idx})" class="text-[10px] text-red-400 hover:underline font-semibold">Eliminar</button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-              <input id="pTitle_${idx}" type="text" placeholder="Título (Ej: APP YPF Infinia)" value="${(item.title || '').replace(/"/g, '&quot;')}" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />
-              <input id="pBadge_${idx}" type="text" placeholder="Etiqueta (Ej: 15% DTO)" value="${(item.badge || '').replace(/"/g, '&quot;')}" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />
-              <select id="pColor_${idx}" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">${colorOpts}</select>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-              <select id="pDay_${idx}" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-200">${dayOpts}</select>
-              <select id="pShift_${idx}" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-200">${shiftOpts}</select>
-            </div>
-
-            <input id="pDesc_${idx}" type="text" placeholder="Condiciones / Tope de reintegro..." value="${(item.desc || '').replace(/"/g, '&quot;')}" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200" />
-            <input id="pImgData_${idx}" type="hidden" value="${item.image || ''}" />
-            <img id="pImgPrev_${idx}" src="${item.image || ''}" class="${item.image ? '' : 'hidden'} max-h-24 rounded-lg object-contain border border-slate-700 bg-slate-950" />
-          </div>
-        `;
-      }).join('');
-    }
-
-    function filterModalPromos(dayVal) {
-      syncDraftFromDOM();
-      modalDayFilter = dayVal;
-      renderPromoModalRows();
-    }
-
-    function addPromoRow() {
-      syncDraftFromDOM();
-      if (draftPromos.length >= MAX_PROMOS) {
-        return alert(`Ya llegaste al máximo de ${MAX_PROMOS} promociones semanales.`);
-      }
-      const defaultDay = modalDayFilter !== 'ALL' ? modalDayFilter : 'ALL';
-      draftPromos.push({ title: '', badge: '', desc: '', color: 'SKY', day: defaultDay, shift: 'ALL', image: '' });
-      renderPromoModalRows();
-      const container = document.getElementById('promoFormRows');
-      container.scrollTop = container.scrollHeight;
-    }
-
-    function removePromoRow(idx) {
-      syncDraftFromDOM();
-      draftPromos.splice(idx, 1);
-      if (draftPromos.length === 0) {
-        draftPromos.push({ title: '', badge: '', desc: '', color: 'SKY', day: 'ALL', shift: 'ALL', image: '' });
-      }
-      renderPromoModalRows();
-    }
-
-    function compressPromoImage(file, idx) {
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(ev) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement('canvas');
-          const maxW = 720;
-          const scale = Math.min(1, maxW / img.width);
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
-          document.getElementById(`pImgData_${idx}`).value = dataUrl;
-          if (draftPromos[idx]) draftPromos[idx].image = dataUrl;
-          const prev = document.getElementById(`pImgPrev_${idx}`);
-          prev.src = dataUrl;
-          prev.classList.remove('hidden');
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function clearPromoImage(idx) {
-      document.getElementById(`pImgData_${idx}`).value = '';
-      if (draftPromos[idx]) draftPromos[idx].image = '';
-      const prev = document.getElementById(`pImgPrev_${idx}`);
-      prev.src = '';
-      prev.classList.add('hidden');
-    }
-
-    function openPromoModal() {
-      if (userRole !== 'admin') return;
-      modalDayFilter = 'ALL';
-      draftPromos = allPromos.map(p => ({ ...p }));
-      while (draftPromos.length < 5) {
-        draftPromos.push({ title: '', badge: '', desc: '', color: 'SKY', day: 'ALL', shift: 'ALL', image: '' });
-      }
-      renderPromoModalRows();
-      document.getElementById('promoModal').classList.remove('hidden');
-      document.getElementById('promoModal').classList.add('flex');
-    }
-
-    function closePromoModal() {
-      document.getElementById('promoModal').classList.add('hidden');
-      document.getElementById('promoModal').classList.remove('flex');
-    }
-
-    function clearAllPromos() {
-      if (!confirm('¿Seguro que querés vaciar todas las promociones?')) return;
-      draftPromos = [{ title: '', badge: '', desc: '', color: 'SKY', day: 'ALL', shift: 'ALL', image: '' }];
-      renderPromoModalRows();
-    }
-
-    async function savePromos() {
-      if (userRole !== 'admin') return;
-      syncDraftFromDOM();
-      const list = draftPromos
-        .filter(p => p.title && p.title.trim() !== '')
-        .slice(0, MAX_PROMOS)
-        .map(p => ({
-          title: p.title.trim(),
-          badge: (p.badge || '').trim(),
-          desc: (p.desc || '').trim(),
-          color: p.color || 'SKY',
-          day: p.day || 'ALL',
-          shift: p.shift || 'ALL',
-          image: p.image || ''
-        }));
-
-      await fetch(PROMOS_URL, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(list)
-      });
-
-      allPromos = list;
-      renderPromos();
-      closePromoModal();
-    }
-
-    // ================= DESPACHOS Y RENDER =================
-    async function fetchRecords() {
-      try {
-        const res = await fetch(DB_URL);
-        const data = await res.json();
-        allRecords = data ? Object.entries(data).map(([id, val]) => ({ id, ...val })) : [];
-        render();
-      } catch (e) {
-        console.error('Error cargando datos:', e);
-      }
-    }
-
-    function render() {
-      const targetOpDate = dateInput.value || getCurrentOperationalDateISO();
-      const prevCalDate = addDaysISO(targetOpDate, -1);
-
-      const [, pm, pd] = prevCalDate.split('-');
-      const [, tm, td] = targetOpDate.split('-');
-      document.getElementById('operationalRangeLabel').innerText =
-        `Jornada operativa: ${pd}/${pm} 22:00 hs al ${td}/${tm} 22:00 hs • Sacoma S.A.`;
-
-      const opDayRecords = allRecords.map(r => {
-        const info = getRecordOperationalInfo(r);
-        return {
-          ...r,
-          _opDate: info.opDate,
-          _opShift: info.shift,
-          _cleanDate: info.cleanDate,
-          _cleanTime: info.cleanTime
-        };
-      }).filter(r => r._opDate === targetOpDate);
-
-      const filtered = selectedShift === 'ALL'
-        ? opDayRecords
-        : opDayRecords.filter(r => r._opShift === selectedShift);
-
-      const totalLiters = filtered.reduce((acc, r) => acc + (Number(r.liters) || 0), 0);
-      const totalCount = filtered.length;
-
-      const activeHours = getElapsedHours(targetOpDate, selectedShift);
-      const litersPerHour = totalLiters / activeHours;
-      const ratePerHour = totalCount / activeHours;
-
-      const ypfRutaItems = filtered.filter(r => r.payment === 'YPF_EN_RUTA');
-      const ypfRutaCount = ypfRutaItems.length;
-      const ypfRutaLiters = ypfRutaItems.reduce((acc, r) => acc + (Number(r.liters) || 0), 0);
-      const ypfRutaPct = totalLiters > 0 ? (ypfRutaLiters / totalLiters) * 100 : 0;
-
-      const avgGeneral = totalCount > 0 ? totalLiters / totalCount : 0;
-      const naftaItems = filtered.filter(r => r.product === 'SUPER' || r.product === 'INFINIA');
-      const dieselItems = filtered.filter(r => r.product === 'D500' || r.product === 'IDIESEL');
-      const avgNafta = naftaItems.length > 0 ? naftaItems.reduce((a, b) => a + Number(b.liters || 0), 0) / naftaItems.length : 0;
-      const avgDiesel = dieselItems.length > 0 ? dieselItems.reduce((a, b) => a + Number(b.liters || 0), 0) / dieselItems.length : 0;
-
-      const pumps = { 1: { l: 0, c: 0 }, 2: { l: 0, c: 0 }, 3: { l: 0, c: 0 }, 4: { l: 0, c: 0 }, 5: { l: 0, c: 0 }, 6: { l: 0, c: 0 } };
-      filtered.forEach(r => {
-        const p = Number(r.pump) || 1;
-        if (!pumps[p]) pumps[p] = { l: 0, c: 0 };
-        pumps[p].l += Number(r.liters) || 0;
-        pumps[p].c += 1;
-      });
-
-      let topPump = '-';
-      let topPumpData = { l: 0, c: 0 };
-      Object.entries(pumps).forEach(([pNum, info]) => {
-        if (info.l > topPumpData.l) {
-          topPump = `Surtidor ${pNum}`;
-          topPumpData = info;
-        }
-      });
-
-      document.getElementById('kpiLiters').innerText = `${fmtNum(totalLiters)} L`;
-      document.getElementById('kpiLitersPerHour').innerText = `${fmtNum(litersPerHour)} L / hora prom.`;
-      document.getElementById('kpiCount').innerText = totalCount;
-      document.getElementById('kpiRate').innerText = `${fmtNum(ratePerHour)} despachos / hora prom.`;
-      document.getElementById('kpiYpfRutaLiters').innerText = `${fmtNum(ypfRutaLiters)} L`;
-      document.getElementById('kpiYpfRutaCount').innerText = `${ypfRutaCount} transacción${ypfRutaCount === 1 ? '' : 'es'} • ${fmtNum(ypfRutaPct)}%`;
-      document.getElementById('kpiAvg').innerText = `${fmtNum(avgGeneral)} L`;
-      document.getElementById('kpiAvgSplit').innerText = `Naftas: ${fmtNum(avgNafta)} L • Diesel: ${fmtNum(avgDiesel)} L`;
-      document.getElementById('kpiTopPump').innerText = topPump;
-      document.getElementById('kpiTopPumpSub').innerText = `${fmtNum(topPumpData.l)} L (${topPumpData.c} cargas)`;
-
-      const prodStats = {
-        SUPER: { l: 0, a: 0, c: 0 },
-        INFINIA: { l: 0, a: 0, c: 0 },
-        D500: { l: 0, a: 0, c: 0 },
-        IDIESEL: { l: 0, a: 0, c: 0 }
-      };
-      filtered.forEach(r => {
-        if (prodStats[r.product]) {
-          prodStats[r.product].l += Number(r.liters) || 0;
-          prodStats[r.product].a += Number(r.amount) || 0;
-          prodStats[r.product].c += 1;
-        }
-      });
-
-      const totalNafta = prodStats.INFINIA.l + prodStats.SUPER.l;
-      const pctInfinia = totalNafta > 0 ? (prodStats.INFINIA.l / totalNafta) * 100 : 0;
-      const pctSuper = totalNafta > 0 ? (prodStats.SUPER.l / totalNafta) * 100 : 0;
-      document.getElementById('naftaTotalBadge').innerText = `${fmtNum(totalNafta)} L totales`;
-      document.getElementById('infiniaPct').innerText = `${fmtNum(pctInfinia)}%`;
-      document.getElementById('barInfinia').style.width = `${pctInfinia}%`;
-      document.getElementById('barSuper').style.width = `${pctSuper}%`;
-      document.getElementById('infiniaLitersLabel').innerText = `${fmtNum(prodStats.INFINIA.l)} L`;
-      document.getElementById('superLitersLabel').innerText = `${fmtNum(prodStats.SUPER.l)} L`;
-
-      const totalDiesel = prodStats.IDIESEL.l + prodStats.D500.l;
-      const pctIdiesel = totalDiesel > 0 ? (prodStats.IDIESEL.l / totalDiesel) * 100 : 0;
-      const pctD500 = totalDiesel > 0 ? (prodStats.D500.l / totalDiesel) * 100 : 0;
-      document.getElementById('dieselTotalBadge').innerText = `${fmtNum(totalDiesel)} L totales`;
-      document.getElementById('idieselPct').innerText = `${fmtNum(pctIdiesel)}%`;
-      document.getElementById('barIdiesel').style.width = `${pctIdiesel}%`;
-      document.getElementById('barD500').style.width = `${pctD500}%`;
-      document.getElementById('idieselLitersLabel').innerText = `${fmtNum(prodStats.IDIESEL.l)} L`;
-      document.getElementById('d500LitersLabel').innerText = `${fmtNum(prodStats.D500.l)} L`;
-
-      const maxProdLiters = Math.max(...Object.values(prodStats).map(x => x.l), 1);
-      const productBarsEl = document.getElementById('productBars');
-      productBarsEl.innerHTML = ['SUPER', 'INFINIA', 'D500', 'IDIESEL'].map(code => {
-        const meta = PROD_META[code];
-        const st = prodStats[code];
-        const avgP = st.c > 0 ? st.l / st.c : 0;
-        const w = (st.l / maxProdLiters) * 100;
-        return `
-          <div class="space-y-1">
-            <div class="flex justify-between items-baseline">
-              <div>
-                <div class="text-xs font-bold text-white">${meta.label}</div>
-                <div class="text-[11px] text-slate-400">${st.c} despachos • Prom: ${fmtNum(avgP)} L</div>
-              </div>
-              <div class="text-right">
-                <div class="text-xs font-extrabold ${meta.text}">${fmtNum(st.l)} L</div>
-                <div class="text-[11px] text-slate-400">${fmtMoney(st.a)}</div>
-              </div>
-            </div>
-            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-              <div class="${meta.bar} h-full rounded-full transition-all duration-500" style="width: ${w}%"></div>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      const pumpGridEl = document.getElementById('pumpGrid');
-      pumpGridEl.innerHTML = [1, 2, 3, 4, 5, 6].map(num => {
-        const info = pumps[num] || { l: 0, c: 0 };
-        return `
-          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
-            <div class="flex justify-between items-center mb-1.5">
-              <span class="px-2 py-0.5 rounded bg-blue-600/20 text-blue-400 text-[11px] font-bold">Surtidor ${num}</span>
-              <span class="text-[11px] text-slate-400">${info.c} cargas</span>
-            </div>
-            <div class="text-base font-black text-white">${fmtNum(info.l)} L</div>
-          </div>
-        `;
-      }).join('');
-
-      const sorted = [...filtered]
-        .sort((a, b) => `${b._cleanDate} ${b._cleanTime}`.localeCompare(`${a._cleanDate} ${a._cleanTime}`))
-        .slice(0, 35);
-
-      const feedBody = document.getElementById('feedBody');
-      feedBody.innerHTML = sorted.map(r => {
-        const meta = PROD_META[r.product] || PROD_META.SUPER;
-        const payBadge = r.payment === 'YPF_EN_RUTA'
-          ? '<span class="px-2 py-0.5 rounded bg-sky-950/90 text-sky-300 border border-sky-500/50 text-[10px] font-bold">YPF EN RUTA</span>'
-          : '<span class="text-slate-400 text-[11px]">Controlador</span>';
-        const [, mm, dd] = (r._cleanDate || '').split('-');
-        const shiftTag = r._opShift === 'N' ? 'Noche' : (r._opShift === 'M' ? 'Mañana' : 'Tarde');
-        return `
-          <tr class="hover:bg-slate-800/40">
-            <td class="py-2 px-3 font-mono text-slate-300">${dd}/${mm} ${r._cleanTime || '-'}</td>
-            <td class="py-2 px-3 text-slate-400 font-semibold">${shiftTag}</td>
-            <td class="py-2 px-3 font-semibold text-white">Surtidor ${r.pump}</td>
-            <td class="py-2 px-3"><span class="px-2 py-0.5 rounded border text-[11px] font-bold ${meta.badge}">${meta.label}</span></td>
-            <td class="py-2 px-3">${payBadge}</td>
-            <td class="py-2 px-3 text-right font-bold text-white">${fmtNum(r.liters, 2)} L</td>
-            <td class="py-2 px-3 text-right text-slate-300">${fmtMoney(r.amount)}</td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function openManualModal() {
-      if (userRole !== 'admin') return;
-      document.getElementById('manualModal').classList.remove('hidden');
-      document.getElementById('manualModal').classList.add('flex');
-    }
-
-    function closeManualModal() {
-      document.getElementById('manualModal').classList.add('hidden');
-      document.getElementById('manualModal').classList.remove('flex');
-    }
-
-    async function saveManualDispatch() {
-      if (userRole !== 'admin') return;
-      const pump = parseInt(document.getElementById('mPump').value, 10) || 1;
-      const product = document.getElementById('mProd').value;
-      const liters = parseFloat(document.getElementById('mLiters').value) || 0;
-      const payment = document.getElementById('mPay').value;
-      const now = new Date();
-      const time = now.toTimeString().split(' ')[0];
-
-      const payload = {
-        ts: Date.now(),
-        date: formatDateObjISO(now),
-        time,
-        shift: detectCurrentShift(),
-        pump,
-        product,
-        payment,
-        liters,
-        amount: Math.round(liters * (PROD_META[product]?.price || 2200)),
-        source: 'MANUAL'
-      };
-
-      await fetch(`${BASE_URL}/MAN_${Date.now()}.json`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-
-      closeManualModal();
-      fetchRecords();
-    }
-
-    async function simulateDispatch() {
-      if (userRole !== 'admin') return;
-      const prods = ['SUPER', 'INFINIA', 'D500', 'IDIESEL'];
-      const product = prods[Math.floor(Math.random() * prods.length)];
-      const liters = +(Math.random() * 45 + 8).toFixed(2);
-      const now = new Date();
-      const payload = {
-        ts: Date.now(),
-        date: formatDateObjISO(now),
-        time: now.toTimeString().split(' ')[0],
-        shift: detectCurrentShift(),
-        pump: Math.floor(Math.random() * 6) + 1,
-        product,
-        payment: Math.random() > 0.7 ? 'YPF_EN_RUTA' : 'CONTROLADOR',
-        liters,
-        amount: Math.round(liters * PROD_META[product].price),
-        source: 'SIM'
-      };
-      await fetch(`${BASE_URL}/SIM_${Date.now()}.json`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      fetchRecords();
-    }
-
-    async function clearSimulated() {
-      if (userRole !== 'admin') return;
-      const simItems = allRecords.filter(r => r.source === 'SIM');
-      for (const item of simItems) {
-        await fetch(`${BASE_URL}/${item.id}.json`, { method: 'DELETE' });
-      }
-      fetchRecords();
-    }
-
-    loadAuthConfig().then(() => {
-      fetchPromos();
-      fetchStaffSchedule();
-      fetchRanking();
-      fetchRecords();
-      renderPromos();
-      renderStaff();
-      renderRanking();
-    });
-
-    setInterval(() => {
-      if (userRole) {
-        fetchRecords();
-        fetchPromos();
-        fetchStaffSchedule();
-        fetchRanking();
-      }
-    }, 10000);
-  </script>
-</body>
-</html>
+        adminButtons.forEach(b => b
