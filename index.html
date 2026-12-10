@@ -208,7 +208,7 @@
       </div>
     </div>
 
-    <!-- Franja Paralela: Promociones Vigentes (Izquierda) + Ranking Elaion Auro 1º al 9º (Derecha) -->
+    <!-- Franja Paralela: Promociones Vigentes (Izquierda) + Ranking Lubricantes Línea Premium 1º al 9º (Derecha) -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-start">
 
       <!-- Promociones Vigentes (8 columnas) -->
@@ -226,15 +226,16 @@
         <div id="promosContainer" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5 items-stretch flex-1"></div>
       </div>
 
-      <!-- Tabla Ranking 1º al 9º — Tema Etiqueta ELAION AURO (4 columnas, altura sincronizada con Promos) -->
+      <!-- Tabla Ranking 1º al 9º — Lubricantes Línea Premium (4 columnas, altura sincronizada con Promos) -->
       <div id="rankingSectionCard" class="auro-card p-3.5 lg:col-span-4 flex flex-col justify-between space-y-2 overflow-hidden">
         <div class="flex items-start justify-between gap-2 flex-shrink-0">
           <div>
-            <div class="flex items-center gap-1.5">
-              <span class="px-1.5 py-0.5 rounded bg-amber-400/15 border border-amber-400/40 text-[9px] font-black tracking-widest uppercase auro-gold">ELAION AURO</span>
-              <span class="text-xs font-black uppercase tracking-wider text-white">Ranking Ventas (1º al 9º)</span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-1.5 py-0.5 rounded bg-amber-400/15 border border-amber-400/40 text-[9px] font-black tracking-wider uppercase auro-gold">LUBRICANTES LÍNEA PREMIUM</span>
+              <span class="text-xs font-black uppercase tracking-wider text-white">Ranking (1º al 9º)</span>
             </div>
-            <div id="rankingSubtitleLabel" class="text-[10px] text-amber-200/70 font-medium mt-0.5"></div>
+            <div class="text-[10px] font-bold auro-gold/95 mt-0.5">Elaion, Auro, XV y Röd</div>
+            <div id="rankingSubtitleLabel" class="text-[10px] text-amber-200/70 font-medium"></div>
           </div>
           <button type="button" onclick="openRankingModal()" class="admin-only hidden px-2 py-0.5 rounded bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-[10px] font-bold auro-gold transition">
             ✏️ Editar
@@ -418,7 +419,10 @@
   <div id="rankingModal" class="fixed inset-0 bg-black/85 hidden items-center justify-center p-4 z-50 overflow-y-auto">
     <div class="auro-card p-5 w-full max-w-md space-y-3.5 my-auto">
       <div class="flex items-center justify-between border-b border-amber-500/30 pb-2.5">
-        <h3 class="text-base font-extrabold auro-gold">🏆 Actualizar Ranking (1º al 9º)</h3>
+        <div>
+          <h3 class="text-base font-extrabold auro-gold">🏆 Lubricantes Línea Premium (1º al 9º)</h3>
+          <p class="text-[11px] text-amber-200/80">Elaion, Auro, XV y Röd</p>
+        </div>
         <button type="button" onclick="closeRankingModal()" class="text-slate-400 hover:text-white text-sm font-bold px-2">✕</button>
       </div>
 
@@ -609,67 +613,8 @@
       return y + '-' + m + '-' + day;
     }
 
-    function parseTimestampSafe(tsVal) {
-      if (tsVal === null || tsVal === undefined || tsVal === '') return null;
-      var num = Number(tsVal);
-      if (!isNaN(num) && num > 0) {
-        if (num < 100000000000) num = num * 1000;
-        var dNum = new Date(num);
-        if (!isNaN(dNum.getTime())) return dNum;
-      }
-      var dStr = new Date(String(tsVal));
-      if (!isNaN(dStr.getTime())) return dStr;
-      return null;
-    }
-
-    function parseTime24(rawTimeStr) {
-      var s = String(rawTimeStr || '').trim();
-      if (!s) return null;
-      // Soporta HH:MM:SS, HH:MM, HH-MM-SS (en IDs), o HH:MM:SS p. m. / PM
-      var m = s.match(/(?:^|[T\s_])(\d{1,2})[:\-](\d{2})(?:[:\-](\d{2}))?\s*(a\.?\s*m\.?|p\.?\s*m\.?)?/i);
-      if (!m) return null;
-      var h = parseInt(m[1], 10);
-      var min = m[2];
-      var sec = m[3] || '00';
-      var ampm = (m[4] || '').toLowerCase().replace(/[\s\.]/g, '');
-      if (ampm === 'pm' && h < 12) h += 12;
-      if (ampm === 'am' && h === 12) h = 0;
-      if (h < 0 || h > 23) return null;
-      return {
-        hour: h,
-        formatted: String(h).padStart(2, '0') + ':' + min + ':' + sec
-      };
-    }
-
-    function normalizeDateISO(rawDate, fallbackTs, fallbackId) {
-      var candidates = [rawDate, fallbackId];
-      for (var i = 0; i < candidates.length; i++) {
-        var s = String(candidates[i] || '').trim();
-        if (!s) continue;
-        // YYYY-MM-DD o YYYY/MM/DD
-        var isoMatch = s.match(/(\d{4})[\/\-](\d{2})[\/\-](\d{2})/);
-        if (isoMatch) {
-          return isoMatch[1] + '-' + isoMatch[2] + '-' + isoMatch[3];
-        }
-        // DD/MM/YYYY o DD-MM-YYYY
-        var slashMatch = s.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
-        if (slashMatch) {
-          return slashMatch[3] + '-' + slashMatch[2].padStart(2, '0') + '-' + slashMatch[1].padStart(2, '0');
-        }
-        // YYYYMMDD compacto
-        var compactMatch = s.match(/(?:^|\D)(20\d{2})(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])(?:\D|$)/);
-        if (compactMatch) {
-          return compactMatch[1] + '-' + compactMatch[2] + '-' + compactMatch[3];
-        }
-      }
-      var dTs = parseTimestampSafe(fallbackTs);
-      if (dTs) return formatDateObjISO(dTs);
-      return formatDateObjISO(new Date());
-    }
-
     function addDaysISO(isoDate, deltaDays) {
-      var clean = normalizeDateISO(isoDate);
-      var parts = clean.split('-').map(Number);
+      var parts = String(isoDate).split('-').map(Number);
       var dt = new Date(parts[0], parts[1] - 1, parts[2] + deltaDays);
       return formatDateObjISO(dt);
     }
@@ -677,46 +622,76 @@
     function getCurrentOperationalDateISO() {
       var now = new Date();
       if (now.getHours() >= 22) {
-        var tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-        return formatDateObjISO(tomorrow);
+        return formatDateObjISO(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
       }
       return formatDateObjISO(now);
     }
 
-    function getRecordOperationalInfo(rec) {
-      var rawDateVal = rec.date || rec.fecha || rec.dia || rec.fechaHora || rec.datetime || '';
-      var rawTimeVal = rec.time || rec.hora || rec.hour || '';
-      var rawTsVal = rec.ts || rec.timestamp || rec.createdAt || rec.updatedAt || null;
-
-      var dTs = parseTimestampSafe(rawTsVal);
-      var cleanDate = normalizeDateISO(rawDateVal, rawTsVal, rec.id);
-
-      // Buscar hora en todos los posibles campos (hora explícita, fecha+hora, timestamp, o clave de Firebase)
-      var parsedTime = parseTime24(rawTimeVal)
-        || parseTime24(rawDateVal)
-        || (dTs ? {
-          hour: dTs.getHours(),
-          formatted: String(dTs.getHours()).padStart(2, '0') + ':' +
-                     String(dTs.getMinutes()).padStart(2, '0') + ':' +
-                     String(dTs.getSeconds()).padStart(2, '0')
-        } : null)
-        || parseTime24(rec.id);
-
-      var hour = parsedTime ? parsedTime.hour : 0;
-      var timeStr = parsedTime ? parsedTime.formatted : '00:00:00';
-
-      // De 22:00 a 23:59 pertenece al Turno Noche de la jornada operativa del día siguiente
-      if (hour >= 22) {
-        return { opDate: addDaysISO(cleanDate, 1), shift: 'N', cleanDate: cleanDate, cleanTime: timeStr };
+    function parseRecordSimple(rec) {
+      var dObj = null;
+      var rawTs = rec.ts || rec.timestamp || rec.createdAt || null;
+      if (rawTs) {
+        var n = Number(rawTs);
+        if (!isNaN(n) && n > 0) {
+          dObj = new Date(n < 100000000000 ? n * 1000 : n);
+        } else {
+          dObj = new Date(String(rawTs));
+        }
+        if (dObj && isNaN(dObj.getTime())) dObj = null;
       }
-      // De 00:00 a 05:59 pertenece al Turno Noche de la misma fecha calendario
-      if (hour < 6) {
-        return { opDate: cleanDate, shift: 'N', cleanDate: cleanDate, cleanTime: timeStr };
+
+      var cleanDate = '';
+      var rawDate = String(rec.date || rec.fecha || rec.dia || '').trim();
+      var mIso = rawDate.match(/(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+      var mLat = rawDate.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+      if (mIso) {
+        cleanDate = mIso[1] + '-' + mIso[2].padStart(2, '0') + '-' + mIso[3].padStart(2, '0');
+      } else if (mLat) {
+        cleanDate = mLat[3] + '-' + mLat[2].padStart(2, '0') + '-' + mLat[1].padStart(2, '0');
+      } else if (dObj) {
+        cleanDate = formatDateObjISO(dObj);
+      } else {
+        cleanDate = formatDateObjISO(new Date());
       }
-      if (hour < 14) {
-        return { opDate: cleanDate, shift: 'M', cleanDate: cleanDate, cleanTime: timeStr };
+
+      var hour = null;
+      var cleanTime = '';
+      var rawTime = String(rec.time || rec.hora || '').trim();
+      var mTime = rawTime.match(/(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(a\.?\s*m\.?|p\.?\s*m\.?)?/i)
+               || rawDate.match(/[T\s](\d{1,2}):(\d{2})(?::(\d{2}))?\s*(a\.?\s*m\.?|p\.?\s*m\.?)?/i);
+
+      if (mTime) {
+        hour = parseInt(mTime[1], 10);
+        var ampm = (mTime[4] || '').toLowerCase().replace(/[\s\.]/g, '');
+        if (ampm === 'pm' && hour < 12) hour += 12;
+        if (ampm === 'am' && hour === 12) hour = 0;
+        cleanTime = String(hour).padStart(2, '0') + ':' + mTime[2] + ':' + (mTime[3] || '00');
+      } else if (dObj) {
+        hour = dObj.getHours();
+        cleanTime = String(hour).padStart(2, '0') + ':' +
+                    String(dObj.getMinutes()).padStart(2, '0') + ':' +
+                    String(dObj.getSeconds()).padStart(2, '0');
+      } else {
+        hour = 0;
+        cleanTime = '00:00:00';
       }
-      return { opDate: cleanDate, shift: 'T', cleanDate: cleanDate, cleanTime: timeStr };
+
+      var shift = 'T';
+      if (hour >= 22 || hour < 6) {
+        shift = 'N';
+      } else if (hour >= 6 && hour < 14) {
+        shift = 'M';
+      }
+
+      var opDate = hour >= 22 ? addDaysISO(cleanDate, 1) : cleanDate;
+
+      return {
+        opDate: opDate,
+        shift: shift,
+        hour: hour,
+        cleanDate: cleanDate,
+        cleanTime: cleanTime
+      };
     }
 
     function detectCurrentShift() {
@@ -1377,21 +1352,20 @@
 
       var pParts = prevCalDate.split('-');
       var tParts = targetOpDate.split('-');
-      var nightWindowText = selectedShift === 'N'
-        ? ' • Turno Noche: ' + pParts[2] + '/' + pParts[1] + ' 22:00 hs al ' + tParts[2] + '/' + tParts[1] + ' 06:00 hs'
-        : '';
       document.getElementById('operationalRangeLabel').innerText =
-        'Jornada operativa: ' + pParts[2] + '/' + pParts[1] + ' 22:00 hs al ' + tParts[2] + '/' + tParts[1] + ' 22:00 hs' + nightWindowText + ' • Sacoma S.A.';
+        'Jornada operativa: ' + pParts[2] + '/' + pParts[1] + ' 22:00 hs al ' + tParts[2] + '/' + tParts[1] + ' 22:00 hs • Sacoma S.A.';
 
       var opDayRecords = allRecords.map(function(r) {
-        var info = getRecordOperationalInfo(r);
+        var info = parseRecordSimple(r);
         return Object.assign({}, r, {
           _opDate: info.opDate,
           _opShift: info.shift,
           _cleanDate: info.cleanDate,
           _cleanTime: info.cleanTime
         });
-      }).filter(function(r) { return r._opDate === targetOpDate; });
+      }).filter(function(r) {
+        return r._opDate === targetOpDate;
+      });
 
       var filtered = selectedShift === 'ALL'
         ? opDayRecords
