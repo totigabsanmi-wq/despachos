@@ -103,7 +103,6 @@
   <div id="loginOverlay" class="fixed inset-0 bg-[#060911]/95 backdrop-blur-md flex items-center justify-center p-4 z-50">
     <div class="card p-6 w-full max-w-sm space-y-5 border border-slate-700/80 shadow-2xl">
       <div class="flex flex-col items-center text-center space-y-2.5">
-        <!-- Logo Oficial Circular YPF SACOMA S.A. -->
         <svg viewBox="0 0 200 200" class="w-20 h-20 drop-shadow-xl">
           <defs>
             <clipPath id="sacomaLoginClip">
@@ -626,7 +625,8 @@
     function parseTime24(rawTimeStr) {
       var s = String(rawTimeStr || '').trim();
       if (!s) return null;
-      var m = s.match(/(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(a\.?\s*m\.?|p\.?\s*m\.?)?/i);
+      // Soporta HH:MM:SS, HH:MM, HH-MM-SS (en IDs), o HH:MM:SS p. m. / PM
+      var m = s.match(/(?:^|[T\s_])(\d{1,2})[:\-](\d{2})(?:[:\-](\d{2}))?\s*(a\.?\s*m\.?|p\.?\s*m\.?)?/i);
       if (!m) return null;
       var h = parseInt(m[1], 10);
       var min = m[2];
@@ -641,14 +641,26 @@
       };
     }
 
-    function normalizeDateISO(rawDate, fallbackTs) {
-      var s = String(rawDate || '').trim();
-      if (/^\d{4}-\d{2}-\d{2}/.test(s)) {
-        return s.slice(0, 10);
-      }
-      var slashMatch = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
-      if (slashMatch) {
-        return slashMatch[3] + '-' + slashMatch[2].padStart(2, '0') + '-' + slashMatch[1].padStart(2, '0');
+    function normalizeDateISO(rawDate, fallbackTs, fallbackId) {
+      var candidates = [rawDate, fallbackId];
+      for (var i = 0; i < candidates.length; i++) {
+        var s = String(candidates[i] || '').trim();
+        if (!s) continue;
+        // YYYY-MM-DD o YYYY/MM/DD
+        var isoMatch = s.match(/(\d{4})[\/\-](\d{2})[\/\-](\d{2})/);
+        if (isoMatch) {
+          return isoMatch[1] + '-' + isoMatch[2] + '-' + isoMatch[3];
+        }
+        // DD/MM/YYYY o DD-MM-YYYY
+        var slashMatch = s.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+        if (slashMatch) {
+          return slashMatch[3] + '-' + slashMatch[2].padStart(2, '0') + '-' + slashMatch[1].padStart(2, '0');
+        }
+        // YYYYMMDD compacto
+        var compactMatch = s.match(/(?:^|\D)(20\d{2})(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])(?:\D|$)/);
+        if (compactMatch) {
+          return compactMatch[1] + '-' + compactMatch[2] + '-' + compactMatch[3];
+        }
       }
       var dTs = parseTimestampSafe(fallbackTs);
       if (dTs) return formatDateObjISO(dTs);
@@ -672,29 +684,32 @@
     }
 
     function getRecordOperationalInfo(rec) {
-      var dTs = parseTimestampSafe(rec.ts);
-      var cleanDate = normalizeDateISO(rec.date, rec.ts);
+      var rawDateVal = rec.date || rec.fecha || rec.dia || rec.fechaHora || rec.datetime || '';
+      var rawTimeVal = rec.time || rec.hora || rec.hour || '';
+      var rawTsVal = rec.ts || rec.timestamp || rec.createdAt || rec.updatedAt || null;
 
-      // Extraer hora desde time, luego desde date (si incluye hora), luego desde ts
-      var parsedTime = parseTime24(rec.time);
-      if (!parsedTime && rec.date) {
-        parsedTime = parseTime24(rec.date);
-      }
-      if (!parsedTime && dTs) {
-        parsedTime = {
+      var dTs = parseTimestampSafe(rawTsVal);
+      var cleanDate = normalizeDateISO(rawDateVal, rawTsVal, rec.id);
+
+      // Buscar hora en todos los posibles campos (hora explícita, fecha+hora, timestamp, o clave de Firebase)
+      var parsedTime = parseTime24(rawTimeVal)
+        || parseTime24(rawDateVal)
+        || (dTs ? {
           hour: dTs.getHours(),
           formatted: String(dTs.getHours()).padStart(2, '0') + ':' +
                      String(dTs.getMinutes()).padStart(2, '0') + ':' +
                      String(dTs.getSeconds()).padStart(2, '0')
-        };
-      }
+        } : null)
+        || parseTime24(rec.id);
 
       var hour = parsedTime ? parsedTime.hour : 0;
       var timeStr = parsedTime ? parsedTime.formatted : '00:00:00';
 
+      // De 22:00 a 23:59 pertenece al Turno Noche de la jornada operativa del día siguiente
       if (hour >= 22) {
         return { opDate: addDaysISO(cleanDate, 1), shift: 'N', cleanDate: cleanDate, cleanTime: timeStr };
       }
+      // De 00:00 a 05:59 pertenece al Turno Noche de la misma fecha calendario
       if (hour < 6) {
         return { opDate: cleanDate, shift: 'N', cleanDate: cleanDate, cleanTime: timeStr };
       }
@@ -746,7 +761,6 @@
       return '$' + Math.round(n || 0).toLocaleString('es-AR');
     }
 
-    // Autenticación estricta: solo 3110 (admin) y 227 (solo lectura)
     function tryLogin() {
       var inputEl = document.getElementById('loginPinInput');
       var errEl = document.getElementById('loginError');
@@ -1363,8 +1377,11 @@
 
       var pParts = prevCalDate.split('-');
       var tParts = targetOpDate.split('-');
+      var nightWindowText = selectedShift === 'N'
+        ? ' • Turno Noche: ' + pParts[2] + '/' + pParts[1] + ' 22:00 hs al ' + tParts[2] + '/' + tParts[1] + ' 06:00 hs'
+        : '';
       document.getElementById('operationalRangeLabel').innerText =
-        'Jornada operativa: ' + pParts[2] + '/' + pParts[1] + ' 22:00 hs al ' + tParts[2] + '/' + tParts[1] + ' 22:00 hs • Sacoma S.A.';
+        'Jornada operativa: ' + pParts[2] + '/' + pParts[1] + ' 22:00 hs al ' + tParts[2] + '/' + tParts[1] + ' 22:00 hs' + nightWindowText + ' • Sacoma S.A.';
 
       var opDayRecords = allRecords.map(function(r) {
         var info = getRecordOperationalInfo(r);
