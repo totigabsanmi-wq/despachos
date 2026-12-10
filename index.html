@@ -226,7 +226,7 @@
         <div id="promosContainer" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5 items-stretch flex-1"></div>
       </div>
 
-      <!-- Tabla Ranking 1º al 9º — Lubricantes Línea Premium (4 columnas, altura sincronizada con Promos) -->
+      <!-- Tabla Ranking 1º al 9º — Lubricantes Línea Premium (4 columnas) -->
       <div id="rankingSectionCard" class="auro-card p-3.5 lg:col-span-4 flex flex-col justify-between space-y-2 overflow-hidden">
         <div class="flex items-start justify-between gap-2 flex-shrink-0">
           <div>
@@ -627,10 +627,13 @@
       return formatDateObjISO(now);
     }
 
-    function parseRecordSimple(rec) {
+    // Construye el timestamp exacto del despacho y lo ubica en la ventana de la jornada seleccionada
+    function parseRecordTimestamp(rec) {
       var dObj = null;
+
+      // 1) Si tiene timestamp numérico o ISO completo con zona horaria
       var rawTs = rec.ts || rec.timestamp || rec.createdAt || null;
-      if (rawTs) {
+      if (rawTs !== null && rawTs !== undefined && rawTs !== '') {
         var n = Number(rawTs);
         if (!isNaN(n) && n > 0) {
           dObj = new Date(n < 100000000000 ? n * 1000 : n);
@@ -640,55 +643,68 @@
         if (dObj && isNaN(dObj.getTime())) dObj = null;
       }
 
-      var cleanDate = '';
+      // 2) Extraer fecha y hora textual de los campos (o de la clave de Firebase si contiene fecha/hora)
       var rawDate = String(rec.date || rec.fecha || rec.dia || '').trim();
-      var mIso = rawDate.match(/(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
-      var mLat = rawDate.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
-      if (mIso) {
-        cleanDate = mIso[1] + '-' + mIso[2].padStart(2, '0') + '-' + mIso[3].padStart(2, '0');
-      } else if (mLat) {
-        cleanDate = mLat[3] + '-' + mLat[2].padStart(2, '0') + '-' + mLat[1].padStart(2, '0');
-      } else if (dObj) {
-        cleanDate = formatDateObjISO(dObj);
-      } else {
-        cleanDate = formatDateObjISO(new Date());
-      }
-
-      var hour = null;
-      var cleanTime = '';
       var rawTime = String(rec.time || rec.hora || '').trim();
-      var mTime = rawTime.match(/(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(a\.?\s*m\.?|p\.?\s*m\.?)?/i)
-               || rawDate.match(/[T\s](\d{1,2}):(\d{2})(?::(\d{2}))?\s*(a\.?\s*m\.?|p\.?\s*m\.?)?/i);
+      var rawId = String(rec.id || '').trim();
 
-      if (mTime) {
-        hour = parseInt(mTime[1], 10);
-        var ampm = (mTime[4] || '').toLowerCase().replace(/[\s\.]/g, '');
-        if (ampm === 'pm' && hour < 12) hour += 12;
-        if (ampm === 'am' && hour === 12) hour = 0;
-        cleanTime = String(hour).padStart(2, '0') + ':' + mTime[2] + ':' + (mTime[3] || '00');
-      } else if (dObj) {
-        hour = dObj.getHours();
-        cleanTime = String(hour).padStart(2, '0') + ':' +
-                    String(dObj.getMinutes()).padStart(2, '0') + ':' +
-                    String(dObj.getSeconds()).padStart(2, '0');
-      } else {
-        hour = 0;
-        cleanTime = '00:00:00';
+      var y = null, mo = null, da = null;
+      var dateSources = [rawDate, rawId];
+      for (var i = 0; i < dateSources.length; i++) {
+        var s = dateSources[i];
+        var mIso = s.match(/(20\d{2})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+        if (mIso) {
+          y = parseInt(mIso[1], 10); mo = parseInt(mIso[2], 10); da = parseInt(mIso[3], 10);
+          break;
+        }
+        var mLat = s.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](20\d{2})/);
+        if (mLat) {
+          da = parseInt(mLat[1], 10); mo = parseInt(mLat[2], 10); y = parseInt(mLat[3], 10);
+          break;
+        }
+        var mComp = s.match(/(20\d{2})(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])/);
+        if (mComp) {
+          y = parseInt(mComp[1], 10); mo = parseInt(mComp[2], 10); da = parseInt(mComp[3], 10);
+          break;
+        }
       }
 
-      var shift = 'T';
-      if (hour >= 22 || hour < 6) {
-        shift = 'N';
-      } else if (hour >= 6 && hour < 14) {
-        shift = 'M';
+      var hh = null, mm = null, ss = 0;
+      var timeSources = [rawTime, rawDate, rawId];
+      for (var j = 0; j < timeSources.length; j++) {
+        var tsStr = timeSources[j];
+        var mT = tsStr.match(/(?:^|[T\s_])(\d{1,2})[:\-](\d{2})(?:[:\-](\d{2}))?\s*(a\.?\s*m\.?|p\.?\s*m\.?)?/i);
+        if (mT) {
+          hh = parseInt(mT[1], 10);
+          mm = parseInt(mT[2], 10);
+          ss = mT[3] ? parseInt(mT[3], 10) : 0;
+          var ap = (mT[4] || '').toLowerCase().replace(/[\s\.]/g, '');
+          if (ap === 'pm' && hh < 12) hh += 12;
+          if (ap === 'am' && hh === 12) hh = 0;
+          if (hh >= 0 && hh <= 23 && mm >= 0 && mm <= 59) break;
+          hh = null;
+        }
       }
 
-      var opDate = hour >= 22 ? addDaysISO(cleanDate, 1) : cleanDate;
+      // Si tenemos fecha y hora explícitas en el registro, prevalecen exactas en hora local
+      if (y !== null && hh !== null) {
+        dObj = new Date(y, mo - 1, da, hh, mm, ss);
+      } else if (!dObj && y !== null) {
+        dObj = new Date(y, mo - 1, da, 0, 0, 0);
+      } else if (!dObj) {
+        dObj = new Date();
+      }
+
+      var cleanDate = formatDateObjISO(dObj);
+      var cleanTime = String(dObj.getHours()).padStart(2, '0') + ':' +
+                      String(dObj.getMinutes()).padStart(2, '0') + ':' +
+                      String(dObj.getSeconds()).padStart(2, '0');
+      var h = dObj.getHours();
+      var shift = (h >= 22 || h < 6) ? 'N' : (h < 14 ? 'M' : 'T');
 
       return {
-        opDate: opDate,
+        ms: dObj.getTime(),
         shift: shift,
-        hour: hour,
         cleanDate: cleanDate,
         cleanTime: cleanTime
       };
@@ -1355,21 +1371,37 @@
       document.getElementById('operationalRangeLabel').innerText =
         'Jornada operativa: ' + pParts[2] + '/' + pParts[1] + ' 22:00 hs al ' + tParts[2] + '/' + tParts[1] + ' 22:00 hs • Sacoma S.A.';
 
-      var opDayRecords = allRecords.map(function(r) {
-        var info = parseRecordSimple(r);
+      // Ventana exacta de tiempo en milisegundos para la jornada seleccionada
+      var winStartMs, winEndMs;
+      if (selectedShift === 'N') {
+        // Turno Noche: desde las 22:00 del día anterior hasta las 05:59:59.999 del día seleccionado
+        winStartMs = new Date(Number(pParts[0]), Number(pParts[1]) - 1, Number(pParts[2]), 22, 0, 0, 0).getTime();
+        winEndMs   = new Date(Number(tParts[0]), Number(tParts[1]) - 1, Number(tParts[2]), 5, 59, 59, 999).getTime();
+      } else if (selectedShift === 'M') {
+        // Turno Mañana: 06:00 a 13:59:59.999 del día seleccionado
+        winStartMs = new Date(Number(tParts[0]), Number(tParts[1]) - 1, Number(tParts[2]), 6, 0, 0, 0).getTime();
+        winEndMs   = new Date(Number(tParts[0]), Number(tParts[1]) - 1, Number(tParts[2]), 13, 59, 59, 999).getTime();
+      } else if (selectedShift === 'T') {
+        // Turno Tarde: 14:00 a 21:59:59.999 del día seleccionado
+        winStartMs = new Date(Number(tParts[0]), Number(tParts[1]) - 1, Number(tParts[2]), 14, 0, 0, 0).getTime();
+        winEndMs   = new Date(Number(tParts[0]), Number(tParts[1]) - 1, Number(tParts[2]), 21, 59, 59, 999).getTime();
+      } else {
+        // Jornada Completa: 22:00 del día anterior hasta 21:59:59.999 del día seleccionado
+        winStartMs = new Date(Number(pParts[0]), Number(pParts[1]) - 1, Number(pParts[2]), 22, 0, 0, 0).getTime();
+        winEndMs   = new Date(Number(tParts[0]), Number(tParts[1]) - 1, Number(tParts[2]), 21, 59, 59, 999).getTime();
+      }
+
+      var filtered = allRecords.map(function(r) {
+        var info = parseRecordTimestamp(r);
         return Object.assign({}, r, {
-          _opDate: info.opDate,
+          _ms: info.ms,
           _opShift: info.shift,
           _cleanDate: info.cleanDate,
           _cleanTime: info.cleanTime
         });
       }).filter(function(r) {
-        return r._opDate === targetOpDate;
+        return r._ms >= winStartMs && r._ms <= winEndMs;
       });
-
-      var filtered = selectedShift === 'ALL'
-        ? opDayRecords
-        : opDayRecords.filter(function(r) { return r._opShift === selectedShift; });
 
       var totalLiters = filtered.reduce(function(acc, r) { return acc + (Number(r.liters) || 0); }, 0);
       var totalCount = filtered.length;
@@ -1488,7 +1520,7 @@
       }).join('');
 
       var sorted = filtered.slice()
-        .sort(function(a, b) { return (b._cleanDate + ' ' + b._cleanTime).localeCompare(a._cleanDate + ' ' + a._cleanTime); })
+        .sort(function(a, b) { return b._ms - a._ms; })
         .slice(0, 35);
 
       var feedBody = document.getElementById('feedBody');
