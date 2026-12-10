@@ -62,3 +62,490 @@
     }
     .auro-card {
       background-color: #09090b;
+      background-image:
+        radial-gradient(circle at 90% 12%, rgba(212, 175, 55, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 10% 90%, rgba(180, 138, 40, 0.14) 0%, transparent 45%),
+        linear-gradient(155deg, #161412 0%, #09090b 60%, #12100c 100%);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-radius: 14px;
+      box-shadow: 0 10px 26px -8px rgba(212, 175, 55, 0.28), inset 0 1px 0 rgba(245, 215, 110, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+    .auro-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #8a641b 0%, #f5d76e 50%, #9c7221 100%);
+    }
+    .auro-gold { color: #f3cf65; }
+    .auro-row-1 {
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.22) 0%, rgba(212, 175, 55, 0.05) 100%);
+    }
+    .champagne-text { color: #e6c79c; }
+    .champagne-bg { background-color: #e6c79c; }
+    .champagne-badge {
+      background-color: rgba(230, 199, 156, 0.16);
+      color: #f3dfc1;
+      border: 1px solid rgba(230, 199, 156, 0.4);
+    }
+  </style>
+</head>
+<body class="min-h-screen p-3 md:p-5">
+
+  <!-- Pantalla de Acceso -->
+  <div id="loginOverlay" class="fixed inset-0 bg-[#060911]/95 backdrop-blur-md flex items-center justify-center p-4 z-50">
+    <div class="card p-6 w-full max-w-sm space-y-5 border border-slate-700/80 shadow-2xl">
+      <div class="flex flex-col items-center text-center space-y-2">
+        <svg viewBox="0 0 64 64" class="w-16 h-16 drop-shadow-lg">
+          <defs>
+            <linearGradient id="ypfLoginGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0284c7" />
+              <stop offset="100%" stop-color="#1d4ed8" />
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="30" fill="url(#ypfLoginGrad)" stroke="#38bdf8" stroke-width="2" />
+          <path d="M10 41 Q32 35 54 41" fill="none" stroke="#ffffff" stroke-width="2.2" opacity="0.9" />
+          <text x="32" y="31" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="900" font-size="16">YPF</text>
+          <text x="32" y="49" text-anchor="middle" fill="#bae6fd" font-family="Inter, sans-serif" font-weight="800" font-size="6.3">SACOMA S.A.</text>
+        </svg>
+        <h2 class="text-lg font-extrabold text-white">Control Operativo de Playa</h2>
+        <p class="text-xs text-slate-400">Ingresá tu clave de Administrador o Usuario (Solo Lectura)</p>
+      </div>
+
+      <div class="space-y-3">
+        <input id="loginPinInput" type="password" inputmode="numeric" autocomplete="off" placeholder="Ingresá tu clave..."
+          class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-center text-lg font-bold tracking-widest text-white focus:outline-none focus:border-sky-500" />
+        <div id="loginError" class="text-xs text-red-400 text-center hidden font-semibold">Clave incorrecta. Verificá e intentá de nuevo.</div>
+        <button id="loginBtn" type="button" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-sm font-bold text-white shadow-lg transition cursor-pointer">
+          Ingresar al Tablero
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenido Principal -->
+  <div id="appRoot" class="max-w-7xl mx-auto space-y-4 hidden">
+
+    <!-- Header con Logo YPF Sacoma S.A. -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-center gap-3.5">
+        <div class="relative w-12 h-12 flex-shrink-0">
+          <svg viewBox="0 0 64 64" class="w-12 h-12 drop-shadow-lg">
+            <defs>
+              <linearGradient id="ypfGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0284c7" />
+                <stop offset="100%" stop-color="#1d4ed8" />
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="30" fill="url(#ypfGrad)" stroke="#38bdf8" stroke-width="2" />
+            <path d="M10 41 Q32 35 54 41" fill="none" stroke="#ffffff" stroke-width="2.2" opacity="0.9" />
+            <text x="32" y="31" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="900" font-size="16" letter-spacing="0.5">YPF</text>
+            <text x="32" y="49" text-anchor="middle" fill="#bae6fd" font-family="Inter, sans-serif" font-weight="800" font-size="6.3" letter-spacing="0.4">SACOMA S.A.</text>
+          </svg>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <h1 class="text-xl md:text-2xl font-extrabold tracking-tight text-white">Despachos en Tiempo Real</h1>
+            <span id="roleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-slate-300 border border-slate-700"></span>
+          </div>
+          <p id="operationalRangeLabel" class="text-xs text-slate-400">Jornada operativa: 22:00 hs a 22:00 hs • Sacoma S.A. (APIES 227)</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button type="button" onclick="openStaffModal()" class="admin-only hidden px-2.5 py-1.5 rounded-lg bg-indigo-950/80 hover:bg-indigo-900/80 border border-indigo-600/60 text-indigo-300 text-xs font-semibold transition">
+          👥 Turnos
+        </button>
+        <button type="button" onclick="openRankingModal()" class="admin-only hidden px-2.5 py-1.5 rounded-lg bg-amber-950/80 hover:bg-amber-900/80 border border-amber-500/60 text-amber-300 text-xs font-semibold transition">
+          🏆 Top 3
+        </button>
+        <button type="button" onclick="openPromoModal()" class="admin-only hidden px-2.5 py-1.5 rounded-lg bg-sky-950/80 hover:bg-sky-900/80 border border-sky-600/60 text-sky-300 text-xs font-semibold transition">
+          ⚙️ Promos
+        </button>
+        <button type="button" onclick="simulateDispatch()" class="admin-only hidden px-2.5 py-1.5 rounded-lg bg-emerald-950/70 hover:bg-emerald-900/70 border border-emerald-700/60 text-emerald-300 text-xs font-semibold transition">
+          + Simular
+        </button>
+        <button type="button" onclick="openManualModal()" class="admin-only hidden px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition">
+          + Manual
+        </button>
+        <button type="button" onclick="openPinsModal()" class="admin-only hidden px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-amber-300 text-xs font-semibold transition">
+          🔒 Claves
+        </button>
+        <button type="button" onclick="logout()" class="px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-semibold transition">
+          Salir
+        </button>
+      </div>
+    </div>
+
+    <!-- Filtros de Turno + Colaboradores Compactos + Fecha Operativa -->
+    <div class="card p-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+      <div class="flex flex-wrap items-center gap-1.5" id="shiftTabs">
+        <button type="button" data-shift="N" class="shift-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white">Noche (22-06)</button>
+        <button type="button" data-shift="M" class="shift-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Mañana (06-14)</button>
+        <button type="button" data-shift="T" class="shift-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Tarde (14-22)</button>
+        <button type="button" data-shift="ALL" class="shift-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Jornada Completa</button>
+      </div>
+
+      <!-- Colaboradores compactos en línea -->
+      <div class="flex flex-wrap items-center gap-1.5 bg-slate-950/75 border border-slate-800/90 rounded-lg px-2.5 py-1">
+        <span class="text-[11px] font-bold text-indigo-300 whitespace-nowrap">👥 Playa:</span>
+        <div id="staffCompactList" class="flex flex-wrap items-center gap-1"></div>
+        <button type="button" onclick="openStaffModal()" title="Editar turno de hoy" class="admin-only hidden text-[10px] text-slate-400 hover:text-indigo-300 ml-1">✏️</button>
+      </div>
+
+      <div class="flex items-center gap-2 self-end lg:self-auto">
+        <label for="dateFilter" class="text-xs text-slate-400 font-medium">Jornada:</label>
+        <input type="date" id="dateFilter" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs font-semibold text-white focus:outline-none focus:border-blue-500" />
+      </div>
+    </div>
+
+    <!-- Franja Paralela: Promociones Vigentes (Izquierda) + Ranking Elaion Auro (Derecha) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
+
+      <!-- Promociones Vigentes (8 columnas) -->
+      <div class="card p-3.5 lg:col-span-8 space-y-2.5 flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-400">🏷️ Promociones Vigentes</span>
+            <span id="promoFilterContext" class="text-[11px] text-slate-400 font-medium"></span>
+            <span id="promoCountBadge" class="px-2 py-0.5 rounded-full bg-slate-800 text-[10px] font-bold text-slate-300">0 activas</span>
+          </div>
+          <button type="button" onclick="openPromoModal()" class="admin-only hidden text-[11px] font-semibold text-slate-400 hover:text-sky-300 transition">
+            ✏️ Editar promos
+          </button>
+        </div>
+        <div id="promosContainer" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5 items-stretch flex-1"></div>
+      </div>
+
+      <!-- Tabla Ranking Top 3 — Tema Etiqueta ELAION AURO (4 columnas pegado a la derecha) -->
+      <div class="auro-card p-3.5 lg:col-span-4 flex flex-col justify-between space-y-2.5">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="px-1.5 py-0.5 rounded bg-amber-400/15 border border-amber-400/40 text-[9px] font-black tracking-widest uppercase auro-gold">ELAION AURO</span>
+              <span class="text-xs font-black uppercase tracking-wider text-white">Ranking Ventas</span>
+            </div>
+            <div id="rankingSubtitleLabel" class="text-[10px] text-amber-200/70 font-medium mt-0.5"></div>
+          </div>
+          <button type="button" onclick="openRankingModal()" class="admin-only hidden px-2 py-0.5 rounded bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-[10px] font-bold auro-gold transition">
+            ✏️ Editar
+          </button>
+        </div>
+
+        <div class="overflow-hidden rounded-xl border border-amber-500/30 bg-black/50">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-amber-500/30 bg-amber-500/10 text-[10px] font-extrabold uppercase tracking-wider auro-gold">
+                <th class="py-1.5 px-2.5 w-12 text-center">Pos.</th>
+                <th class="py-1.5 px-2.5">Colaborador</th>
+                <th class="py-1.5 px-2.5 text-right">Litros</th>
+              </tr>
+            </thead>
+            <tbody id="rankingTableBody" class="divide-y divide-amber-500/15 text-xs"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+      <div class="card p-4 border-t-2 border-t-blue-500">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Litros Vendidos (Turno)</div>
+        <div id="kpiLiters" class="text-2xl md:text-3xl font-black text-white mt-1">0,0 L</div>
+        <div id="kpiLitersPerHour" class="text-xs font-semibold text-sky-400 mt-1">0,0 L / hora prom.</div>
+      </div>
+
+      <div class="card p-4 border-t-2 border-t-emerald-500">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Cantidad de Despachos</div>
+        <div id="kpiCount" class="text-2xl md:text-3xl font-black text-white mt-1">0</div>
+        <div id="kpiRate" class="text-xs font-semibold text-emerald-400 mt-1">0,0 despachos / hora prom.</div>
+      </div>
+
+      <!-- Tarjeta YPF Ruta Crédito -->
+      <div class="ruta-card p-4 flex flex-col justify-between">
+        <div class="ruta-ring-tr"></div>
+        <div class="ruta-arc-r"></div>
+        <div class="ruta-ring-br"></div>
+
+        <div class="relative z-10 flex items-center gap-1.5">
+          <span class="px-1.5 py-0.5 bg-white text-[#0066cc] font-black text-[10px] tracking-tighter leading-none rounded-[2px]">YPF</span>
+          <span class="text-white font-black text-sm tracking-tight leading-none">ruta</span>
+          <span class="text-white/95 font-light text-sm tracking-tight leading-none">Crédito</span>
+        </div>
+
+        <div id="kpiYpfRutaLiters" class="relative z-10 text-2xl md:text-3xl font-black text-white mt-2 tracking-tight drop-shadow-sm">0,0 L</div>
+        <div id="kpiYpfRutaCount" class="relative z-10 text-xs font-bold text-white/95 mt-1 drop-shadow-sm">0 transacciones • 0,0%</div>
+      </div>
+
+      <div class="card p-4 border-t-2 border-t-orange-500">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Carga Media General</div>
+        <div id="kpiAvg" class="text-2xl md:text-3xl font-black text-white mt-1">0,0 L</div>
+        <div id="kpiAvgSplit" class="text-xs font-medium text-slate-400 mt-1">Naftas: 0,0 L • Diesel: 0,0 L</div>
+      </div>
+
+      <div class="card p-4 border-t-2 border-t-purple-500">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Surtidor Líder</div>
+        <div id="kpiTopPump" class="text-2xl md:text-3xl font-black text-white mt-1">-</div>
+        <div id="kpiTopPumpSub" class="text-xs font-semibold text-pink-400 mt-1">0,0 L (0 cargas)</div>
+      </div>
+    </div>
+
+    <!-- Mix de Naftas y Mix de Diesel -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div class="card p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="text-sm font-bold text-slate-200">⛽ Mix de Naftas (Infinia vs. Súper)</div>
+          <span id="naftaTotalBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold champagne-badge">0,0 L totales</span>
+        </div>
+        <div class="flex items-baseline justify-between">
+          <div id="infiniaPct" class="text-3xl font-black champagne-text">0,0%</div>
+          <div class="text-xs font-semibold champagne-text">Participación INFINIA</div>
+        </div>
+        <div class="w-full h-3 rounded-full bg-slate-800 overflow-hidden flex">
+          <div id="barInfinia" class="champagne-bg h-full transition-all duration-500" style="width: 0%"></div>
+          <div id="barSuper" class="bg-sky-500 h-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <div class="flex justify-between text-xs font-semibold">
+          <span class="champagne-text">● Infinia: <span id="infiniaLitersLabel">0,0 L</span></span>
+          <span class="text-sky-400">◆ Súper: <span id="superLitersLabel">0,0 L</span></span>
+        </div>
+      </div>
+
+      <div class="card p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="text-sm font-bold text-slate-200">🚛 Mix de Diesel (Infinia Diesel vs. D500)</div>
+          <span id="dieselTotalBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-950 text-emerald-300 border border-emerald-700/50">0,0 L totales</span>
+        </div>
+        <div class="flex items-baseline justify-between">
+          <div id="idieselPct" class="text-3xl font-black text-emerald-400">0,0%</div>
+          <div class="text-xs font-semibold text-emerald-400">Participación INFINIA DIESEL</div>
+        </div>
+        <div class="w-full h-3 rounded-full bg-slate-800 overflow-hidden flex">
+          <div id="barIdiesel" class="bg-emerald-500 h-full transition-all duration-500" style="width: 0%"></div>
+          <div id="barD500" class="bg-amber-500 h-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <div class="flex justify-between text-xs font-semibold">
+          <span class="text-emerald-400">● Infinia Diesel: <span id="idieselLitersLabel">0,0 L</span></span>
+          <span class="text-amber-400">● Diesel 500: <span id="d500LitersLabel">0,0 L</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Volumen por Producto y Ventas por Surtidor -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div class="card p-4 space-y-3.5">
+        <h2 class="text-sm font-bold text-slate-200">📊 Volumen por Producto</h2>
+        <div id="productBars" class="space-y-3"></div>
+      </div>
+
+      <div class="card p-4 space-y-3.5">
+        <h2 class="text-sm font-bold text-slate-200">⛽ Ventas por Surtidor</h2>
+        <div id="pumpGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+      </div>
+    </div>
+
+    <!-- Últimos Despachos Registrados -->
+    <div class="card p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-bold text-slate-200">🕒 Últimos Despachos Registrados</h2>
+        <button type="button" onclick="clearSimulated()" class="admin-only hidden px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700">
+          Limpiar pruebas
+        </button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-800 text-[11px] uppercase text-slate-400">
+              <th class="py-2 px-3">Fecha / Hora</th>
+              <th class="py-2 px-3">Turno</th>
+              <th class="py-2 px-3">Surtidor</th>
+              <th class="py-2 px-3">Producto</th>
+              <th class="py-2 px-3">Condición</th>
+              <th class="py-2 px-3 text-right">Litros</th>
+              <th class="py-2 px-3 text-right">Importe</th>
+            </tr>
+          </thead>
+          <tbody id="feedBody" class="divide-y divide-slate-800/70 text-xs"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Edición Rápida de Colaboradores -->
+  <div id="staffModal" class="fixed inset-0 bg-black/85 hidden items-center justify-center p-4 z-50">
+    <div class="card p-5 w-full max-w-md space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+        <div>
+          <h3 class="text-base font-extrabold text-white">👥 Ajustar Colaboradores del Día</h3>
+          <p id="staffModalDateLabel" class="text-[11px] text-indigo-300 font-semibold"></p>
+        </div>
+        <button type="button" onclick="closeStaffModal()" class="text-slate-400 hover:text-white text-sm font-bold px-2">✕</button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block text-slate-300 font-bold mb-1">🌙 Noche (22:00 a 06:00)</label>
+          <input id="editStaffN" type="text" placeholder="Nombres separados por coma" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+        </div>
+        <div>
+          <label class="block text-slate-300 font-bold mb-1">☀️ Mañana (06:00 a 14:00)</label>
+          <input id="editStaffM" type="text" placeholder="Nombres separados por coma" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+        </div>
+        <div>
+          <label class="block text-slate-300 font-bold mb-1">🌤️ Tarde (14:00 a 22:00)</label>
+          <input id="editStaffT" type="text" placeholder="Nombres separados por coma" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-800">
+        <button type="button" onclick="closeStaffModal()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 text-xs text-slate-300 font-semibold">Cancelar</button>
+        <button type="button" onclick="saveStaffForSelectedDate()" class="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white">Guardar Cambio</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Configuración de Ranking Top 3 -->
+  <div id="rankingModal" class="fixed inset-0 bg-black/85 hidden items-center justify-center p-4 z-50">
+    <div class="auro-card p-5 w-full max-w-md space-y-4">
+      <div class="flex items-center justify-between border-b border-amber-500/30 pb-2.5">
+        <h3 class="text-base font-extrabold auro-gold">🏆 Actualizar Ranking Top 3</h3>
+        <button type="button" onclick="closeRankingModal()" class="text-slate-400 hover:text-white text-sm font-bold px-2">✕</button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block text-amber-200/80 font-semibold mb-1">Subtítulo / Período (Ej: Acumulado Diciembre)</label>
+          <input id="rkSubtitle" type="text" placeholder="Ej: Acumulado Diciembre • Al 10/12" class="w-full bg-black/80 border border-amber-500/40 rounded-lg px-3 py-2 text-white" />
+        </div>
+
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <span class="col-span-2 text-center font-black auro-gold text-sm">1º</span>
+          <input id="rkName1" type="text" placeholder="Colaborador" class="col-span-6 bg-black/80 border border-amber-500/40 rounded-lg px-2.5 py-2 text-white" />
+          <input id="rkLiters1" type="text" placeholder="Litros (ej: 4.850 L)" class="col-span-4 bg-black/80 border border-amber-500/40 rounded-lg px-2.5 py-2 text-right text-white font-bold" />
+        </div>
+
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <span class="col-span-2 text-center font-black text-slate-300 text-sm">2º</span>
+          <input id="rkName2" type="text" placeholder="Colaborador" class="col-span-6 bg-black/80 border border-slate-700 rounded-lg px-2.5 py-2 text-white" />
+          <input id="rkLiters2" type="text" placeholder="Litros (ej: 4.320 L)" class="col-span-4 bg-black/80 border border-slate-700 rounded-lg px-2.5 py-2 text-right text-white font-bold" />
+        </div>
+
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <span class="col-span-2 text-center font-black text-amber-500 text-sm">3º</span>
+          <input id="rkName3" type="text" placeholder="Colaborador" class="col-span-6 bg-black/80 border border-slate-700 rounded-lg px-2.5 py-2 text-white" />
+          <input id="rkLiters3" type="text" placeholder="Litros (ej: 3.910 L)" class="col-span-4 bg-black/80 border border-slate-700 rounded-lg px-2.5 py-2 text-right text-white font-bold" />
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2 border-t border-amber-500/30">
+        <button type="button" onclick="closeRankingModal()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 text-xs text-slate-300 font-semibold">Cancelar</button>
+        <button type="button" onclick="saveRanking()" class="px-4 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-xs font-black text-black">Guardar Ranking</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Configuración de Promociones -->
+  <div id="promoModal" class="fixed inset-0 bg-black/85 hidden items-center justify-center p-3 md:p-4 z-50 overflow-y-auto">
+    <div class="card p-4 md:p-5 w-full max-w-4xl space-y-3.5 my-auto">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div>
+          <h3 class="text-base font-extrabold text-white">⚙️ Configurar Promociones Semanales (Hasta 24 promos)</h3>
+          <p class="text-[11px] text-slate-400">Cargá todas las promos de la semana. Se muestran automáticamente según el día y turno.</p>
+        </div>
+        <button type="button" onclick="closePromoModal()" class="text-slate-400 hover:text-white text-sm font-bold px-2">✕</button>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-950/80 p-2.5 rounded-xl border border-slate-800">
+        <div class="flex flex-wrap items-center gap-1.5" id="modalDayFilterBar">
+          <span class="text-[11px] text-slate-400 font-semibold mr-1">Ver:</span>
+          <button type="button" onclick="filterModalPromos('ALL')" data-mday="ALL" class="mday-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-600 text-white">Todas</button>
+          <button type="button" onclick="filterModalPromos('1')" data-mday="1" class="mday-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300">Lun</button>
+          <button type="button" onclick="filterModalPromos('2')" data-mday="2" class="mday-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300">Mar</button>
+          <button type="button" onclick="filterModalPromos('3')" data-mday="3" class="mday-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300">Mié</button>
+          <button type="button" onclick="filterModalPromos('4')" data-mday="4" class="mday-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300">Jue</button>
+          <button type="button" onclick="filterModalPromos('5')" data-mday="5" class="mday-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300">Vie</button>
+          <button type="button" onclick="filterModalPromos('6')" data-mday="6" class="mday-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300">Sáb</button>
+          <button type="button" onclick="filterModalPromos('0')" data-mday="0" class="mday-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300">Dom</button>
+        </div>
+        <button type="button" onclick="addPromoRow()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white shadow">
+          + Agregar Promo (<span id="promoSlotCounter">0</span>/24)
+        </button>
+      </div>
+
+      <div id="promoFormRows" class="space-y-3 max-h-[60vh] overflow-y-auto pr-1"></div>
+
+      <div class="flex justify-between items-center pt-2 border-t border-slate-800">
+        <button type="button" onclick="clearAllPromos()" class="px-3 py-1.5 rounded-lg bg-red-950/60 hover:bg-red-900/60 border border-red-800/50 text-xs text-red-300 font-semibold">
+          Vaciar todas
+        </button>
+        <div class="flex gap-2">
+          <button type="button" onclick="closePromoModal()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 text-xs text-slate-300 font-semibold">Cancelar</button>
+          <button type="button" onclick="savePromos()" class="px-4 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-xs font-bold text-white">Guardar Promociones</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Gestión de Claves -->
+  <div id="pinsModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-50">
+    <div class="card p-5 w-full max-w-md space-y-4">
+      <h3 class="text-base font-bold text-white">🔒 Configurar Claves de Acceso</h3>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block text-amber-300 font-bold mb-1">Clave Administrador (Control total y edición)</label>
+          <input id="cfgAdminPin" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white font-mono" />
+        </div>
+        <div>
+          <label class="block text-sky-300 font-bold mb-1">Clave Usuario (Solo lectura / visualización)</label>
+          <input id="cfgViewerPin" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white font-mono" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closePinsModal()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs text-slate-300">Cancelar</button>
+        <button type="button" onclick="savePins()" class="px-4 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-xs font-bold text-white">Guardar Claves</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Carga Manual -->
+  <div id="manualModal" class="fixed inset-0 bg-black/75 hidden items-center justify-center p-4 z-50">
+    <div class="card p-5 w-full max-w-md space-y-4">
+      <h3 class="text-base font-bold text-white">Registrar Despacho Manual</h3>
+      <div class="grid grid-cols-2 gap-3 text-xs">
+        <div>
+          <label class="block text-slate-400 mb-1">Surtidor (1-6)</label>
+          <input id="mPump" type="number" min="1" max="6" value="1" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1">Producto</label>
+          <select id="mProd" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white">
+            <option value="SUPER">Nafta Súper</option>
+            <option value="INFINIA">Infinia Nafta</option>
+            <option value="D500">Diesel 500</option>
+            <option value="IDIESEL">Infinia Diesel</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1">Litros</label>
+          <input id="mLiters" type="number" step="0.01" value="25.00" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1">Condición</label>
+          <select id="mPay" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white">
+            <option value="CONTROLADOR">Contado / Tarjeta</option>
+            <option value="YPF_EN_RUTA">YPF en Ruta</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeManualModal()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs text-slate-300">Cancelar</button>
+        <button type="button" onclick="saveManualDispatch()" class="px-4 py-1.5 rounded-lg bg-blue-600 text-xs font-bold text-white">Guardar</button>
+      </div>
+    </div>
+  </div>
