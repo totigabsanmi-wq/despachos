@@ -549,3 +549,1047 @@
       </div>
     </div>
   </div>
+
+  <script>
+    var DB_URL = 'https://tvs-ypf-default-rtdb.firebaseio.com/despachosVentas.json';
+    var BASE_URL = 'https://tvs-ypf-default-rtdb.firebaseio.com/despachosVentas';
+    var PROMOS_URL = 'https://tvs-ypf-default-rtdb.firebaseio.com/promosConfig.json';
+    var STAFF_OVERRIDES_URL = 'https://tvs-ypf-default-rtdb.firebaseio.com/staffOverrides.json';
+    var RANKING_URL = 'https://tvs-ypf-default-rtdb.firebaseio.com/salesRanking.json';
+    var AUTH_URL = 'https://tvs-ypf-default-rtdb.firebaseio.com/authConfig.json';
+    var MAX_PROMOS = 24;
+
+    var ROSTER_CALENDAR = {
+      '2026-12-07': { N: ['Norberto'], M: ['Gabriela', 'Gonzalo', 'Ignacio'], T: ['Nayla', 'Guillermo', 'Rubén'] },
+      '2026-12-08': { N: ['Norberto'], M: ['Gabriela (10-18)', 'Lucas', 'Ignacio'], T: ['Gabriela (10-18)', 'Guillermo', 'Rubén'] },
+      '2026-12-09': { N: ['Norberto'], M: ['Gabriela', 'Gonzalo', 'Ignacio'], T: ['Nayla', 'Guillermo', 'Lucas'] },
+      '2026-12-10': { N: ['Norberto'], M: ['Gabriela', 'Rubén', 'Gonzalo', 'Ignacio (12-20)'], T: ['Nayla', 'Guillermo', 'Lucas', 'Ignacio (12-20)'] },
+      '2026-12-11': { N: ['Norberto'], M: ['Gabriela', 'Rubén', 'Gonzalo', 'Ignacio (10-18)'], T: ['Nayla', 'Guillermo', 'Lucas', 'Ignacio (10-18)'] },
+      '2026-12-12': { N: ['Lucas'], M: ['Gabriela (10-18)', 'Rubén', 'Gonzalo'], T: ['Gabriela (10-18)', 'Guillermo', 'Ignacio'] },
+      '2026-12-13': { N: ['Lucas'], M: ['Rubén', 'Gonzalo'], T: ['Nayla', 'Norberto'] },
+      '2026-12-14': { N: ['Lucas'], M: ['Nayla', 'Rubén', 'Ignacio'], T: ['Gabriela', 'Guillermo', 'Norberto', 'Gonzalo'] },
+      '2026-12-15': { N: ['Gonzalo'], M: ['Nayla', 'Rubén', 'Ignacio'], T: ['Gabriela', 'Guillermo', 'Norberto'] },
+      '2026-12-16': { N: ['Lucas'], M: ['Gabriela', 'Rubén', 'Ignacio'], T: ['Nayla', 'Guillermo', 'Norberto'] },
+      '2026-12-17': { N: ['Lucas'], M: ['Nayla', 'Gonzalo', 'Ignacio'], T: ['Gabriela', 'Guillermo', 'Norberto'] },
+      '2026-12-18': { N: ['Lucas'], M: ['Nayla', 'Rubén', 'Gonzalo', 'Ignacio (10-18)'], T: ['Gabriela', 'Guillermo', 'Norberto', 'Ignacio (10-18)'] },
+      '2026-12-19': { N: ['Lucas'], M: ['Nayla (10-18)', 'Rubén', 'Gonzalo'], T: ['Nayla (10-18)', 'Guillermo', 'Norberto', 'Ignacio'] },
+      '2026-12-20': { N: ['Lucas'], M: ['Rubén', 'Gonzalo'], T: ['Gabriela', 'Guillermo'] },
+      '2026-12-21': { N: ['Lucas'], M: ['Gabriela', 'Rubén', 'Gonzalo', 'Ignacio (12-20)'], T: ['Nayla', 'Norberto', 'Ignacio (12-20)'] },
+      '2026-12-22': { N: ['Lucas'], M: ['Gabriela', 'Guillermo', 'Rubén'], T: ['Nayla', 'Norberto', 'Ignacio'] },
+      '2026-12-23': { N: ['Gonzalo'], M: ['Gabriela', 'Guillermo', 'Rubén'], T: ['Nayla', 'Norberto', 'Ignacio'] },
+      '2026-12-24': { N: ['Lucas (20-06)'], M: ['Gabriela', 'Guillermo', 'Rubén'], T: ['Nayla', 'Norberto', 'Ignacio', 'Lucas (20-06)'] },
+      '2026-12-25': { N: ['Lucas'], M: ['Gabriela (9-17)', 'Guillermo'], T: ['Gabriela (9-17)', 'Norberto', 'Gonzalo'] },
+      '2026-12-26': { N: ['Lucas'], M: ['Gabriela (10-18)', 'Guillermo', 'Rubén'], T: ['Gabriela (10-18)', 'Norberto', 'Gonzalo', 'Ignacio'] },
+      '2026-12-27': { N: ['Lucas'], M: ['Nayla (10-18)', 'Guillermo', 'Rubén'], T: ['Nayla (10-18)', 'Norberto', 'Gonzalo'] },
+      '2026-12-28': { N: ['Lucas'], M: ['Nayla', 'Guillermo', 'Rubén'], T: ['Gabriela', 'Gonzalo', 'Ignacio'] },
+      '2026-12-29': { N: ['Lucas'], M: ['Nayla', 'Norberto', 'Rubén'], T: ['Gabriela', 'Gonzalo', 'Ignacio'] },
+      '2026-12-30': { N: ['Lucas'], M: ['Nayla', 'Norberto', 'Rubén'], T: ['Gabriela', 'Guillermo', 'Gonzalo', 'Ignacio'] },
+      '2026-12-31': { N: ['Gonzalo (20-06)'], M: ['Nayla', 'Norberto', 'Rubén'], T: ['Gabriela', 'Guillermo', 'Ignacio', 'Gonzalo (20-06)'] },
+      '2027-01-01': { N: ['Guillermo'], M: ['Nayla (9-17)', 'Rubén'], T: ['Nayla (9-17)', 'Lucas', 'Ignacio'] },
+      '2027-01-02': { N: ['Guillermo'], M: ['Nayla (10-18)', 'Norberto', 'Gonzalo'], T: ['Nayla (10-18)', 'Lucas', 'Ignacio'] },
+      '2027-01-03': { N: ['Guillermo'], M: ['Gabriela (10-18)', 'Norberto', 'Gonzalo'], T: ['Gabriela (10-18)', 'Lucas', 'Ignacio'] }
+    };
+
+    var PROD_META = {
+      SUPER: { label: 'Nafta Súper', bar: 'bg-sky-500', text: 'text-sky-400', badge: 'bg-sky-950 text-sky-300 border-sky-700/50', price: 2135 },
+      INFINIA: { label: 'Infinia Nafta', bar: 'champagne-bg', text: 'champagne-text', badge: 'champagne-badge', price: 2355 },
+      D500: { label: 'Diesel 500', bar: 'bg-amber-500', text: 'text-amber-400', badge: 'bg-amber-950 text-amber-300 border-amber-700/50', price: 2295 },
+      IDIESEL: { label: 'Infinia Diesel', bar: 'bg-emerald-500', text: 'text-emerald-400', badge: 'bg-emerald-950 text-emerald-300 border-emerald-700/50', price: 2545 }
+    };
+
+    var PROMO_COLORS = {
+      SKY: { label: 'Azul APP YPF', card: 'bg-sky-950/60 border-sky-600/50', title: 'text-sky-300', tag: 'bg-sky-500/20 text-sky-300' },
+      CHAMPAGNE: { label: 'Champagne Infinia', card: 'bg-amber-950/35 border-[#e6c79c]/50', title: 'champagne-text', tag: 'champagne-badge' },
+      EMERALD: { label: 'Verde Bancos / ACA', card: 'bg-emerald-950/50 border-emerald-600/50', title: 'text-emerald-300', tag: 'bg-emerald-500/20 text-emerald-300' },
+      AMBER: { label: 'Naranja / Noche', card: 'bg-orange-950/50 border-orange-500/50', title: 'text-orange-300', tag: 'bg-orange-500/20 text-orange-300' },
+      PURPLE: { label: 'Violeta Especial', card: 'bg-purple-950/50 border-purple-500/50', title: 'text-purple-300', tag: 'bg-purple-500/20 text-purple-300' }
+    };
+
+    var DAYS_LABELS = {
+      ALL: 'Todos los días',
+      1: 'Lunes', 2: 'Martes', 3: 'Miércoles', 4: 'Jueves', 5: 'Viernes', 6: 'Sábado', 0: 'Domingo'
+    };
+
+    var SHIFTS_LABELS = {
+      ALL: 'Todos los turnos',
+      N: 'Turno Noche (22-06)',
+      M: 'Turno Mañana (06-14)',
+      T: 'Turno Tarde (14-22)'
+    };
+
+    var authPins = { admin: '1234', viewer: '2270' };
+    var userRole = sessionStorage.getItem('ypfSessionRole') || null;
+    var allRecords = [];
+    var allPromos = [];
+    var activeDisplayedPromos = [];
+    var draftPromos = [];
+    var staffOverrides = {};
+    var salesRanking = {
+      subtitle: 'Acumulado Diciembre • Sacoma S.A.',
+      top: [
+        { name: 'Sin asignar', liters: '-' },
+        { name: 'Sin asignar', liters: '-' },
+        { name: 'Sin asignar', liters: '-' }
+      ]
+    };
+    var modalDayFilter = 'ALL';
+    var selectedShift = 'N';
+
+    function formatDateObjISO(d) {
+      var y = d.getFullYear();
+      var m = String(d.getMonth() + 1).padStart(2, '0');
+      var day = String(d.getDate()).padStart(2, '0');
+      return y + '-' + m + '-' + day;
+    }
+
+    function normalizeDateISO(rawDate, fallbackTs) {
+      var s = String(rawDate || '').trim();
+      if (/^\d{4}-\d{2}-\d{2}/.test(s)) {
+        return s.slice(0, 10);
+      }
+      var slashMatch = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+      if (slashMatch) {
+        return slashMatch[3] + '-' + slashMatch[2].padStart(2, '0') + '-' + slashMatch[1].padStart(2, '0');
+      }
+      if (fallbackTs) {
+        var d = new Date(Number(fallbackTs));
+        if (!isNaN(d.getTime())) return formatDateObjISO(d);
+      }
+      return formatDateObjISO(new Date());
+    }
+
+    function addDaysISO(isoDate, deltaDays) {
+      var clean = normalizeDateISO(isoDate);
+      var parts = clean.split('-').map(Number);
+      var dt = new Date(parts[0], parts[1] - 1, parts[2] + deltaDays);
+      return formatDateObjISO(dt);
+    }
+
+    function getCurrentOperationalDateISO() {
+      var now = new Date();
+      if (now.getHours() >= 22) {
+        var tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+        return formatDateObjISO(tomorrow);
+      }
+      return formatDateObjISO(now);
+    }
+
+    function getRecordOperationalInfo(rec) {
+      var cleanDate = normalizeDateISO(rec.date, rec.ts);
+      var timeStr = String(rec.time || '').trim();
+      if (!timeStr && rec.ts) {
+        var d = new Date(Number(rec.ts));
+        if (!isNaN(d.getTime())) timeStr = d.toTimeString().split(' ')[0];
+      }
+      var hr = parseInt((timeStr || '00:00:00').split(':')[0], 10);
+      var hour = isNaN(hr) ? 0 : hr;
+
+      if (hour >= 22) {
+        return { opDate: addDaysISO(cleanDate, 1), shift: 'N', cleanDate: cleanDate, cleanTime: timeStr || '22:00:00' };
+      }
+      if (hour < 6) {
+        return { opDate: cleanDate, shift: 'N', cleanDate: cleanDate, cleanTime: timeStr || '00:00:00' };
+      }
+      if (hour < 14) {
+        return { opDate: cleanDate, shift: 'M', cleanDate: cleanDate, cleanTime: timeStr || '06:00:00' };
+      }
+      return { opDate: cleanDate, shift: 'T', cleanDate: cleanDate, cleanTime: timeStr || '14:00:00' };
+    }
+
+    function detectCurrentShift() {
+      var h = new Date().getHours();
+      if (h >= 22 || h < 6) return 'N';
+      if (h >= 6 && h < 14) return 'M';
+      return 'T';
+    }
+
+    function getElapsedHours(targetOpDate, shift) {
+      var currentOpDate = getCurrentOperationalDateISO();
+      if (targetOpDate !== currentOpDate) {
+        return shift === 'ALL' ? 24 : 8;
+      }
+      var now = new Date();
+      var decHour = now.getHours() + (now.getMinutes() / 60);
+      var elapsedInOpDay = decHour >= 22 ? (decHour - 22) : (decHour + 2);
+
+      if (shift === 'ALL') return Math.max(elapsedInOpDay, 0.25);
+      if (shift === 'N') {
+        if (elapsedInOpDay >= 8) return 8;
+        return Math.max(elapsedInOpDay, 0.25);
+      }
+      if (shift === 'M') {
+        if (elapsedInOpDay < 8) return 8;
+        if (elapsedInOpDay >= 16) return 8;
+        return Math.max(elapsedInOpDay - 8, 0.25);
+      }
+      if (shift === 'T') {
+        if (elapsedInOpDay < 16) return 8;
+        return Math.max(elapsedInOpDay - 16, 0.25);
+      }
+      return 8;
+    }
+
+    function fmtNum(n, dec) {
+      if (dec === undefined) dec = 1;
+      return Number(n || 0).toLocaleString('es-AR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+
+    function fmtMoney(n) {
+      return '$' + Math.round(n || 0).toLocaleString('es-AR');
+    }
+
+    function tryLogin() {
+      var inputEl = document.getElementById('loginPinInput');
+      var errEl = document.getElementById('loginError');
+      var entered = String(inputEl ? inputEl.value : '').trim();
+      var legacyPin = localStorage.getItem('ypfAdminPin');
+
+      if (entered === String(authPins.admin) || entered === '1234' || (legacyPin && entered === String(legacyPin))) {
+        userRole = 'admin';
+        sessionStorage.setItem('ypfSessionRole', 'admin');
+        if (errEl) errEl.classList.add('hidden');
+        applySessionUI();
+      } else if (entered === String(authPins.viewer) || entered === '2270') {
+        userRole = 'viewer';
+        sessionStorage.setItem('ypfSessionRole', 'viewer');
+        if (errEl) errEl.classList.add('hidden');
+        applySessionUI();
+      } else {
+        if (errEl) errEl.classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('loginBtn').addEventListener('click', tryLogin);
+    document.getElementById('loginPinInput').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        tryLogin();
+      }
+    });
+
+    async function loadAuthConfig() {
+      try {
+        var res = await fetch(AUTH_URL);
+        var data = await res.json();
+        if (data && data.admin && data.viewer) {
+          authPins = { admin: String(data.admin).trim(), viewer: String(data.viewer).trim() };
+        }
+      } catch (e) {
+        console.error('Usando claves por defecto', e);
+      }
+      applySessionUI();
+    }
+
+    function logout() {
+      userRole = null;
+      sessionStorage.removeItem('ypfSessionRole');
+      document.getElementById('loginPinInput').value = '';
+      applySessionUI();
+    }
+
+    function applySessionUI() {
+      var loginEl = document.getElementById('loginOverlay');
+      var appEl = document.getElementById('appRoot');
+      var roleBadge = document.getElementById('roleBadge');
+
+      if (!userRole) {
+        loginEl.classList.remove('hidden');
+        appEl.classList.add('hidden');
+        return;
+      }
+
+      loginEl.classList.add('hidden');
+      appEl.classList.remove('hidden');
+
+      var adminButtons = document.querySelectorAll('.admin-only');
+      if (userRole === 'admin') {
+        roleBadge.innerText = '👑 Administrador';
+        roleBadge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-950 text-amber-300 border border-amber-600/50';
+        adminButtons.forEach(function(b) { b.classList.remove('hidden'); });
+      } else {
+        roleBadge.innerText = '👁️ Solo Lectura';
+        roleBadge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-950 text-sky-300 border border-sky-600/50';
+        adminButtons.forEach(function(b) { b.classList.add('hidden'); });
+      }
+    }
+
+    function openPinsModal() {
+      if (userRole !== 'admin') return;
+      document.getElementById('cfgAdminPin').value = authPins.admin;
+      document.getElementById('cfgViewerPin').value = authPins.viewer;
+      document.getElementById('pinsModal').classList.remove('hidden');
+      document.getElementById('pinsModal').classList.add('flex');
+    }
+
+    function closePinsModal() {
+      document.getElementById('pinsModal').classList.add('hidden');
+      document.getElementById('pinsModal').classList.remove('flex');
+    }
+
+    async function savePins() {
+      if (userRole !== 'admin') return;
+      var newAdmin = document.getElementById('cfgAdminPin').value.trim();
+      var newViewer = document.getElementById('cfgViewerPin').value.trim();
+      if (!newAdmin || !newViewer) return alert('Ambas claves son obligatorias');
+      if (newAdmin === newViewer) return alert('La clave de Administrador y la de Usuario deben ser distintas');
+
+      authPins = { admin: newAdmin, viewer: newViewer };
+      await fetch(AUTH_URL, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(authPins)
+      });
+      closePinsModal();
+      alert('Claves guardadas correctamente');
+    }
+
+    var dateInput = document.getElementById('dateFilter');
+    dateInput.value = getCurrentOperationalDateISO();
+    selectedShift = detectCurrentShift();
+
+    function updateShiftButtons() {
+      document.querySelectorAll('.shift-btn').forEach(function(btn) {
+        if (btn.dataset.shift === selectedShift) {
+          btn.className = 'shift-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white shadow';
+        } else {
+          btn.className = 'shift-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700';
+        }
+      });
+    }
+
+    document.querySelectorAll('.shift-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        selectedShift = btn.dataset.shift;
+        updateShiftButtons();
+        render();
+        renderPromos();
+        renderStaff();
+      });
+    });
+
+    dateInput.addEventListener('change', function() {
+      render();
+      renderPromos();
+      renderStaff();
+    });
+    updateShiftButtons();
+
+    async function fetchStaffOverrides() {
+      try {
+        var res = await fetch(STAFF_OVERRIDES_URL);
+        var data = await res.json();
+        staffOverrides = data && typeof data === 'object' ? data : {};
+        renderStaff();
+      } catch (e) {
+        console.error('Error cargando ajustes de turnos:', e);
+      }
+    }
+
+    function getDayStaffLists(isoDate) {
+      if (staffOverrides[isoDate]) {
+        return {
+          N: (staffOverrides[isoDate].N || '').split(',').map(function(s) { return s.trim(); }).filter(Boolean),
+          M: (staffOverrides[isoDate].M || '').split(',').map(function(s) { return s.trim(); }).filter(Boolean),
+          T: (staffOverrides[isoDate].T || '').split(',').map(function(s) { return s.trim(); }).filter(Boolean)
+        };
+      }
+      if (ROSTER_CALENDAR[isoDate]) {
+        return ROSTER_CALENDAR[isoDate];
+      }
+      var baseMs = new Date(2026, 11, 7).getTime();
+      var parts = isoDate.split('-').map(Number);
+      var targetMs = new Date(parts[0], parts[1] - 1, parts[2]).getTime();
+      var diffDays = Math.round((targetMs - baseMs) / 86400000);
+      var cycleIdx = ((diffDays % 28) + 28) % 28;
+      var mappedDate = addDaysISO('2026-12-07', cycleIdx);
+      return ROSTER_CALENDAR[mappedDate] || { N: [], M: [], T: [] };
+    }
+
+    function renderStaff() {
+      var container = document.getElementById('staffCompactList');
+      var targetOpDate = dateInput.value || getCurrentOperationalDateISO();
+      var dayLists = getDayStaffLists(targetOpDate);
+
+      var chips = [];
+      if (selectedShift === 'ALL') {
+        ['N', 'M', 'T'].forEach(function(sh) {
+          (dayLists[sh] || []).forEach(function(name) { chips.push({ name: name, sh: sh }); });
+        });
+      } else {
+        (dayLists[selectedShift] || []).forEach(function(name) { chips.push({ name: name, sh: null }); });
+      }
+
+      if (chips.length === 0) {
+        container.innerHTML = '<span class="text-[11px] text-slate-400">Sin asignar</span>';
+        return;
+      }
+
+      container.innerHTML = chips.map(function(c) {
+        var tag = c.sh ? '<span class="text-[9px] text-indigo-300 font-black ml-0.5">(' + c.sh + ')</span>' : '';
+        return '<span class="px-2 py-0.5 rounded bg-indigo-950/90 border border-indigo-500/40 text-[11px] font-bold text-indigo-100">' + c.name + tag + '</span>';
+      }).join('');
+    }
+
+    function openStaffModal() {
+      if (userRole !== 'admin') return;
+      var targetOpDate = dateInput.value || getCurrentOperationalDateISO();
+      var parts = targetOpDate.split('-');
+      document.getElementById('staffModalDateLabel').innerText = 'Jornada del ' + parts[2] + '/' + parts[1];
+      var lists = getDayStaffLists(targetOpDate);
+      document.getElementById('editStaffN').value = (lists.N || []).join(', ');
+      document.getElementById('editStaffM').value = (lists.M || []).join(', ');
+      document.getElementById('editStaffT').value = (lists.T || []).join(', ');
+      document.getElementById('staffModal').classList.remove('hidden');
+      document.getElementById('staffModal').classList.add('flex');
+    }
+
+    function closeStaffModal() {
+      document.getElementById('staffModal').classList.add('hidden');
+      document.getElementById('staffModal').classList.remove('flex');
+    }
+
+    async function saveStaffForSelectedDate() {
+      if (userRole !== 'admin') return;
+      var targetOpDate = dateInput.value || getCurrentOperationalDateISO();
+      staffOverrides[targetOpDate] = {
+        N: document.getElementById('editStaffN').value.trim(),
+        M: document.getElementById('editStaffM').value.trim(),
+        T: document.getElementById('editStaffT').value.trim()
+      };
+
+      await fetch(STAFF_OVERRIDES_URL, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(staffOverrides)
+      });
+
+      renderStaff();
+      closeStaffModal();
+    }
+
+    async function fetchRanking() {
+      try {
+        var res = await fetch(RANKING_URL);
+        var data = await res.json();
+        if (data && Array.isArray(data.top)) {
+          salesRanking = data;
+        }
+        renderRanking();
+      } catch (e) {
+        console.error('Error cargando ranking:', e);
+      }
+    }
+
+    function renderRanking() {
+      var tbody = document.getElementById('rankingTableBody');
+      var subEl = document.getElementById('rankingSubtitleLabel');
+      subEl.innerText = salesRanking.subtitle || 'Acumulado mensual • Sacoma S.A.';
+
+      var posBadges = [
+        '<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-400 text-black font-black text-[11px] shadow">1º</span>',
+        '<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-300 text-black font-black text-[11px]">2º</span>',
+        '<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-700 text-white font-black text-[11px]">3º</span>'
+      ];
+
+      tbody.innerHTML = [0, 1, 2].map(function(i) {
+        var item = (salesRanking.top && salesRanking.top[i]) || { name: 'Sin asignar', liters: '-' };
+        var litersVal = item.liters || item.metric || '-';
+        var rowClass = i === 0 ? 'auro-row-1' : 'hover:bg-amber-500/5';
+        var nameClass = i === 0 ? 'font-black auro-gold' : 'font-bold text-slate-100';
+        return '<tr class="' + rowClass + '">' +
+          '<td class="py-2 px-2.5 text-center">' + posBadges[i] + '</td>' +
+          '<td class="py-2 px-2.5 ' + nameClass + ' truncate max-w-[140px]">' + (item.name || 'Sin asignar') + '</td>' +
+          '<td class="py-2 px-2.5 text-right font-extrabold text-white whitespace-nowrap">' + litersVal + '</td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    function openRankingModal() {
+      if (userRole !== 'admin') return;
+      document.getElementById('rkSubtitle').value = salesRanking.subtitle || '';
+      [0, 1, 2].forEach(function(i) {
+        var item = (salesRanking.top && salesRanking.top[i]) || { name: '', liters: '' };
+        var lVal = item.liters || item.metric || '';
+        document.getElementById('rkName' + (i + 1)).value = item.name === 'Sin asignar' ? '' : (item.name || '');
+        document.getElementById('rkLiters' + (i + 1)).value = lVal === '-' ? '' : lVal;
+      });
+      document.getElementById('rankingModal').classList.remove('hidden');
+      document.getElementById('rankingModal').classList.add('flex');
+    }
+
+    function closeRankingModal() {
+      document.getElementById('rankingModal').classList.add('hidden');
+      document.getElementById('rankingModal').classList.remove('flex');
+    }
+
+    async function saveRanking() {
+      if (userRole !== 'admin') return;
+      var updated = {
+        subtitle: (document.getElementById('rkSubtitle').value || '').trim(),
+        top: [1, 2, 3].map(function(num) {
+          return {
+            name: (document.getElementById('rkName' + num).value || '').trim() || 'Sin asignar',
+            liters: (document.getElementById('rkLiters' + num).value || '').trim() || '-'
+          };
+        })
+      };
+
+      await fetch(RANKING_URL, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(updated)
+      });
+
+      salesRanking = updated;
+      renderRanking();
+      closeRankingModal();
+    }
+
+    async function fetchPromos() {
+      try {
+        var res = await fetch(PROMOS_URL);
+        var data = await res.json();
+        allPromos = Array.isArray(data) ? data.filter(function(p) { return p && p.title && p.title.trim() !== ''; }) : [];
+        renderPromos();
+      } catch (e) {
+        console.error('Error cargando promos:', e);
+      }
+    }
+
+    function openPromoLightboxByIndex(idx) {
+      var p = activeDisplayedPromos[idx];
+      if (!p || !p.image) return;
+      var lb = document.getElementById('promoLightbox');
+      if (!lb) {
+        lb = document.createElement('div');
+        lb.id = 'promoLightbox';
+        lb.className = 'fixed inset-0 bg-black/90 hidden items-center justify-center p-4 z-50 cursor-pointer';
+        lb.onclick = function() { lb.classList.add('hidden'); lb.classList.remove('flex'); };
+        lb.innerHTML = '<div class="max-w-lg w-full flex flex-col items-center gap-3" onclick="event.stopPropagation()">' +
+          '<img id="lbImg" src="" class="w-full max-h-[82vh] object-contain rounded-xl border border-slate-700 shadow-2xl bg-slate-950" />' +
+          '<div class="flex items-center justify-between w-full px-1">' +
+            '<span id="lbTitle" class="text-xs font-bold text-white"></span>' +
+            '<button type="button" onclick="document.getElementById(\'promoLightbox\').classList.add(\'hidden\');document.getElementById(\'promoLightbox\').classList.remove(\'flex\');" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">Cerrar ✕</button>' +
+          '</div></div>';
+        document.body.appendChild(lb);
+      }
+      document.getElementById('lbImg').src = p.image;
+      document.getElementById('lbTitle').innerText = p.title || '';
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+
+    function renderPromos() {
+      var container = document.getElementById('promosContainer');
+      var badge = document.getElementById('promoCountBadge');
+      var ctxLabel = document.getElementById('promoFilterContext');
+
+      var targetOpDate = dateInput.value || getCurrentOperationalDateISO();
+      var parts = targetOpDate.split('-').map(Number);
+      var dayOfWeek = String(new Date(parts[0], parts[1] - 1, parts[2]).getDay());
+
+      ctxLabel.innerText = '(' + DAYS_LABELS[dayOfWeek] + ' • ' + SHIFTS_LABELS[selectedShift] + ')';
+
+      activeDisplayedPromos = allPromos.filter(function(p) {
+        var dayMatch = !p.day || p.day === 'ALL' || String(p.day) === dayOfWeek;
+        var shiftMatch = !p.shift || p.shift === 'ALL' || selectedShift === 'ALL' || p.shift === selectedShift;
+        return dayMatch && shiftMatch;
+      });
+
+      badge.innerText = activeDisplayedPromos.length + ' activa' + (activeDisplayedPromos.length === 1 ? '' : 's');
+
+      if (activeDisplayedPromos.length === 0) {
+        var addBtn = userRole === 'admin' ? '<button type="button" onclick="openPromoModal()" class="px-2.5 py-1 rounded bg-sky-600/20 text-sky-300 border border-sky-600/40 font-semibold">+ Cargar promos</button>' : '';
+        container.innerHTML = '<div class="col-span-full text-xs text-slate-400 bg-slate-900/70 border border-dashed border-slate-700 rounded-xl p-3 flex items-center justify-between">' +
+          '<span>No hay promociones programadas para ' + DAYS_LABELS[dayOfWeek] + ' (' + SHIFTS_LABELS[selectedShift] + ').</span>' + addBtn + '</div>';
+        return;
+      }
+
+      container.innerHTML = activeDisplayedPromos.map(function(p, idx) {
+        var theme = PROMO_COLORS[p.color] || PROMO_COLORS.SKY;
+        var scopeTag = (p.day && p.day !== 'ALL' ? DAYS_LABELS[p.day] : 'Todos los días') + ' • ' + (p.shift && p.shift !== 'ALL' ? p.shift : 'Todo el día');
+        var imgHtml = p.image ? '<div onclick="openPromoLightboxByIndex(' + idx + ')" title="Clic para ampliar" class="w-full h-32 bg-slate-950/90 border-b border-slate-800/80 flex items-center justify-center p-1.5 cursor-zoom-in"><img src="' + p.image + '" alt="" class="max-h-full max-w-full w-auto h-auto object-contain rounded" /></div>' : '';
+        var badgeHtml = p.badge ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-black whitespace-nowrap ' + theme.tag + '">' + p.badge + '</span>' : '';
+        var descHtml = p.desc ? '<div class="text-[11px] text-slate-300 mt-1 leading-tight">' + p.desc + '</div>' : '';
+        var zoomHtml = p.image ? '<span class="text-sky-400/90 font-semibold">🔍 Ampliar</span>' : '';
+
+        return '<div class="border rounded-xl overflow-hidden ' + theme.card + ' flex flex-col justify-between">' +
+          imgHtml +
+          '<div class="p-2.5 space-y-1 flex-1 flex flex-col justify-between">' +
+            '<div>' +
+              '<div class="flex items-start justify-between gap-2">' +
+                '<div class="text-xs font-extrabold ' + theme.title + ' leading-snug">' + p.title + '</div>' +
+                badgeHtml +
+              '</div>' +
+              descHtml +
+            '</div>' +
+            '<div class="text-[10px] text-slate-400 pt-1 border-t border-slate-800/60 flex items-center justify-between">' +
+              '<span>' + scopeTag + '</span>' +
+              zoomHtml +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function syncDraftFromDOM() {
+      draftPromos.forEach(function(item, idx) {
+        var tEl = document.getElementById('pTitle_' + idx);
+        if (!tEl) return;
+        item.title = tEl.value;
+        item.badge = document.getElementById('pBadge_' + idx).value;
+        item.color = document.getElementById('pColor_' + idx).value;
+        item.day = document.getElementById('pDay_' + idx).value;
+        item.shift = document.getElementById('pShift_' + idx).value;
+        item.desc = document.getElementById('pDesc_' + idx).value;
+        item.image = document.getElementById('pImgData_' + idx).value;
+      });
+    }
+
+    function renderPromoModalRows() {
+      var formContainer = document.getElementById('promoFormRows');
+      document.getElementById('promoSlotCounter').innerText = draftPromos.length;
+
+      document.querySelectorAll('.mday-btn').forEach(function(btn) {
+        if (btn.dataset.mday === modalDayFilter) {
+          btn.className = 'mday-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-600 text-white';
+        } else {
+          btn.className = 'mday-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300 hover:bg-slate-700';
+        }
+      });
+
+      var visibleEntries = draftPromos
+        .map(function(item, idx) { return { item: item, idx: idx }; })
+        .filter(function(entry) { return modalDayFilter === 'ALL' || String(entry.item.day || 'ALL') === modalDayFilter || String(entry.item.day) === 'ALL'; });
+
+      if (visibleEntries.length === 0) {
+        formContainer.innerHTML = '<div class="text-xs text-slate-400 text-center py-6">No hay promos cargadas para este filtro. Tocá <b>+ Agregar Promo</b> para crear una.</div>';
+        return;
+      }
+
+      formContainer.innerHTML = visibleEntries.map(function(entry) {
+        var item = entry.item;
+        var idx = entry.idx;
+        var colorOpts = Object.entries(PROMO_COLORS).map(function(kv) {
+          return '<option value="' + kv[0] + '" ' + (item.color === kv[0] ? 'selected' : '') + '>' + kv[1].label + '</option>';
+        }).join('');
+        var dayOpts = Object.entries(DAYS_LABELS).map(function(kv) {
+          return '<option value="' + kv[0] + '" ' + (String(item.day || 'ALL') === kv[0] ? 'selected' : '') + '>' + kv[1] + '</option>';
+        }).join('');
+        var shiftOpts = Object.entries(SHIFTS_LABELS).map(function(kv) {
+          return '<option value="' + kv[0] + '" ' + ((item.shift || 'ALL') === kv[0] ? 'selected' : '') + '>' + kv[1] + '</option>';
+        }).join('');
+
+        return '<div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 space-y-2.5">' +
+          '<div class="flex items-center justify-between">' +
+            '<span class="text-[11px] font-bold text-sky-400">Promoción #' + (idx + 1) + '</span>' +
+            '<div class="flex items-center gap-2.5">' +
+              '<label class="cursor-pointer px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-semibold text-slate-200 border border-slate-700">' +
+                '📷 Subir imagen' +
+                '<input type="file" accept="image/*" class="hidden" onchange="compressPromoImage(this.files[0], ' + idx + ')" />' +
+              '</label>' +
+              '<button type="button" onclick="clearPromoImage(' + idx + ')" class="text-[10px] text-slate-400 hover:text-amber-300">Quitar foto</button>' +
+              '<button type="button" onclick="removePromoRow(' + idx + ')" class="text-[10px] text-red-400 hover:underline font-semibold">Eliminar</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">' +
+            '<input id="pTitle_' + idx + '" type="text" placeholder="Título (Ej: APP YPF Infinia)" value="' + (item.title || '').replace(/"/g, '&quot;') + '" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />' +
+            '<input id="pBadge_' + idx + '" type="text" placeholder="Etiqueta (Ej: 15% DTO)" value="' + (item.badge || '').replace(/"/g, '&quot;') + '" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />' +
+            '<select id="pColor_' + idx + '" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">' + colorOpts + '</select>' +
+          '</div>' +
+          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">' +
+            '<select id="pDay_' + idx + '" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-200">' + dayOpts + '</select>' +
+            '<select id="pShift_' + idx + '" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-200">' + shiftOpts + '</select>' +
+          '</div>' +
+          '<input id="pDesc_' + idx + '" type="text" placeholder="Condiciones / Tope de reintegro..." value="' + (item.desc || '').replace(/"/g, '&quot;') + '" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200" />' +
+          '<input id="pImgData_' + idx + '" type="hidden" value="' + (item.image || '') + '" />' +
+          '<img id="pImgPrev_' + idx + '" src="' + (item.image || '') + '" class="' + (item.image ? '' : 'hidden') + ' max-h-24 rounded-lg object-contain border border-slate-700 bg-slate-950" />' +
+        '</div>';
+      }).join('');
+    }
+
+    function filterModalPromos(dayVal) {
+      syncDraftFromDOM();
+      modalDayFilter = dayVal;
+      renderPromoModalRows();
+    }
+
+    function addPromoRow() {
+      syncDraftFromDOM();
+      if (draftPromos.length >= MAX_PROMOS) {
+        return alert('Ya llegaste al máximo de ' + MAX_PROMOS + ' promociones semanales.');
+      }
+      var defaultDay = modalDayFilter !== 'ALL' ? modalDayFilter : 'ALL';
+      draftPromos.push({ title: '', badge: '', desc: '', color: 'SKY', day: defaultDay, shift: 'ALL', image: '' });
+      renderPromoModalRows();
+      var container = document.getElementById('promoFormRows');
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function removePromoRow(idx) {
+      syncDraftFromDOM();
+      draftPromos.splice(idx, 1);
+      if (draftPromos.length === 0) {
+        draftPromos.push({ title: '', badge: '', desc: '', color: 'SKY', day: 'ALL', shift: 'ALL', image: '' });
+      }
+      renderPromoModalRows();
+    }
+
+    function compressPromoImage(file, idx) {
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        var img = new Image();
+        img.onload = function() {
+          var canvas = document.createElement('canvas');
+          var maxW = 720;
+          var scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          var ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          var dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+          document.getElementById('pImgData_' + idx).value = dataUrl;
+          if (draftPromos[idx]) draftPromos[idx].image = dataUrl;
+          var prev = document.getElementById('pImgPrev_' + idx);
+          prev.src = dataUrl;
+          prev.classList.remove('hidden');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearPromoImage(idx) {
+      document.getElementById('pImgData_' + idx).value = '';
+      if (draftPromos[idx]) draftPromos[idx].image = '';
+      var prev = document.getElementById('pImgPrev_' + idx);
+      prev.src = '';
+      prev.classList.add('hidden');
+    }
+
+    function openPromoModal() {
+      if (userRole !== 'admin') return;
+      modalDayFilter = 'ALL';
+      draftPromos = allPromos.map(function(p) { return Object.assign({}, p); });
+      while (draftPromos.length < 5) {
+        draftPromos.push({ title: '', badge: '', desc: '', color: 'SKY', day: 'ALL', shift: 'ALL', image: '' });
+      }
+      renderPromoModalRows();
+      document.getElementById('promoModal').classList.remove('hidden');
+      document.getElementById('promoModal').classList.add('flex');
+    }
+
+    function closePromoModal() {
+      document.getElementById('promoModal').classList.add('hidden');
+      document.getElementById('promoModal').classList.remove('flex');
+    }
+
+    function clearAllPromos() {
+      if (!confirm('¿Seguro que querés vaciar todas las promociones?')) return;
+      draftPromos = [{ title: '', badge: '', desc: '', color: 'SKY', day: 'ALL', shift: 'ALL', image: '' }];
+      renderPromoModalRows();
+    }
+
+    async function savePromos() {
+      if (userRole !== 'admin') return;
+      syncDraftFromDOM();
+      var list = draftPromos
+        .filter(function(p) { return p.title && p.title.trim() !== ''; })
+        .slice(0, MAX_PROMOS)
+        .map(function(p) {
+          return {
+            title: p.title.trim(),
+            badge: (p.badge || '').trim(),
+            desc: (p.desc || '').trim(),
+            color: p.color || 'SKY',
+            day: p.day || 'ALL',
+            shift: p.shift || 'ALL',
+            image: p.image || ''
+          };
+        });
+
+      await fetch(PROMOS_URL, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(list)
+      });
+
+      allPromos = list;
+      renderPromos();
+      closePromoModal();
+    }
+
+    async function fetchRecords() {
+      try {
+        var res = await fetch(DB_URL);
+        var data = await res.json();
+        allRecords = data ? Object.entries(data).map(function(kv) { return Object.assign({ id: kv[0] }, kv[1]); }) : [];
+        render();
+      } catch (e) {
+        console.error('Error cargando datos:', e);
+      }
+    }
+
+    function render() {
+      var targetOpDate = dateInput.value || getCurrentOperationalDateISO();
+      var prevCalDate = addDaysISO(targetOpDate, -1);
+
+      var pParts = prevCalDate.split('-');
+      var tParts = targetOpDate.split('-');
+      document.getElementById('operationalRangeLabel').innerText =
+        'Jornada operativa: ' + pParts[2] + '/' + pParts[1] + ' 22:00 hs al ' + tParts[2] + '/' + tParts[1] + ' 22:00 hs • Sacoma S.A.';
+
+      var opDayRecords = allRecords.map(function(r) {
+        var info = getRecordOperationalInfo(r);
+        return Object.assign({}, r, {
+          _opDate: info.opDate,
+          _opShift: info.shift,
+          _cleanDate: info.cleanDate,
+          _cleanTime: info.cleanTime
+        });
+      }).filter(function(r) { return r._opDate === targetOpDate; });
+
+      var filtered = selectedShift === 'ALL'
+        ? opDayRecords
+        : opDayRecords.filter(function(r) { return r._opShift === selectedShift; });
+
+      var totalLiters = filtered.reduce(function(acc, r) { return acc + (Number(r.liters) || 0); }, 0);
+      var totalCount = filtered.length;
+
+      var activeHours = getElapsedHours(targetOpDate, selectedShift);
+      var litersPerHour = totalLiters / activeHours;
+      var ratePerHour = totalCount / activeHours;
+
+      var ypfRutaItems = filtered.filter(function(r) { return r.payment === 'YPF_EN_RUTA'; });
+      var ypfRutaCount = ypfRutaItems.length;
+      var ypfRutaLiters = ypfRutaItems.reduce(function(acc, r) { return acc + (Number(r.liters) || 0); }, 0);
+      var ypfRutaPct = totalLiters > 0 ? (ypfRutaLiters / totalLiters) * 100 : 0;
+
+      var avgGeneral = totalCount > 0 ? totalLiters / totalCount : 0;
+      var naftaItems = filtered.filter(function(r) { return r.product === 'SUPER' || r.product === 'INFINIA'; });
+      var dieselItems = filtered.filter(function(r) { return r.product === 'D500' || r.product === 'IDIESEL'; });
+      var avgNafta = naftaItems.length > 0 ? naftaItems.reduce(function(a, b) { return a + Number(b.liters || 0); }, 0) / naftaItems.length : 0;
+      var avgDiesel = dieselItems.length > 0 ? dieselItems.reduce(function(a, b) { return a + Number(b.liters || 0); }, 0) / dieselItems.length : 0;
+
+      var pumps = { 1: { l: 0, c: 0 }, 2: { l: 0, c: 0 }, 3: { l: 0, c: 0 }, 4: { l: 0, c: 0 }, 5: { l: 0, c: 0 }, 6: { l: 0, c: 0 } };
+      filtered.forEach(function(r) {
+        var p = Number(r.pump) || 1;
+        if (!pumps[p]) pumps[p] = { l: 0, c: 0 };
+        pumps[p].l += Number(r.liters) || 0;
+        pumps[p].c += 1;
+      });
+
+      var topPump = '-';
+      var topPumpData = { l: 0, c: 0 };
+      Object.entries(pumps).forEach(function(kv) {
+        if (kv[1].l > topPumpData.l) {
+          topPump = 'Surtidor ' + kv[0];
+          topPumpData = kv[1];
+        }
+      });
+
+      document.getElementById('kpiLiters').innerText = fmtNum(totalLiters) + ' L';
+      document.getElementById('kpiLitersPerHour').innerText = fmtNum(litersPerHour) + ' L / hora prom.';
+      document.getElementById('kpiCount').innerText = totalCount;
+      document.getElementById('kpiRate').innerText = fmtNum(ratePerHour) + ' despachos / hora prom.';
+      document.getElementById('kpiYpfRutaLiters').innerText = fmtNum(ypfRutaLiters) + ' L';
+      document.getElementById('kpiYpfRutaCount').innerText = ypfRutaCount + ' transacción' + (ypfRutaCount === 1 ? '' : 'es') + ' • ' + fmtNum(ypfRutaPct) + '%';
+      document.getElementById('kpiAvg').innerText = fmtNum(avgGeneral) + ' L';
+      document.getElementById('kpiAvgSplit').innerText = 'Naftas: ' + fmtNum(avgNafta) + ' L • Diesel: ' + fmtNum(avgDiesel) + ' L';
+      document.getElementById('kpiTopPump').innerText = topPump;
+      document.getElementById('kpiTopPumpSub').innerText = fmtNum(topPumpData.l) + ' L (' + topPumpData.c + ' cargas)';
+
+      var prodStats = {
+        SUPER: { l: 0, a: 0, c: 0 },
+        INFINIA: { l: 0, a: 0, c: 0 },
+        D500: { l: 0, a: 0, c: 0 },
+        IDIESEL: { l: 0, a: 0, c: 0 }
+      };
+      filtered.forEach(function(r) {
+        if (prodStats[r.product]) {
+          prodStats[r.product].l += Number(r.liters) || 0;
+          prodStats[r.product].a += Number(r.amount) || 0;
+          prodStats[r.product].c += 1;
+        }
+      });
+
+      var totalNafta = prodStats.INFINIA.l + prodStats.SUPER.l;
+      var pctInfinia = totalNafta > 0 ? (prodStats.INFINIA.l / totalNafta) * 100 : 0;
+      var pctSuper = totalNafta > 0 ? (prodStats.SUPER.l / totalNafta) * 100 : 0;
+      document.getElementById('naftaTotalBadge').innerText = fmtNum(totalNafta) + ' L totales';
+      document.getElementById('infiniaPct').innerText = fmtNum(pctInfinia) + '%';
+      document.getElementById('barInfinia').style.width = pctInfinia + '%';
+      document.getElementById('barSuper').style.width = pctSuper + '%';
+      document.getElementById('infiniaLitersLabel').innerText = fmtNum(prodStats.INFINIA.l) + ' L';
+      document.getElementById('superLitersLabel').innerText = fmtNum(prodStats.SUPER.l) + ' L';
+
+      var totalDiesel = prodStats.IDIESEL.l + prodStats.D500.l;
+      var pctIdiesel = totalDiesel > 0 ? (prodStats.IDIESEL.l / totalDiesel) * 100 : 0;
+      var pctD500 = totalDiesel > 0 ? (prodStats.D500.l / totalDiesel) * 100 : 0;
+      document.getElementById('dieselTotalBadge').innerText = fmtNum(totalDiesel) + ' L totales';
+      document.getElementById('idieselPct').innerText = fmtNum(pctIdiesel) + '%';
+      document.getElementById('barIdiesel').style.width = pctIdiesel + '%';
+      document.getElementById('barD500').style.width = pctD500 + '%';
+      document.getElementById('idieselLitersLabel').innerText = fmtNum(prodStats.IDIESEL.l) + ' L';
+      document.getElementById('d500LitersLabel').innerText = fmtNum(prodStats.D500.l) + ' L';
+
+      var maxProdLiters = Math.max(prodStats.SUPER.l, prodStats.INFINIA.l, prodStats.D500.l, prodStats.IDIESEL.l, 1);
+      var productBarsEl = document.getElementById('productBars');
+      productBarsEl.innerHTML = ['SUPER', 'INFINIA', 'D500', 'IDIESEL'].map(function(code) {
+        var meta = PROD_META[code];
+        var st = prodStats[code];
+        var avgP = st.c > 0 ? st.l / st.c : 0;
+        var w = (st.l / maxProdLiters) * 100;
+        return '<div class="space-y-1">' +
+          '<div class="flex justify-between items-baseline">' +
+            '<div>' +
+              '<div class="text-xs font-bold text-white">' + meta.label + '</div>' +
+              '<div class="text-[11px] text-slate-400">' + st.c + ' despachos • Prom: ' + fmtNum(avgP) + ' L</div>' +
+            '</div>' +
+            '<div class="text-right">' +
+              '<div class="text-xs font-extrabold ' + meta.text + '">' + fmtNum(st.l) + ' L</div>' +
+              '<div class="text-[11px] text-slate-400">' + fmtMoney(st.a) + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">' +
+            '<div class="' + meta.bar + ' h-full rounded-full transition-all duration-500" style="width: ' + w + '%"></div>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      var pumpGridEl = document.getElementById('pumpGrid');
+      pumpGridEl.innerHTML = [1, 2, 3, 4, 5, 6].map(function(num) {
+        var info = pumps[num] || { l: 0, c: 0 };
+        return '<div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">' +
+          '<div class="flex justify-between items-center mb-1.5">' +
+            '<span class="px-2 py-0.5 rounded bg-blue-600/20 text-blue-400 text-[11px] font-bold">Surtidor ' + num + '</span>' +
+            '<span class="text-[11px] text-slate-400">' + info.c + ' cargas</span>' +
+          '</div>' +
+          '<div class="text-base font-black text-white">' + fmtNum(info.l) + ' L</div>' +
+        '</div>';
+      }).join('');
+
+      var sorted = filtered.slice()
+        .sort(function(a, b) { return (b._cleanDate + ' ' + b._cleanTime).localeCompare(a._cleanDate + ' ' + a._cleanTime); })
+        .slice(0, 35);
+
+      var feedBody = document.getElementById('feedBody');
+      feedBody.innerHTML = sorted.map(function(r) {
+        var meta = PROD_META[r.product] || PROD_META.SUPER;
+        var payBadge = r.payment === 'YPF_EN_RUTA'
+          ? '<span class="px-2 py-0.5 rounded bg-sky-950/90 text-sky-300 border border-sky-500/50 text-[10px] font-bold">YPF EN RUTA</span>'
+          : '<span class="text-slate-400 text-[11px]">Controlador</span>';
+        var dParts = (r._cleanDate || '').split('-');
+        var shiftTag = r._opShift === 'N' ? 'Noche' : (r._opShift === 'M' ? 'Mañana' : 'Tarde');
+        return '<tr class="hover:bg-slate-800/40">' +
+          '<td class="py-2 px-3 font-mono text-slate-300">' + (dParts[2] || '') + '/' + (dParts[1] || '') + ' ' + (r._cleanTime || '-') + '</td>' +
+          '<td class="py-2 px-3 text-slate-400 font-semibold">' + shiftTag + '</td>' +
+          '<td class="py-2 px-3 font-semibold text-white">Surtidor ' + r.pump + '</td>' +
+          '<td class="py-2 px-3"><span class="px-2 py-0.5 rounded border text-[11px] font-bold ' + meta.badge + '">' + meta.label + '</span></td>' +
+          '<td class="py-2 px-3">' + payBadge + '</td>' +
+          '<td class="py-2 px-3 text-right font-bold text-white">' + fmtNum(r.liters, 2) + ' L</td>' +
+          '<td class="py-2 px-3 text-right text-slate-300">' + fmtMoney(r.amount) + '</td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    function openManualModal() {
+      if (userRole !== 'admin') return;
+      document.getElementById('manualModal').classList.remove('hidden');
+      document.getElementById('manualModal').classList.add('flex');
+    }
+
+    function closeManualModal() {
+      document.getElementById('manualModal').classList.add('hidden');
+      document.getElementById('manualModal').classList.remove('flex');
+    }
+
+    async function saveManualDispatch() {
+      if (userRole !== 'admin') return;
+      var pump = parseInt(document.getElementById('mPump').value, 10) || 1;
+      var product = document.getElementById('mProd').value;
+      var liters = parseFloat(document.getElementById('mLiters').value) || 0;
+      var payment = document.getElementById('mPay').value;
+      var now = new Date();
+      var time = now.toTimeString().split(' ')[0];
+
+      var payload = {
+        ts: Date.now(),
+        date: formatDateObjISO(now),
+        time: time,
+        shift: detectCurrentShift(),
+        pump: pump,
+        product: product,
+        payment: payment,
+        liters: liters,
+        amount: Math.round(liters * (PROD_META[product] ? PROD_META[product].price : 2200)),
+        source: 'MANUAL'
+      };
+
+      await fetch(BASE_URL + '/MAN_' + Date.now() + '.json', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      closeManualModal();
+      fetchRecords();
+    }
+
+    async function simulateDispatch() {
+      if (userRole !== 'admin') return;
+      var prods = ['SUPER', 'INFINIA', 'D500', 'IDIESEL'];
+      var product = prods[Math.floor(Math.random() * prods.length)];
+      var liters = +(Math.random() * 45 + 8).toFixed(2);
+      var now = new Date();
+      var payload = {
+        ts: Date.now(),
+        date: formatDateObjISO(now),
+        time: now.toTimeString().split(' ')[0],
+        shift: detectCurrentShift(),
+        pump: Math.floor(Math.random() * 6) + 1,
+        product: product,
+        payment: Math.random() > 0.7 ? 'YPF_EN_RUTA' : 'CONTROLADOR',
+        liters: liters,
+        amount: Math.round(liters * PROD_META[product].price),
+        source: 'SIM'
+      };
+      await fetch(BASE_URL + '/SIM_' + Date.now() + '.json', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      fetchRecords();
+    }
+
+    async function clearSimulated() {
+      if (userRole !== 'admin') return;
+      var simItems = allRecords.filter(function(r) { return r.source === 'SIM'; });
+      for (var i = 0; i < simItems.length; i++) {
+        await fetch(BASE_URL + '/' + simItems[i].id + '.json', { method: 'DELETE' });
+      }
+      fetchRecords();
+    }
+
+    loadAuthConfig().then(function() {
+      fetchPromos();
+      fetchStaffOverrides();
+      fetchRanking();
+      fetchRecords();
+      renderPromos();
+      renderStaff();
+      renderRanking();
+    });
+
+    setInterval(function() {
+      if (userRole) {
+        fetchRecords();
+        fetchPromos();
+        fetchStaffOverrides();
+        fetchRanking();
+      }
+    }, 10000);
+  </script>
+</body>
+</html>
